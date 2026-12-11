@@ -105,3 +105,8 @@
 - Browsers lock audio until the first tap, so the title screen asks you to tap anywhere to wake the professor and then plays the real greeting. Tapping a button first skips the greeting.
 - After the first tap, all clip files are quietly fetched in the background so lines start instantly (skipped in data-saver mode).
 - The extra streak and losing-run remarks are now part of the recorded lines, so they use the neural voice too (179 clips).
+
+## Humour overhaul
+- Professor line bank grew from 98 to about 357 lines, all recorded in the neural voice (438 clips).
+- New situations: first right or wrong, streaks of 2 to 9, half-time banter (winning vs losing), last-claim banter, and category quips (technology, birds, space, body and more) that tag onto answer reactions.
+- Running gags: Gerald the tortoise, the faculty WiFi, chalk, the incident of 1998, and student-life jokes.
