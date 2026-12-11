@@ -2,201 +2,723 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#14110f">
 <title>Bluff Professor</title>
 <style>
-:root{--bg:#14110f;--card:#f4ead7;--ink:#2a2118;--gold:#d9a441;--ok:#5fb37a;--bad:#d9604c;--mut:#b9ab94}
+:root{--bg:#14110f;--card:#f4ead7;--ink:#2a2118;--gold:#d9a441;--ok:#5fb37a;--bad:#d9604c;--mut:#b9ab94;--sh:340px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0}
-body{min-height:100dvh;background:radial-gradient(120% 80% at 50% 0%,#2a2018 0%,var(--bg) 60%);color:#f4ead7;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;overflow-x:hidden}
-#app{width:100%;max-width:480px;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
-h1{font-size:2.2rem;margin:.2em 0;line-height:1.05;color:var(--gold)}
-.sub{color:var(--mut);margin:0 0 1.2rem;font-style:italic}
-.center{margin:auto 0;text-align:center}
-.big{font-size:4rem;line-height:1}
-button{font-family:inherit;font-size:1.05rem;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;color:var(--ink);background:var(--gold);font-weight:bold;width:100%}
-button.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);margin-top:10px}
-button:active{transform:scale(.98)}
-.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.95rem;margin-bottom:8px}
-.bar{height:5px;background:#3a3026;border-radius:5px;overflow:hidden;margin-bottom:12px}
-.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
-.prof{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
-.av{font-size:2.2rem}
-.bubble{background:#2b2219;border:1px solid #43372a;border-radius:4px 16px 16px 16px;padding:10px 14px;font-style:italic;color:#e9dcc2;flex:1}
-.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:230px}
-.card{position:relative;width:100%;background:var(--card);color:var(--ink);border-radius:20px;padding:30px 22px;box-shadow:0 12px 30px rgba(0,0,0,.5);touch-action:pan-y;user-select:none;border:4px solid transparent;transition:transform .25s,border-color .25s}
-.card p{margin:0;font-size:1.4rem;line-height:1.35;text-align:center}
-.card.ok{border-color:var(--ok)}
-.card.bad{border-color:var(--bad)}
-.stamp{position:absolute;top:10px;font-weight:bold;letter-spacing:.1em;font-size:.95rem;padding:3px 9px;border:3px solid;border-radius:8px;opacity:0;pointer-events:none}
+html,body{margin:0;background:var(--bg)}
+body{color:#f4ead7;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden;-webkit-user-select:none;user-select:none}
+#wrap{position:relative;max-width:520px;margin:0 auto;min-height:100dvh;overflow:hidden}
+#stage{position:absolute;left:0;right:0;top:0;height:var(--sh);-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent);mask-image:linear-gradient(to bottom,#000 80%,transparent);pointer-events:none}
+#c{display:block;width:100%;height:100%}
+#ui{position:relative;z-index:2;padding:0 16px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
+#spacer{flex:none;height:calc(var(--sh) - 34px)}
+#screen{flex:1;display:flex;flex-direction:column}
+#hud{position:absolute;z-index:5;top:calc(10px + env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+#hud>*{pointer-events:auto}
+.pill{background:rgba(20,17,15,.62);border:1px solid #43372a;border-radius:999px;padding:6px 12px;font-size:.9rem;color:#e9dcc2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#mute{width:40px;height:40px;padding:0;border-radius:50%;font-size:1.1rem;display:grid;place-items:center;cursor:pointer;background:rgba(20,17,15,.62);color:#e9dcc2;border:1px solid #43372a;font-family:inherit}
+#streak.hot{color:var(--gold);border-color:var(--gold)}
+h1{font-size:2.4rem;margin:.1em 0;line-height:1.05;color:var(--gold);text-shadow:0 2px 14px rgba(217,164,65,.35)}
+.sub{color:var(--mut);margin:0 0 1.1rem;font-style:italic}
+.home{margin:auto 0;text-align:center}
+button.main,button.ghost{font-family:inherit;font-size:1.05rem;border:0;border-radius:14px;padding:15px 18px;cursor:pointer;color:var(--ink);background:linear-gradient(#e6b650,#cf9a35);font-weight:bold;width:100%;box-shadow:0 4px 0 #8f6a1e,0 10px 20px rgba(0,0,0,.35);transition:transform .08s,box-shadow .08s}
+button.main:active{transform:translateY(3px);box-shadow:0 1px 0 #8f6a1e,0 4px 10px rgba(0,0,0,.35)}
+button.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);margin-top:14px;box-shadow:none}
+button.ghost:active{transform:scale(.98)}
+.note{color:var(--mut);font-size:.9rem;margin-top:14px}
+.bubbleWrap{margin-bottom:10px}
+.bubble{position:relative;background:#f6ecd8;color:#2a2118;border-radius:18px;padding:11px 15px;font-style:italic;line-height:1.35;min-height:46px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.bubble::before{content:"";position:absolute;top:-9px;left:50%;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#f6ecd8}
+.bar{height:5px;background:#3a3026;border-radius:5px;overflow:hidden;margin:2px 2px 12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a441,#f2cd7a);transition:width .5s cubic-bezier(.2,.9,.3,1)}
+.zone{position:relative;perspective:900px;min-height:150px;display:flex;align-items:center}
+.card{position:relative;width:100%;background:linear-gradient(160deg,#f8efdc,#eadcc0);color:var(--ink);border-radius:20px;padding:28px 22px;box-shadow:0 14px 30px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,90,40,.15);touch-action:pan-y;border:4px solid transparent;will-change:transform;cursor:grab}
+.card p{margin:0;font-size:1.35rem;line-height:1.35;text-align:center}
+.card.ok{border-color:var(--ok)}.card.bad{border-color:var(--bad)}
+.cat{position:absolute;top:8px;left:0;right:0;text-align:center;font-size:.68rem;letter-spacing:.22em;color:#9b8560}
+.stamp{position:absolute;top:14px;font-weight:bold;letter-spacing:.1em;font-size:.95rem;padding:3px 9px;border:3px solid;border-radius:8px;opacity:0;pointer-events:none}
 .stamp.l{left:12px;color:var(--bad);transform:rotate(-8deg)}
 .stamp.r{right:12px;color:var(--ok);transform:rotate(8deg)}
-.btns{display:flex;gap:12px;margin-top:14px}
-.btns .no{background:var(--bad);color:#fff}
-.btns .yes{background:var(--ok);color:#10261a}
+.hint{display:flex;justify-content:space-between;color:#7d6f5a;font-size:.8rem;margin:8px 6px 0;letter-spacing:.04em}
+.btns{display:flex;gap:12px;margin-top:12px}
+.btns button{font-family:inherit;font-size:1.05rem;border:0;border-radius:14px;padding:15px 10px;font-weight:bold;cursor:pointer;width:100%;transition:transform .08s}
+.btns button:active{transform:scale(.96)}
+.btns .no{background:linear-gradient(#e57460,#c24c39);color:#fff;box-shadow:0 4px 0 #8a2f20}
+.btns .yes{background:linear-gradient(#70c78c,#469a62);color:#0f2a1a;box-shadow:0 4px 0 #2d6b42}
 .fb{background:#241c14;border:1px solid #43372a;border-radius:16px;padding:14px;margin-top:12px}
 .fb.hidden{display:none}
-.v{font-weight:bold;margin-bottom:6px}
-.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}
+.v{font-weight:bold;margin-bottom:6px}.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}
 .why{margin:0 0 12px;color:#e9dcc2;line-height:1.4}
-.title{font-size:1.7rem;color:var(--gold);margin:.3em 0}
-.grid{font-size:1.5rem;letter-spacing:.08em;margin:.6em 0}
-.note{color:var(--mut);font-size:.9rem;margin-top:12px}
+.title{font-size:1.8rem;color:var(--gold);margin:.2em 0;text-shadow:0 2px 14px rgba(217,164,65,.35)}
+.grid{font-size:1.5rem;letter-spacing:.08em;margin:.5em 0 1em}
+.fade{animation:fade .5s cubic-bezier(.2,.9,.3,1) both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="wrap">
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="hud">
+    <div id="hudL" class="pill" style="visibility:hidden">Claim 1 of 10</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <div id="streak" class="pill" style="visibility:hidden">🔥 0</div>
+      <button id="mute" aria-label="Toggle sound">🔊</button>
+    </div>
+  </div>
+  <div id="ui"><div id="spacer"></div><div id="screen"></div></div>
+</div>
+<script src="three.min.js"></script>
 <script>
+'use strict';
 const $ = s => document.querySelector(s);
-const app = $('#app');
-const LAUNCH = new Date(2026, 11, 12); // local midnight, first daily lecture
-const TITLES = [
-  [0,'Confused Undergraduate'],[3,'Library Loiterer'],[5,'Adequate Adjunct'],
-  [7,'Suspiciously Confident Lecturer'],[9,'Distinguished Professor'],[10,'Tenured Menace']
-];
-const RIGHT = ["Correct. I am as shocked as you are.","Right. Do not let it go to your head.","Yes. Even a broken clock, as they say.","Correct. Suspiciously so.","Adequate. Barely.","Right. Someone has been reading."];
-const WRONG = ["Wrong. Please return your imaginary degree.","Incorrect. Bold, though.","No. I will pretend I did not see that.","Wrong. Confidence is not a credential.","Tragic. Fascinating, but tragic.","Wrong. I will note it on your permanent record."];
-const STREAK = {3:"Three in a row? Who taught you?",5:"Five. I am beginning to feel threatened.",8:"Eight. You are either brilliant or cheating."};
+const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
 
-let bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily';
+/* =========================================================
+   SOUND — everything is synthesised, no audio files
+   ========================================================= */
+const Snd = (() => {
+  let ctx = null, master, sfx, mus, rev, muted = false, musicOn = false, timer = null, nextT = 0, step = 0, noiseBuf, prevVoice = null;
+  try { muted = localStorage.getItem('bp_mute') === '1'; } catch {}
+  let syl = [];
 
-function dayNum() {
-  const n = new Date();
-  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-  return Math.max(0, Math.round((t - LAUNCH) / 864e5));
-}
-// Append-only bank: day N always serves claims [10N .. 10N+9], so adding claims never reshuffles past days.
-function dailySet(d) {
-  const start = (d * 10) % bank.length;
-  return Array.from({length: Math.min(10, bank.length)}, (_, k) => bank[(start + k) % bank.length]);
-}
-function practiceSet() {
-  const today = new Set(dailySet(dayNum()).map(c => c.id));
-  const pool = bank.filter(c => !today.has(c.id));
-  const src = pool.length >= 10 ? pool : bank;
-  return [...src].sort(() => Math.random() - .5).slice(0, 10);
-}
-function titleFor(s) { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; }
-function seen() { try { return JSON.parse(localStorage.getItem('bp_seen') || '[]'); } catch { return []; } }
-function markSeen(id) { try { const s = new Set(seen()); s.add(id); localStorage.setItem('bp_seen', JSON.stringify([...s])); } catch {} }
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = muted ? 0 : 1;
+    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    sfx = ctx.createGain(); sfx.gain.value = .9; sfx.connect(master);
+    mus = ctx.createGain(); mus.gain.value = .55; mus.connect(master);
+    // cheap reverb from decaying noise
+    const len = ctx.sampleRate * 1.3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    const conv = ctx.createConvolver(); conv.buffer = ir;
+    rev = ctx.createGain(); rev.gain.value = .22; rev.connect(conv); conv.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const nd = noiseBuf.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+    document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+    startMusic();
+  }
 
-async function init() {
-  try { bank = await (await fetch('claims.json', {cache: 'no-cache'})).json(); }
-  catch (e) { app.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
-  home();
-}
+  function tone(f, o = {}) {
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (o.at || 0), dur = o.t || .2, v = o.v ?? .15;
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = o.type || 'sine'; osc.frequency.setValueAtTime(f, t0);
+    if (o.slide) osc.frequency.exponentialRampToValueAtTime(Math.max(20, f + o.slide), t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + (o.attack || .006));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    let node = osc;
+    if (o.lp) { const f2 = ctx.createBiquadFilter(); f2.type = 'lowpass'; f2.frequency.value = o.lp; osc.connect(f2); node = f2; }
+    node.connect(g); g.connect(o.bus || sfx);
+    if (o.send) { const s = ctx.createGain(); s.gain.value = o.send; g.connect(s); s.connect(rev); }
+    osc.start(t0); osc.stop(t0 + dur + .05);
+    return osc;
+  }
+  function noise(o = {}) {
+    if (!ctx) return;
+    const t0 = ctx.currentTime + (o.at || 0), dur = o.t || .15;
+    const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
+    const f = ctx.createBiquadFilter(); f.type = o.type || 'bandpass'; f.Q.value = o.q || 1;
+    f.frequency.setValueAtTime(o.f0 || 1000, t0);
+    if (o.f1) f.frequency.exponentialRampToValueAtTime(o.f1, t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(o.v ?? .2, t0 + (o.attack || .01));
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(o.bus || sfx);
+    src.start(t0, Math.random() * .5); src.stop(t0 + dur + .05);
+  }
 
-function home() {
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem('bp_daily') || 'null'); } catch {}
-  if (saved && saved.day === dayNum()) return end(saved.score, saved.res, true);
-  app.innerHTML = `
-    <div class="center">
-      <div class="big">🧐</div>
-      <h1>Bluff Professor</h1>
-      <p class="sub">He states a fact. You decide whether it is real or nonsense. He will have opinions about your answer.</p>
-      <button id="go">Attend today's lecture #${dayNum() + 1}</button>
-      <button class="ghost" id="pr">Practice round</button>
-      <p class="note">Swipe right for Legit, left for Nonsense. 10 claims. One lecture a day.</p>
-    </div>`;
-  $('#go').onclick = () => start('daily');
-  $('#pr').onclick = () => start('practice');
-}
-
-function start(m) {
-  mode = m; set = m === 'daily' ? dailySet(dayNum()) : practiceSet();
-  i = 0; score = 0; streak = 0; res = []; play('Class is in session. Try not to embarrass yourself.');
-}
-
-function play(say) {
-  if (i >= set.length) return finish();
-  locked = false;
-  const c = set[i];
-  app.innerHTML = `
-    <div class="top"><span>Claim ${i + 1} of ${set.length}</span><span>🔥 ${streak}</span></div>
-    <div class="bar"><i style="width:${(i / set.length) * 100}%"></i></div>
-    <div class="prof"><div class="av">🧐</div><div class="bubble" id="bub"></div></div>
-    <div class="stage"><div class="card" id="card"><div class="stamp l">NONSENSE</div><div class="stamp r">LEGIT</div><p id="claim"></p></div></div>
-    <div id="fb" class="fb hidden"></div>
-    <div class="btns" id="btns"><button class="no" id="bn">✕ Nonsense</button><button class="yes" id="by">✓ Legit</button></div>`;
-  $('#bub').textContent = say;
-  $('#claim').textContent = c.t;
-  $('#bn').onclick = () => answer(false);
-  $('#by').onclick = () => answer(true);
-
-  const card = $('#card'), L = card.querySelector('.l'), R = card.querySelector('.r');
-  let sx = 0, dx = 0, drag = false;
-  const reset = () => { card.style.transform = ''; L.style.opacity = 0; R.style.opacity = 0; };
-  card.onpointerdown = e => { if (locked) return; drag = true; sx = e.clientX; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; };
-  card.onpointermove = e => {
-    if (!drag) return;
-    dx = e.clientX - sx;
-    card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
-    L.style.opacity = Math.min(1, Math.max(0, -dx / 100));
-    R.style.opacity = Math.min(1, Math.max(0, dx / 100));
+  /* ---- effects ---- */
+  const tap = () => { tone(880, { t: .07, v: .1, slide: -300 }); };
+  const whoosh = dir => noise({ t: .24, v: .28, type: 'bandpass', q: .8, f0: dir > 0 ? 500 : 2600, f1: dir > 0 ? 2600 : 500 });
+  const page = () => { noise({ t: .09, v: .12, type: 'highpass', f0: 3000, q: .5 }); tone(300, { t: .05, v: .05, type: 'triangle' }); };
+  const correct = () => {
+    [659.25, 830.6, 987.77, 1318.5].forEach((f, i) => tone(f, { at: i * .07, t: .45, v: .13, type: 'triangle', send: .5 }));
+    tone(1975, { at: .26, t: .5, v: .04, send: .6 });
   };
-  card.onpointerup = card.onpointercancel = () => {
-    if (!drag) return; drag = false; card.style.transition = '';
-    if (Math.abs(dx) > 90) answer(dx > 0); else reset();
+  const wrong = () => {
+    // sad trombone
+    const n = [[311, 294, 0], [294, 277, .38], [277, 262, .76], [247, 220, 1.14, .7]];
+    n.forEach(([a, b, at, len]) => {
+      const t = len || .36;
+      const o = tone(a, { at, t, v: .16, type: 'sawtooth', lp: 900, slide: b - a, attack: .03, send: .25 });
+    });
+    tone(70, { t: .25, v: .2, type: 'square', lp: 200 });
+  };
+  const clap = (n = 4) => { for (let i = 0; i < n; i++) { const at = i * (.13 + Math.random() * .03); noise({ at, t: .07, v: .22, type: 'bandpass', f0: 1700, q: .7 }); noise({ at, t: .12, v: .08, type: 'highpass', f0: 4000 }); } };
+  const streak = n => { const base = 523.25 * (1 + Math.min(n, 8) * .03); [0, 4, 7, 12, 16].forEach((s, i) => tone(base * Math.pow(2, s / 12), { at: i * .055, t: .3, v: .09, type: 'triangle', send: .4 })); };
+  const fanfare = tier => {
+    if (tier >= 3) { [523.25, 659.25, 784, 1046.5, 784, 1046.5, 1318.5].forEach((f, i) => tone(f, { at: i * .11, t: i === 6 ? .9 : .22, v: .13, type: 'square', lp: 2600, send: .35 })); clap(8); }
+    else if (tier === 2) { [523.25, 659.25, 784, 1046.5].forEach((f, i) => tone(f, { at: i * .13, t: i === 3 ? .7 : .25, v: .12, type: 'triangle', send: .4 })); clap(4); }
+    else if (tier === 1) { [392, 440, 392].forEach((f, i) => tone(f, { at: i * .18, t: .3, v: .1, type: 'triangle', send: .3 })); }
+    else { wrong(); }
+  };
+  const evilChord = () => { [110, 130.8, 164.8].forEach(f => tone(f, { t: 1.4, v: .1, type: 'sawtooth', lp: 500, attack: .05, send: .5 })); noise({ t: 1, v: .15, type: 'lowpass', f0: 300, f1: 80 }); };
+
+  /* ---- the professor's mumble ("animalese") ---- */
+  const FORM = { a: [800, 1300, 1], e: [550, 1900, .6], i: [320, 2300, .4], o: [500, 900, .85], u: [350, 700, .5] };
+  function voice(text, o = {}) {
+    const fallback = Math.min(3.4, 0.35 + text.length * .045);
+    if (!ctx || muted) return fallback;
+    if (prevVoice) prevVoice.gain.setTargetAtTime(0, ctx.currentTime, .02);
+    const bus = ctx.createGain(); bus.gain.value = o.v ?? .5; prevVoice = bus;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; bus.connect(lp); lp.connect(sfx);
+    const sd = ctx.createGain(); sd.gain.value = .25; lp.connect(sd); sd.connect(rev);
+    const base = o.pitch || 118, rate = o.rate || 1;
+    const words = text.replace(/[^\w\s?!.,']/g, '').split(/\s+/).filter(Boolean);
+    const q = /\?\s*$/.test(text);
+    let t = ctx.currentTime + .04; const t0 = t, maxT = t + (o.max || 3.2);
+    syl = []; let count = 0;
+    for (let wi = 0; wi < words.length; wi++) {
+      const w = words[wi], clean = w.replace(/[^a-z]/gi, '').toLowerCase(); if (!clean) continue;
+      const n = clamp(Math.round(clean.length / 3.3), 1, 3);
+      for (let k = 0; k < n; k++) {
+        if (t > maxT) { wi = words.length; break; }
+        const seg = clean.slice(Math.floor(k * clean.length / n));
+        const vow = (seg.match(/[aeiou]/) || ['a'])[0];
+        const lift = q && wi >= words.length - 2 ? 1 + .1 * (wi - (words.length - 2) + 1) : 1;
+        const p = base * (1 + ((clean.charCodeAt(k % clean.length) % 9) - 4) * .035) * lift * (1 + .05 * Math.sin(count * .9));
+        const d = (.075 + Math.random() * .03) / rate;
+        const [f1, f2, open] = FORM[vow];
+        const osc = ctx.createOscillator(); osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(p, t); osc.frequency.linearRampToValueAtTime(p * .96, t + d);
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(1, t + .012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        [[f1, 1], [f2, .55]].forEach(([f, a]) => {
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 7;
+          const ga = ctx.createGain(); ga.gain.value = a * 2.2; osc.connect(bp); bp.connect(ga); ga.connect(g);
+        });
+        g.connect(bus); osc.start(t); osc.stop(t + d + .02);
+        syl.push({ s: t, e: t + d, a: open }); count++;
+        t += (.095) / rate;
+      }
+      t += /[,.;!?]$/.test(w) ? .15 : .03;
+    }
+    return t - t0;
+  }
+  const mouth = () => {
+    if (!ctx || muted) return -1;
+    const now = ctx.currentTime;
+    for (let i = syl.length - 1; i >= 0; i--) { const s = syl[i]; if (now >= s.s && now <= s.e) return Math.sin(Math.PI * (now - s.s) / (s.e - s.s)) * s.a; if (s.e < now - .2) break; }
+    return 0;
+  };
+
+  /* ---- little jazzy bed ---- */
+  const CH = [[146.83, 174.61, 220, 261.63, 73.42], [196, 246.94, 293.66, 349.23, 98], [130.81, 164.81, 196, 246.94, 65.41], [110, 138.59, 164.81, 196, 55]];
+  const EIGHTH = 60 / 92 / 2;
+  function sched(i, t) {
+    const bar = Math.floor(i / 8) % 4, ch = CH[bar], pos = i % 8;
+    const swing = pos % 2 ? EIGHTH * .16 : 0; t += swing;
+    if (pos === 0 || pos === 4) tone(ch[4] * (pos === 4 ? 1.5 : 1), { at: t - ctx.currentTime, t: .5, v: .16, type: 'triangle', bus: mus, lp: 500 });
+    if (pos === 1 || pos === 5) noise({ at: t - ctx.currentTime, t: .04, v: .035, type: 'highpass', f0: 7000, bus: mus });
+    if (pos === 0) [0, 1, 2, 3].forEach(k => tone(ch[k] * 2, { at: t - ctx.currentTime, t: 1.8, v: .012, type: 'sine', attack: .25, bus: mus, send: .5 }));
+    if (Math.random() < .62) { const n = ch[Math.floor(Math.random() * 4)] * (Math.random() < .5 ? 4 : 2); tone(n, { at: t - ctx.currentTime, t: .32, v: .05, type: 'triangle', bus: mus, lp: 2600, send: .5 }); }
+  }
+  function startMusic() {
+    if (!ctx || musicOn) return; musicOn = true; nextT = ctx.currentTime + .1; step = 0;
+    timer = setInterval(() => { if (!ctx || ctx.state !== 'running') { nextT = Math.max(nextT, (ctx ? ctx.currentTime : 0) + .05); return; } while (nextT < ctx.currentTime + .25) { sched(step++, nextT); nextT += EIGHTH; } }, 70);
+  }
+  function setMuted(m) {
+    muted = m; try { localStorage.setItem('bp_mute', m ? '1' : '0'); } catch {}
+    if (master) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05);
+  }
+  return { init, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, get muted() { return muted; }, get on() { return !!ctx; } };
+})();
+
+/* =========================================================
+   3D SCENE — lecture hall + procedural professor
+   ========================================================= */
+const Scene3D = (() => {
+  let renderer, scene, camera, P, confetti, dust, clock;
+  let W = 360, H = 340, targetH = 340, curH = 340, ok = false;
+  const pointer = { x: 0, y: 0, cx: 0, cy: 0 };
+  let fovPunch = 0, shake = 0, zoom = 0, zoomT = 0, camDist = 4.3, fov = 34;
+
+  const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o));
+  const mat = {
+    skin: M(0xf0bd98, { roughness: .7 }), skinD: M(0xd89c78, { roughness: .7 }), jacket: M(0x4a2c18, { roughness: .98 }),
+    patch: M(0x2a190c), shirt: M(0xf3ecdc), hair: M(0xf2f1ea, { roughness: 1 }), red: M(0xb3262f), dark: M(0x15100c, { roughness: .4 }),
+    white: M(0xffffff, { roughness: .35 }), mouth: M(0x4a1414), wood: M(0x3a2312, { roughness: .75 }), wood2: M(0x4e3119, { roughness: .6 }),
+    glass: M(0x3a2a1c, { roughness: .3, metalness: .5 })
+  };
+  const mesh = (geo, m, x = 0, y = 0, z = 0, cast = true) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; return o; };
+  const cap = (r, l, m) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 16), m);
+  const sph = (r, m, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = mesh(new THREE.SphereGeometry(r, 20, 16), m, x, y, z); o.scale.set(sx, sy, sz); return o; };
+
+  function chalkTexture() {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = '#1f3a2f'; g.fillRect(0, 0, 1024, 512);
+    const grd = g.createRadialGradient(512, 256, 80, 512, 256, 640); grd.addColorStop(0, 'rgba(255,255,255,.07)'); grd.addColorStop(1, 'rgba(0,0,0,.35)'); g.fillStyle = grd; g.fillRect(0, 0, 1024, 512);
+    g.strokeStyle = 'rgba(245,245,235,.85)'; g.fillStyle = 'rgba(245,245,235,.85)'; g.lineWidth = 4; g.lineCap = 'round'; g.shadowColor = 'rgba(255,255,255,.5)'; g.shadowBlur = 4;
+    g.font = 'bold 62px "Segoe Print","Comic Sans MS","Chalkboard SE",cursive';
+    g.fillText('E = mc²', 60, 110); g.fillText('legit ≠ nonsense', 300, 215); g.fillText('Σ doubt', 70, 330); g.fillText('42 ?', 640, 90);
+    g.font = 'bold 44px "Segoe Print","Comic Sans MS",cursive'; g.fillText('TRUE / FALSE', 620, 420); g.fillText('π ≈ 3.14', 90, 450);
+    g.beginPath(); g.arc(800, 250, 60, 0, 7); g.stroke();
+    g.beginPath(); g.moveTo(150, 360); g.bezierCurveTo(250, 300, 330, 440, 430, 380); g.lineTo(405, 360); g.moveTo(430, 380); g.lineTo(402, 398); g.stroke();
+    g.beginPath(); g.arc(900, 90, 26, 0, 7); g.moveTo(900, 116); g.lineTo(900, 190); g.moveTo(900, 140); g.lineTo(865, 170); g.moveTo(900, 140); g.lineTo(935, 170); g.moveTo(900, 190); g.lineTo(875, 235); g.moveTo(900, 190); g.lineTo(925, 235); g.stroke();
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 4; t.encoding = THREE.sRGBEncoding; return t;
+  }
+
+  function buildRoom() {
+    const wall = mesh(new THREE.PlaneGeometry(14, 7), M(0x3b2a1e, { roughness: 1 }), 0, 2.4, -3.2, false); scene.add(wall);
+    const board = mesh(new THREE.PlaneGeometry(5.6, 2.8), new THREE.MeshStandardMaterial({ map: chalkTexture(), roughness: .9 }), 0, 2.15, -3.15, false); scene.add(board);
+    const fr = M(0x6b4a2a, { roughness: .6 });
+    [[0, 3.6, 5.8, .14], [0, .75, 5.8, .14]].forEach(([x, y, w, h]) => scene.add(mesh(new THREE.BoxGeometry(w, h, .12), fr, x, y, -3.12, false)));
+    [[-2.9], [2.9]].forEach(([x]) => scene.add(mesh(new THREE.BoxGeometry(.14, 2.9, .12), fr, x, 2.15, -3.12, false)));
+    scene.add(mesh(new THREE.BoxGeometry(5.6, .06, .14), fr, 0, .72, -3.05, false));
+    const floor = mesh(new THREE.PlaneGeometry(14, 10), M(0x2b1c12, { roughness: .6 }), 0, 0, 0, false); floor.rotation.x = -Math.PI / 2; scene.add(floor);
+    // bookshelves
+    [-1, 1].forEach(s => {
+      const sh = new THREE.Group(); sh.position.set(s * 3.9, 0, -2.3); sh.rotation.y = -s * .5;
+      sh.add(mesh(new THREE.BoxGeometry(1.5, 3.6, .5), M(0x3a2616), 0, 1.8, 0));
+      for (let r = 0; r < 4; r++) { let x = -.62; while (x < .6) { const w = rnd(.05, .11), h = rnd(.28, .42); const b = mesh(new THREE.BoxGeometry(w, h, .3), M(pick([0x8a2b2b, 0x2b4d8a, 0x2f6b3f, 0xb08a2b, 0x5a2b6b, 0x7a5a3a])), x + w / 2, .45 + r * .85 + h / 2 - .2, .08, false); sh.add(b); x += w + .01; } }
+      scene.add(sh);
+    });
+    // desk lamp glow
+    const lamp = new THREE.PointLight(0xffc880, .5, 4.5); lamp.position.set(.9, 1.9, 1.2); scene.add(lamp);
+  }
+
+  function buildLectern() {
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.BoxGeometry(1.4, .95, .65), mat.wood, 0, .5, .62));
+    g.add(mesh(new THREE.BoxGeometry(1.55, .07, .8), mat.wood2, 0, 1.0, .62));
+    g.add(mesh(new THREE.BoxGeometry(1.0, .5, .02), M(0x3d2616), 0, .55, .96));
+    // books
+    [[-.5, 1.07, .55, .3, .06, .22, .2], [-.5, 1.13, .55, .27, .05, .2, -.1], [-.48, 1.18, .55, .24, .05, .18, .3]].forEach(([x, y, z, w, h, d, r], i) => { const b = mesh(new THREE.BoxGeometry(w, h, d), M([0x8a2b2b, 0x2b4d8a, 0x2f6b3f][i]), x, y, z); b.rotation.y = r; g.add(b); });
+    g.add(sph(.065, M(0xc0392b, { roughness: .4 }), .5, 1.1, .75));
+    g.add(mesh(new THREE.CylinderGeometry(.05, .05, .1, 16), M(0xefe6d2), .66, 1.1, .55));
+    g.add(mesh(new THREE.CylinderGeometry(.045, .045, .008, 16), M(0x3b1f0f), .66, 1.15, .55, false));
+    return g;
+  }
+
+  function buildProfessor() {
+    const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+    body.add(mesh(new THREE.CapsuleGeometry(.34, .55, 6, 18), mat.jacket, 0, 1.0, 0).clone());
+    const torso = body.children[0]; torso.scale.set(1.1, 1, .8); torso.castShadow = true;
+    body.add(sph(.3, mat.jacket, 0, 1.47, 0, 1.3, .6, .85));
+    body.add(mesh(new THREE.BoxGeometry(.2, .5, .04), mat.shirt, 0, 1.3, .285, false));
+    body.add(mesh(new THREE.CylinderGeometry(.13, .15, .07, 18), mat.shirt, 0, 1.6, 0));
+    body.add(mesh(new THREE.CylinderGeometry(.085, .09, .14, 14), mat.skin, 0, 1.63, 0));
+    // bow tie
+    const tie = new THREE.Group(); tie.position.set(0, 1.52, .3);
+    [-1, 1].forEach(s => { const c = mesh(new THREE.ConeGeometry(.065, .11, 14), mat.red, s * .06, 0, 0); c.rotation.z = -s * Math.PI / 2; tie.add(c); });
+    tie.add(sph(.03, mat.red, 0, 0, .01)); body.add(tie);
+    // elbow patches live on forearm/upper arms below
+
+    // ---- head ----
+    const head = new THREE.Group(); head.position.set(0, 1.69, .02); body.add(head);
+    const skull = sph(.29, mat.skin, 0, .28, 0, .95, 1.08, .98); head.add(skull);
+    head.add(sph(.045, mat.skinD, -.285, .27, -.01)); head.add(sph(.045, mat.skinD, .285, .27, -.01));
+    head.add(sph(.06, mat.skinD, 0, .25, .285, 1, 1.15, 1.1));
+    const eyes = [], pupils = [], brows = [];
+    [-1, 1].forEach(s => {
+      const eg = new THREE.Group(); eg.position.set(s * .105, .33, .245); head.add(eg);
+      eg.add(sph(.052, mat.white, 0, 0, 0)); const pu = sph(.027, mat.dark, 0, 0, .037); eg.add(pu); pu.add(sph(.008, mat.white, .008, .01, .02));
+      eyes.push(eg); pupils.push(pu);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.078, .0085, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
+      const bg = new THREE.Group(); bg.position.set(s * .105, .405, .278); head.add(bg);
+      const brow = mesh(new THREE.BoxGeometry(.14, .034, .034), mat.hair, 0, 0, 0); bg.add(brow); brows.push(bg);
+      const m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .1, 4, 10), mat.hair); m.position.set(s * .07, .192, .283); m.rotation.z = -s * 1.86; m.castShadow = true; head.add(m);
+      const temple = mesh(new THREE.BoxGeometry(.01, .01, .24), mat.glass, s * .183, .33, .17, false); head.add(temple);
+    });
+    head.add(mesh(new THREE.BoxGeometry(.06, .012, .012), mat.glass, 0, .34, .292, false));
+    head.add(sph(.045, mat.hair, 0, .205, .287, 1.2, .8, .9));
+    head.add(sph(.038, mat.hair, 0, .075, .268, 1, 1.1, .8));
+    const mouthOpen = sph(.045, mat.mouth, 0, .14, .262, 1.2, .1, .5); head.add(mouthOpen);
+    const smileArc = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 20, Math.PI), mat.mouth); smileArc.position.set(0, .165, .278); smileArc.rotation.z = Math.PI; head.add(smileArc);
+    // hair
+    [[-.27, .36, -.02, .105], [-.29, .25, -.05, .09], [-.25, .47, -.04, .09], [.27, .36, -.02, .105], [.29, .25, -.05, .09], [.25, .47, -.04, .09], [0, .4, -.24, .18], [-.12, .57, -.02, .09], [.1, .59, -.03, .09], [0, .6, -.1, .08], [-.2, .5, -.14, .1], [.2, .5, -.14, .1]]
+      .forEach(([x, y, z, r]) => head.add(sph(r, mat.hair, x, y, z)));
+
+    // ---- arms ----
+    const arms = [-1, 1].map(s => {
+      const sh = new THREE.Group(); sh.position.set(s * .39, 1.5, 0); body.add(sh);
+      sh.add(sph(.115, mat.jacket, 0, 0, 0));
+      const up = cap(.095, .3, mat.jacket); up.position.y = -.25; up.castShadow = true; sh.add(up);
+      const el = new THREE.Group(); el.position.y = -.5; sh.add(el);
+      el.add(sph(.098, mat.jacket, 0, 0, 0));
+      const fo = cap(.085, .26, mat.jacket); fo.position.y = -.21; fo.castShadow = true; el.add(fo);
+      const patch = sph(.06, mat.patch, 0, -.01, -.06, 1, 1, .5); el.add(patch);
+      el.add(mesh(new THREE.CylinderGeometry(.088, .088, .05, 14), mat.shirt, 0, -.4, 0));
+      const hand = sph(.092, mat.skin, 0, -.5, 0, .9, 1.15, .7); el.add(hand);
+      return { sh, el };
+    });
+    P = { root, body, head, eyes, pupils, brows, mouthOpen, smileArc, arms, torso };
+    return root;
+  }
+
+  function buildFX() {
+    const N = 170, pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: .075, vertexColors: true, transparent: true, depthWrite: false }));
+    pts.frustumCulled = false; scene.add(pts);
+    confetti = { pts, N, pos, col, vel: new Float32Array(N * 3), life: new Float32Array(N) };
+    for (let i = 0; i < N; i++) pos[i * 3 + 1] = -50;
+    const dn = 90, dp = new Float32Array(dn * 3), dg = new THREE.BufferGeometry();
+    for (let i = 0; i < dn; i++) { dp[i * 3] = rnd(-2.5, 2.5); dp[i * 3 + 1] = rnd(.5, 3.2); dp[i * 3 + 2] = rnd(-1.5, 2); }
+    dg.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    dust = new THREE.Points(dg, new THREE.PointsMaterial({ size: .022, color: 0xffe2a8, transparent: true, opacity: .4, depthWrite: false }));
+    scene.add(dust);
+  }
+  function burst(n = 150) {
+    if (!ok) return; const C = confetti, colors = [0xd9a441, 0xe57460, 0x70c78c, 0x6fa8ff, 0xf2cd7a, 0xffffff, 0xc77dff];
+    for (let i = 0; i < Math.min(n, C.N); i++) {
+      C.pos[i * 3] = rnd(-.3, .3); C.pos[i * 3 + 1] = 2.3; C.pos[i * 3 + 2] = rnd(.4, .9);
+      const a = rnd(0, Math.PI * 2), sp = rnd(1, 3.6);
+      C.vel[i * 3] = Math.cos(a) * sp; C.vel[i * 3 + 1] = rnd(2, 5.2); C.vel[i * 3 + 2] = Math.sin(a) * sp * .5 + 1;
+      const c = new THREE.Color(pick(colors)); C.col[i * 3] = c.r; C.col[i * 3 + 1] = c.g; C.col[i * 3 + 2] = c.b; C.life[i] = rnd(2, 3.2);
+    }
+    C.pts.geometry.attributes.color.needsUpdate = true;
+  }
+
+  function init(canvas) {
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    } catch (e) { return false; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    THREE.ColorManagement.enabled = true; renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a130e); scene.fog = new THREE.Fog(0x1a130e, 7, 14);
+    camera = new THREE.PerspectiveCamera(fov, 1, .1, 40);
+    scene.add(new THREE.HemisphereLight(0xffe6c0, 0x2a1a10, .5));
+    const key = new THREE.DirectionalLight(0xfff0d8, 1.0); key.position.set(2.2, 4.2, 4); key.castShadow = true;
+    key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3.2, bottom: -1, near: .5, far: 12 }); key.shadow.bias = -.0004; scene.add(key);
+    const rim = new THREE.DirectionalLight(0x7aa8ff, .8); rim.position.set(-3, 3, -2); scene.add(rim);
+    buildRoom(); scene.add(buildLectern()); scene.add(buildProfessor()); buildFX();
+    clock = new THREE.Clock(); ok = true;
+    window.addEventListener('pointermove', e => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; });
+    return true;
+  }
+
+  function resize(force) {
+    const w = Math.min(innerWidth, 520);
+    if (!force && Math.abs(curH - H) < .5 && Math.abs(w - W) < .5) return;
+    W = w; H = curH; renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    const t = Math.tan(fov * Math.PI / 360);
+    camDist = Math.max((1.75 / 2) / t, (2.7 / 2) / (t * camera.aspect)) + .15;
+    camera.updateProjectionMatrix();
+  }
+
+  const api = {
+    get ok() { return ok; }, init, burst, P: () => P,
+    setHeight(h) { targetH = h; },
+    punch(a = 4) { fovPunch = a; }, shake(a = .06) { if (!REDUCED) shake = a; },
+    zoomTo(z) { zoomT = z; },
+    frame(dt, t, pose) {
+      if (!ok) return;
+      curH += (targetH - curH) * (1 - Math.exp(-8 * dt)); H = H || curH;
+      if (Math.abs(curH - H) > .5) { document.documentElement.style.setProperty('--sh', curH + 'px'); }
+      resize(Math.abs(curH - H) > .5);
+      pointer.cx += (pointer.x - pointer.cx) * (1 - Math.exp(-3 * dt)); pointer.cy += (pointer.y - pointer.cy) * (1 - Math.exp(-3 * dt));
+      zoom += (zoomT - zoom) * (1 - Math.exp(-3 * dt));
+      fovPunch *= Math.exp(-6 * dt); shake *= Math.exp(-5 * dt);
+      const orbit = REDUCED ? 0 : Math.sin(t * .22) * .3;
+      const d = camDist - zoom;
+      camera.position.set(orbit + pointer.cx * .25 + rnd(-1, 1) * shake, 1.62 + Math.sin(t * .3) * .04 + rnd(-1, 1) * shake - pointer.cy * .05, d);
+      camera.lookAt(0, 1.45 + .0, 0);
+      camera.fov = fov - fovPunch; camera.updateProjectionMatrix();
+
+      // ---- apply professor pose ----
+      const p = pose;
+      P.body.position.y = p.by; P.body.rotation.x = p.lean; P.body.rotation.z = p.tilt; P.torso.scale.y = 1 + p.breath;
+      P.head.rotation.set(p.hx, p.hy, p.hz);
+      [[0, P.arms[0], p.L], [1, P.arms[1], p.R]].forEach(([i, a, A]) => {
+        const s = i === 0 ? -1 : 1;
+        a.sh.rotation.set(-A.x, 0, s * A.z); a.sh.position.y = 1.5 + p.sh; a.el.rotation.x = -A.e;
+      });
+      P.brows.forEach((b, i) => { const s = i === 0 ? -1 : 1; b.position.y = .405 + p.brow * .035; b.rotation.z = s * p.browR; });
+      P.eyes.forEach(e => e.scale.y = Math.max(.08, p.eye));
+      P.pupils.forEach(pu => pu.position.set(p.px * .02, p.py * .02, .037));
+      P.mouthOpen.scale.set(1.2 - p.mouth * .15, .1 + p.mouth * 1.0, .5);
+      P.mouthOpen.position.y = .14 - p.mouth * .02;
+      const sm = p.smile; P.smileArc.rotation.z = sm >= 0 ? Math.PI : 0; P.smileArc.scale.set(1, .12 + Math.abs(sm) * .9, 1);
+      P.smileArc.position.y = sm >= 0 ? .165 - sm * .01 : .115 + Math.abs(sm) * .01; P.smileArc.visible = p.mouth < .35;
+
+      // confetti
+      const C = confetti; let any = false;
+      for (let i = 0; i < C.N; i++) {
+        if (C.life[i] <= 0) continue; any = true; C.life[i] -= dt;
+        C.vel[i * 3 + 1] -= 6.5 * dt; C.vel[i * 3] *= .995;
+        C.pos[i * 3] += C.vel[i * 3] * dt; C.pos[i * 3 + 1] += C.vel[i * 3 + 1] * dt; C.pos[i * 3 + 2] += C.vel[i * 3 + 2] * dt;
+        if (C.life[i] <= 0 || C.pos[i * 3 + 1] < 0) { C.life[i] = 0; C.pos[i * 3 + 1] = -50; }
+      }
+      if (any) C.pts.geometry.attributes.position.needsUpdate = true;
+      const dp = dust.geometry.attributes.position.array;
+      for (let i = 0; i < dp.length; i += 3) { dp[i + 1] += Math.sin(t * .5 + i) * .0006 + .0002; if (dp[i + 1] > 3.4) dp[i + 1] = .4; }
+      dust.geometry.attributes.position.needsUpdate = true;
+      renderer.render(scene, camera);
+    },
+    force() { resize(true); }
+  };
+  return api;
+})();
+
+/* =========================================================
+   PROFESSOR BRAIN — moods blend smoothly into poses
+   ========================================================= */
+const Prof = (() => {
+  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, mouth: 0, smile: .25, eye: 1, lean: 0, tilt: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0,
+    L: { x: .5, z: .1, e: 1.55 }, R: { x: .5, z: .1, e: 1.55 } });
+  let cur = blank(), mood = 'idle', base = 'idle', mt = 0, md = 0, blinkT = rnd(2, 4), blink = 0, talkUntil = 0, speaking = false;
+  function setMood(m, dur = 0) { mood = m; mt = 0; md = dur; }
+  function setBase(m) { base = m; if (!md) mood = m; }
+  function talkFor(sec) { talkUntil = performance.now() + sec * 1000; }
+  const damp = (c, t, k, dt) => { for (const key in t) { if (typeof t[key] === 'object') damp(c[key], t[key], k, dt); else c[key] += (t[key] - c[key]) * (1 - Math.exp(-k * dt)); } };
+
+  function target(t, m, mt, env) {
+    const T = blank(), s = Math.sin, bob = s(t * 1.3);
+    T.breath = s(t * 1.6) * .012; T.hy = s(t * .5) * .08; T.hx = .03 + s(t * .7) * .02; T.hz = s(t * .4) * .03; T.by = s(t * 1.6) * .006;
+    T.px = s(t * .3) * .4; T.py = -.1;
+    switch (m) {
+      case 'greet': // wave
+        T.R = { x: .15, z: 2.3 + s(mt * 11) * .22, e: .5 + s(mt * 11) * .25 }; T.smile = 1; T.brow = .8; T.hz = .08; T.hy = -.12; T.L = { x: .5, z: .1, e: 1.6 + s(t * 2) * .1 }; break;
+      case 'present': // lecturing, expectant
+        T.R = { x: .75 + s(t * 1.4) * .08, z: .55, e: 1.7 }; T.L = { x: .55, z: .1, e: 1.6 }; T.brow = .5; T.hx = .1; T.lean = .05; T.hz = .06; T.smile = .35; T.py = -.5; break;
+      case 'impressed': {
+        const claps = mt < 1.7 ? Math.max(0, s(mt * 12)) : 0;
+        T.L = { x: .85, z: -.5 + claps * .3, e: 1.95 }; T.R = { x: .85, z: -.5 + claps * .3, e: 1.95 };
+        T.hx = .12 + s(mt * 6) * .09; T.brow = 1.2; T.smile = 1; T.lean = .04; T.by = Math.abs(s(mt * 6)) * .02; T.py = -.3; break; }
+      case 'shrug':
+        T.L = { x: .35, z: .75, e: 1.25 }; T.R = { x: .35, z: .75, e: 1.25 }; T.sh = .06; T.hy = s(mt * 7) * .22 * Math.exp(-mt * .8); T.hz = .12; T.brow = -.2; T.browR = .3; T.smile = -.8; T.py = .2; break;
+      case 'facepalm':
+        T.R = { x: 2.1, z: -.15, e: 2.45 }; T.L = { x: .5, z: .12, e: 1.5 }; T.hx = .38; T.hz = -.08; T.brow = -.4; T.browR = .5; T.smile = -.9; T.lean = .08; T.eye = .75; T.px = 0; T.py = .5; break;
+      case 'shock':
+        T.L = { x: .35, z: 1.05, e: .75 }; T.R = { x: .35, z: 1.05, e: .75 }; T.hx = -.08; T.lean = -.1; T.brow = 2; T.mouth = .85; T.smile = 0; T.sh = .05; T.by = Math.abs(s(mt * 18)) * .015; T.eye = 1.15; break;
+      case 'celebrate':
+        T.L = { x: .1, z: 2.55 + s(mt * 9) * .12, e: .35 }; T.R = { x: .1, z: 2.55 - s(mt * 9) * .12, e: .35 };
+        T.by = Math.abs(s(mt * 8)) * .09; T.smile = 1; T.brow = 1.3; T.hx = -.12; T.hz = s(mt * 4) * .1; T.mouth = .4 + Math.abs(s(mt * 8)) * .4; break;
+      case 'scheme': // steepled fingers, evil
+        T.L = { x: .95, z: -.52, e: 1.95 }; T.R = { x: .95, z: -.52, e: 1.95 }; T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.eye = .8; T.px = s(t * .8) * .8; break;
+      case 'think':
+        T.R = { x: 1.0, z: -.2, e: 2.15 }; T.hz = .12; T.hy = .15; T.brow = .6; T.browR = -.15; T.smile = 0; T.py = .6; T.px = .6; break;
+    }
+    // talking overlay
+    if (env > 0.01) {
+      T.mouth = Math.max(T.mouth, env * .9); T.hx += env * .05; T.hy += s(t * 3.1) * .05 * Math.min(1, env * 2);
+      if (m === 'idle' || m === 'present' || m === 'greet') { T.L.x += env * .12 * s(t * 5); T.L.z += env * .05; if (m !== 'greet') T.R.x += env * .12 * s(t * 4.4 + 1); }
+    }
+    return T;
+  }
+
+  function update(dt, t, env) {
+    mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
+    blinkT -= dt; if (blinkT <= 0) { blink = .16; blinkT = rnd(2, 5); }
+    const T = target(t, mood, mt, env);
+    if (blink > 0) { blink -= dt; T.eye = Math.max(.05, Math.abs(blink - .08) / .08 * (1 - .05)); }
+    damp(cur, T, mood === 'impressed' || mood === 'celebrate' || mood === 'shock' || mood === 'greet' ? 14 : 7, dt);
+    return cur;
+  }
+  return { update, setMood, setBase, talkFor, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return speaking; } };
+})();
+
+/* =========================================================
+   GAME
+   ========================================================= */
+const LAUNCH = new Date(2026, 11, 12);
+const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
+const RIGHT = ["Correct. I am as shocked as you are.", "Right. Do not let it go to your head.", "Yes. Even a broken clock, as they say.", "Correct. Suspiciously so.", "Adequate. Barely.", "Right. Someone has been reading."];
+const WRONG = ["Wrong. Please return your imaginary degree.", "Incorrect. Bold, though.", "No. I will pretend I did not see that.", "Wrong. Confidence is not a credential.", "Tragic. Fascinating, but tragic.", "Wrong. I will note it on your permanent record."];
+const STREAK = { 3: "Three in a row? Who taught you?", 5: "Five. I am beginning to feel threatened.", 8: "Eight. You are either brilliant or cheating." };
+const ASK = ["Well? Legit or nonsense?", "Think carefully. Or don't. Entertainment either way.", "Real, or rubbish?", "Commit to an answer, please.", "Do take your time. I bill by the hour."];
+const HELLO = ["Ah. A new student. Do try to keep up.", "Welcome. Please leave your confidence at the door.", "Sit. Listen. Be wrong, quietly."];
+const END = [[10, "Perfect score. I demand to see your notes."], [9, "Remarkable. You may sit near the front."], [7, "Respectable. Your mother would be mildly proud."], [5, "Adequate. The bar was low and you stepped over it."], [3, "A bold performance. Wrong, but bold."], [0, "Class dismissed. Possibly permanently."]];
+
+const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#mute');
+let bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
+
+const dayNum = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - LAUNCH) / 864e5)); };
+// Append-only bank: day N always serves claims [10N .. 10N+9]; adding claims never reshuffles past days.
+const dailySet = d => { const st = (d * 10) % bank.length; return Array.from({ length: Math.min(10, bank.length) }, (_, k) => bank[(st + k) % bank.length]); };
+function practiceSet() { const today = new Set(dailySet(dayNum()).map(c => c.id)); const pool = bank.filter(c => !today.has(c.id)); return [...(pool.length >= 10 ? pool : bank)].sort(() => Math.random() - .5).slice(0, 10); }
+const titleFor = s => { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; };
+
+function stageH() {
+  const h = innerHeight;
+  if (screenName === 'play') return clamp(h * .35, 240, 350);
+  if (screenName === 'end') return clamp(h * .42, 270, 400);
+  return clamp(h * .5, 300, 470);
+}
+function goto(name) { screenName = name; Scene3D.setHeight(stageH()); }
+function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && screenEl.firstElementChild.classList.add('fade'); }
+
+function say(text, o = {}) {
+  const el = $('#bub'); if (!el) return;
+  const dur = Snd.voice(o.voiceText || text, { pitch: o.pitch, rate: o.rate });
+  Prof.talkFor(dur);
+  clearInterval(typeTimer); el.textContent = ''; let n = 0;
+  const stepMs = clamp(dur * 1000 / Math.max(1, text.length), 16, 55);
+  typeTimer = setInterval(() => { n++; el.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typeTimer); }, stepMs);
+  el.animate([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+}
+
+/* ---------- home ---------- */
+function home() {
+  hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden';
+  let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily') || 'null'); } catch {}
+  if (saved && saved.day === dayNum()) return end(saved.score, saved.res, true, true);
+  goto('home'); Prof.setBase('idle'); Prof.setMood('greet', 2.6); Scene3D.zoomTo(0);
+  swap(`<div class="home"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
+    <h1>Bluff Professor</h1>
+    <p class="sub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
+    <button class="main" id="go">Attend today's lecture #${dayNum() + 1}</button>
+    <button class="ghost" id="pr">Practice round</button>
+    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims. One lecture a day.</p></div>`);
+  say(pick(HELLO), { pitch: 112 });
+  $('#go').onclick = () => { Snd.init(); Snd.tap(); start('daily'); };
+  $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
+}
+
+/* ---------- play ---------- */
+function start(m) {
+  mode = m; set = m === 'daily' ? dailySet(dayNum()) : practiceSet(); i = 0; score = 0; streak = 0; res = [];
+  goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
+  hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; updateHud();
+  swap(`<div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
+    <div class="bar"><i id="barfill"></i></div>
+    <div class="zone" id="zone"></div>
+    <div class="hint" id="hint"><span>← Nonsense</span><span>Legit →</span></div>
+    <div id="fb" class="fb hidden"></div>
+    <div class="btns" id="btns"><button class="no" id="bn">✕ Nonsense</button><button class="yes" id="by">✓ Legit</button></div>`);
+  $('#bn').onclick = () => answer(false); $('#by').onclick = () => answer(true);
+  showClaim('Class is in session. Try not to embarrass yourself.');
+}
+function updateHud() {
+  hudL.textContent = `Claim ${Math.min(i + 1, set.length)} of ${set.length}`;
+  streakEl.textContent = `🔥 ${streak}`; streakEl.classList.toggle('hot', streak >= 3);
+  if (streak >= 3) streakEl.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.2,.9,.3,1.4)' });
+}
+
+let card = null;
+function showClaim(intro) {
+  locked = false; const c = set[i]; updateHud();
+  $('#barfill').style.width = (i / set.length * 100) + '%';
+  $('#fb').classList.add('hidden'); $('#btns').style.display = 'flex'; $('#hint').style.display = 'flex';
+  const zone = $('#zone'); zone.innerHTML = '';
+  card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = `<div class="stamp l">NONSENSE</div><div class="stamp r">LEGIT</div><div class="cat">CLAIM ${i + 1}</div><p></p>`;
+  card.querySelector('p').textContent = c.t; zone.appendChild(card);
+  card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
+  Snd.page(); wireDrag(card);
+  Prof.setMood('present'); say(intro || pick(ASK), { voiceText: c.t });
+}
+
+function wireDrag(el) {
+  const L = el.querySelector('.l'), R = el.querySelector('.r'); let sx = 0, dx = 0, drag = false;
+  el.onpointerdown = e => { if (locked) return; drag = true; sx = e.clientX; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; el.style.cursor = 'grabbing'; };
+  el.onpointermove = e => {
+    if (!drag) return; dx = e.clientX - sx;
+    el.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg) rotateY(${dx / 14}deg)`;
+    L.style.opacity = clamp(-dx / 90, 0, 1); R.style.opacity = clamp(dx / 90, 0, 1);
+  };
+  el.onpointerup = el.onpointercancel = () => {
+    if (!drag) return; drag = false; el.style.cursor = '';
+    if (Math.abs(dx) > 90) answer(dx > 0, true);
+    else { el.style.transition = 'transform .4s cubic-bezier(.2,.9,.3,1.35)'; el.style.transform = ''; L.style.opacity = 0; R.style.opacity = 0; }
     dx = 0;
   };
 }
 
-function answer(guess) {
+function answer(guess, swiped) {
   if (locked) return; locked = true;
   const c = set[i], right = guess === c.a;
-  if (mode === 'daily') markSeen(c.id);
-  res.push(right);
-  if (right) { score++; streak++; } else streak = 0;
-  const card = $('#card');
-  card.style.transform = '';
+  res.push(right); if (right) { score++; streak++; } else streak = 0;
+  updateHud();
+  card.style.transition = 'transform .45s cubic-bezier(.2,.9,.3,1.3)'; card.style.transform = '';
   card.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0);
   card.classList.add(right ? 'ok' : 'bad');
-  $('#btns').style.display = 'none';
-  $('#bub').textContent = STREAK[streak] && right ? STREAK[streak] : pick(right ? RIGHT : WRONG);
-  const fb = $('#fb'); fb.classList.remove('hidden');
-  fb.innerHTML = `<div class="v ${right ? 'ok' : 'bad'}"></div><p class="why"></p><button id="nx"></button>`;
+  $('#btns').style.display = 'none'; $('#hint').style.display = 'none';
+  Snd.whoosh(guess ? 1 : -1);
+  setTimeout(() => right ? Snd.correct() : Snd.wrong(), 90);
+  buzz(right ? [12, 40, 12] : 90);
+  // professor reacts
+  const line = STREAK[streak] && right ? STREAK[streak] : pick(right ? RIGHT : WRONG);
+  if (right) {
+    if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
+    setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
+  } else { Prof.setMood(Math.random() < .5 ? 'facepalm' : 'shrug', 2.6); Scene3D.shake(.07); Scene3D.punch(-2); }
+  say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92 });
+  const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
+  const last = i + 1 >= set.length;
+  fb.innerHTML = `<div class="v ${right ? 'ok' : 'bad'}"></div><p class="why"></p><button class="main" id="nx"></button>`;
   fb.querySelector('.v').textContent = (right ? 'Correct' : 'Wrong') + ' — it is ' + (c.a ? 'LEGIT' : 'NONSENSE');
   fb.querySelector('.why').textContent = c.why;
-  const last = i + 1 >= set.length;
   $('#nx').textContent = last ? 'See my verdict →' : 'Next claim →';
-  $('#nx').onclick = () => { i++; play('Well? Legit or nonsense?'); };
+  $('#nx').onclick = () => { Snd.tap(); advance(guess); };
 }
-
+function advance(dir) {
+  if (locked === 'busy') return; locked = 'busy';
+  const d = dir ? 1 : -1; Snd.whoosh(d);
+  card.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${d * 130}%) rotate(${d * 24}deg)`, opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' });
+  setTimeout(() => { i++; if (i >= set.length) finish(); else showClaim(); }, 300);
+}
 function finish() {
-  if (mode === 'daily') {
-    try { localStorage.setItem('bp_daily', JSON.stringify({day: dayNum(), score, res})); } catch {}
-  }
+  if (mode === 'daily') { try { localStorage.setItem('bp_daily', JSON.stringify({ day: dayNum(), score, res })); } catch {} }
   end(score, res, mode === 'daily');
 }
 
-function end(s, r, daily) {
-  const grid = r.map(x => x ? '🟩' : '🟥').join('');
-  const t = titleFor(s);
+/* ---------- end ---------- */
+function end(s, r, daily, quiet) {
+  goto('end'); Prof.setBase('idle'); Scene3D.zoomTo(.1);
+  hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden';
+  const grid = r.map(x => x ? '🟩' : '🟥').join(''), t = titleFor(s);
   const label = daily ? `Bluff Professor #${dayNum() + 1}` : 'Bluff Professor (practice)';
   const text = `${label} 🎓\n${s}/${r.length} — ${t}\n${grid}\n${location.href.split('#')[0]}`;
-  app.innerHTML = `
-    <div class="center">
-      <div class="big">🎓</div>
-      <div class="title"></div>
-      <div style="font-size:1.3rem">${s} / ${r.length}</div>
-      <div class="grid">${grid}</div>
-      <button id="sh">Share my result</button>
-      <button class="ghost" id="pr">Practice round</button>
-      <p class="note">${daily ? 'The next lecture opens at midnight.' : 'Practice does not count toward your daily result.'}</p>
-    </div>`;
+  swap(`<div class="home" style="text-align:center"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
+    <div class="title"></div><div style="font-size:1.3rem">${s} / ${r.length}</div><div class="grid">${grid}</div>
+    <button class="main" id="sh">Share my result</button>
+    <button class="ghost" id="pr">Practice round</button>
+    <p class="note">${daily ? 'The next lecture opens at midnight.' : 'Practice does not count toward your daily result.'}</p></div>`);
   $('.title').textContent = t;
+  const line = END.find(([n]) => s >= n)[1];
+  const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
+  Prof.setMood(s >= 9 ? 'celebrate' : s >= 7 ? 'impressed' : s >= 5 ? 'scheme' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
+  setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98 }); }, 250);
+  if (!quiet) { Snd.fanfare(tier); if (s >= 8) { Scene3D.burst(170); setTimeout(() => Scene3D.burst(120), 600); } if (s === 10) Snd.evilChord(); buzz(s >= 7 ? [20, 40, 20, 40, 60] : 120); }
   $('#sh').onclick = async () => {
-    try {
-      if (navigator.share) await navigator.share({text});
-      else { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Copied!'; }
-    } catch {}
+    Snd.tap();
+    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Copied!'; } } catch {}
   };
-  $('#pr').onclick = () => start('practice');
+  $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
 }
 
+/* ---------- boot ---------- */
+muteBtn.onclick = () => { Snd.init(); Snd.setMuted(!Snd.muted); muteBtn.textContent = Snd.muted ? '🔇' : '🔊'; if (!Snd.muted) Snd.tap(); };
+muteBtn.textContent = Snd.muted ? '🔇' : '🔊';
+document.addEventListener('pointerdown', () => Snd.init(), { passive: true });
+
+let last = performance.now(), T = 0;
+function loop(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
+  let env = Snd.mouth();
+  if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
+  const pose = Prof.update(dt, T, env);
+  Scene3D.frame(dt, T, pose);
+  requestAnimationFrame(loop);
+}
+
+async function init() {
+  const ok = Scene3D.init($('#c'));
+  if (!ok) $('#stage').innerHTML = '<div style="font-size:7rem;text-align:center;padding-top:2rem">🧐</div>';
+  document.documentElement.style.setProperty('--sh', stageH() + 'px');
+  if (ok) { Scene3D.setHeight(stageH()); Scene3D.force(); requestAnimationFrame(loop); }
+  addEventListener('resize', () => { Scene3D.setHeight(stageH()); });
+  try { bank = await (await fetch('claims.json', { cache: 'no-cache' })).json(); }
+  catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
+  home();
+}
+window.__bp = { Prof, Scene3D, Snd, start, answer, home, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>
