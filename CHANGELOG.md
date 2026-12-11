@@ -81,3 +81,9 @@
 - The browser voice and the procedural mumble also drive vowel-aware shapes (ah, ee, oo, closed lips for m/b/p), resynchronised on word-boundary events where the browser provides them.
 - Mouth movement uses its own fast smoothing, separate from body animation, and the mouth width changes the 3D mouth shape.
 - Added automated lip-sync tests (vowel ordering, jaw opening, silence, text tracks).
+
+
+## Model download fallback
+
+- If the same-origin `/hf/` relay is missing (static-only hosting such as GitHub Pages) or errors, the game and voice studio now fetch the Kokoro files from Hugging Face directly instead of failing with "Could not locate file".
+- Added a regression test for the fallback.

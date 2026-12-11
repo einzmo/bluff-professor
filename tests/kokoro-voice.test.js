@@ -58,3 +58,14 @@ test('Kokoro checks for a usable GPU adapter before selecting WebGPU', async () 
   assert.match(game, /navigator\.gpu\.requestAdapter\(\)/);
   assert.match(game, /no usable WebGPU adapter; selecting WebAssembly directly/i);
 });
+
+
+test('model requests fall back to Hugging Face directly if the Worker relay is missing or failing', async () => {
+  const lab = await readFile(new URL('../voice-lab.html', import.meta.url), 'utf8');
+  const game = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  for (const html of [lab, game]) {
+    assert.match(html, /directHref/);
+    assert.match(html, /__bpProxyDead/);
+    assert.match(html, /https:\/\/huggingface\.co'\s*\+\s*normalizedPath/);
+  }
+});

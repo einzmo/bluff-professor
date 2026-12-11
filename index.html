@@ -544,8 +544,15 @@ const KokoroVoice = (() => {
           ? currentPrefix + url.pathname.slice(legacyPrefix.length)
           : url.pathname;
         const proxyUrl = new URL('/hf' + normalizedPath + url.search, location.origin);
-        if (input instanceof Request) return nativeFetch(new Request(proxyUrl.href, input), init);
-        return nativeFetch(proxyUrl.href, init);
+        const directHref = 'https://huggingface.co' + normalizedPath + url.search;
+        const viaProxy = () => input instanceof Request ? nativeFetch(new Request(proxyUrl.href, input), init) : nativeFetch(proxyUrl.href, init);
+        const direct = () => input instanceof Request ? nativeFetch(new Request(directHref, input), init) : nativeFetch(directHref, init);
+        // Prefer the same-origin Worker relay, but if it is missing (static-only hosting) or failing,
+        // fall back to Hugging Face directly so the neural voice still loads.
+        if (globalThis.__bpProxyDead) return direct();
+        return viaProxy().then(
+          r => (r.ok || r.status === 206 || r.status === 304 || r.status === 416) ? r : (r.status >= 500 && (globalThis.__bpProxyDead = true), direct()),
+          () => { globalThis.__bpProxyDead = true; return direct(); });
       }
       return nativeFetch(input, init);
     };
