@@ -4,9 +4,11 @@ import { readFile } from 'node:fs/promises';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 
-test('Kokoro neural voice is the selected default provider', () => {
+test('pre-generated neural voice is the selected default provider; live Kokoro stays dormant', () => {
+  assert.match(html, /VoiceProviders\.register\('recorded'/);
+  assert.match(html, /VoiceProviders\.select\('recorded'\)/);
+  assert.doesNotMatch(html, /VoiceProviders\.select\('kokoro'\)/);
   assert.match(html, /VoiceProviders\.register\('kokoro'/);
-  assert.match(html, /VoiceProviders\.select\('kokoro'\)/);
   assert.match(html, /kokoro-js@1\.2\.1/);
 });
 

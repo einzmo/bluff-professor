@@ -87,3 +87,12 @@
 
 - If the same-origin `/hf/` relay is missing (static-only hosting such as GitHub Pages) or errors, the game and voice studio now fetch the Kokoro files from Hugging Face directly instead of failing with "Could not locate file".
 - Added a regression test for the fallback.
+
+
+## Pre-generated neural voice (reliable)
+
+- The professor's voice is now recorded ahead of time with Kokoro (British male, bm_george) and served as small MP3 files in `voice/` (173 clips, about 4.5 MB). Nothing is downloaded from Hugging Face, no GPU is needed, and it works on any host.
+- Every claim and every professor line has a clip. Text with no clip falls back to the browser voice.
+- Lip sync reads the clip audio (jaw opening and rounded/wide vowel shapes), with pauses between sentences closing the lips.
+- The live in-browser Kokoro engine is still in the code but is no longer the default.
+- To add or change claims or lines, run `python tools/generate_voice.py --model-dir <kokoro-en-v0_19 folder>` (see the header of that file) and commit `voice/`. A test fails if a claim or line has no clip.
