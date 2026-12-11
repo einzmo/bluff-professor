@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Bluff Professor</title>
+<style>
+:root{--bg:#14110f;--card:#f4ead7;--ink:#2a2118;--gold:#d9a441;--ok:#5fb37a;--bad:#d9604c;--mut:#b9ab94}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{min-height:100dvh;background:radial-gradient(120% 80% at 50% 0%,#2a2018 0%,var(--bg) 60%);color:#f4ead7;font-family:Georgia,'Times New Roman',serif;display:flex;justify-content:center;overflow-x:hidden}
+#app{width:100%;max-width:480px;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;min-height:100dvh}
+h1{font-size:2.2rem;margin:.2em 0;line-height:1.05;color:var(--gold)}
+.sub{color:var(--mut);margin:0 0 1.2rem;font-style:italic}
+.center{margin:auto 0;text-align:center}
+.big{font-size:4rem;line-height:1}
+button{font-family:inherit;font-size:1.05rem;border:0;border-radius:14px;padding:14px 18px;cursor:pointer;color:var(--ink);background:var(--gold);font-weight:bold;width:100%}
+button.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);margin-top:10px}
+button:active{transform:scale(.98)}
+.top{display:flex;justify-content:space-between;color:var(--mut);font-size:.95rem;margin-bottom:8px}
+.bar{height:5px;background:#3a3026;border-radius:5px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.prof{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.av{font-size:2.2rem}
+.bubble{background:#2b2219;border:1px solid #43372a;border-radius:4px 16px 16px 16px;padding:10px 14px;font-style:italic;color:#e9dcc2;flex:1}
+.stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:230px}
+.card{position:relative;width:100%;background:var(--card);color:var(--ink);border-radius:20px;padding:30px 22px;box-shadow:0 12px 30px rgba(0,0,0,.5);touch-action:pan-y;user-select:none;border:4px solid transparent;transition:transform .25s,border-color .25s}
+.card p{margin:0;font-size:1.4rem;line-height:1.35;text-align:center}
+.card.ok{border-color:var(--ok)}
+.card.bad{border-color:var(--bad)}
+.stamp{position:absolute;top:10px;font-weight:bold;letter-spacing:.1em;font-size:.95rem;padding:3px 9px;border:3px solid;border-radius:8px;opacity:0;pointer-events:none}
+.stamp.l{left:12px;color:var(--bad);transform:rotate(-8deg)}
+.stamp.r{right:12px;color:var(--ok);transform:rotate(8deg)}
+.btns{display:flex;gap:12px;margin-top:14px}
+.btns .no{background:var(--bad);color:#fff}
+.btns .yes{background:var(--ok);color:#10261a}
+.fb{background:#241c14;border:1px solid #43372a;border-radius:16px;padding:14px;margin-top:12px}
+.fb.hidden{display:none}
+.v{font-weight:bold;margin-bottom:6px}
+.v.ok{color:var(--ok)}.v.bad{color:var(--bad)}
+.why{margin:0 0 12px;color:#e9dcc2;line-height:1.4}
+.title{font-size:1.7rem;color:var(--gold);margin:.3em 0}
+.grid{font-size:1.5rem;letter-spacing:.08em;margin:.6em 0}
+.note{color:var(--mut);font-size:.9rem;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const LAUNCH = new Date(2026, 11, 12); // local midnight, first daily lecture
+const TITLES = [
+  [0,'Confused Undergraduate'],[3,'Library Loiterer'],[5,'Adequate Adjunct'],
+  [7,'Suspiciously Confident Lecturer'],[9,'Distinguished Professor'],[10,'Tenured Menace']
+];
+const RIGHT = ["Correct. I am as shocked as you are.","Right. Do not let it go to your head.","Yes. Even a broken clock, as they say.","Correct. Suspiciously so.","Adequate. Barely.","Right. Someone has been reading."];
+const WRONG = ["Wrong. Please return your imaginary degree.","Incorrect. Bold, though.","No. I will pretend I did not see that.","Wrong. Confidence is not a credential.","Tragic. Fascinating, but tragic.","Wrong. I will note it on your permanent record."];
+const STREAK = {3:"Three in a row? Who taught you?",5:"Five. I am beginning to feel threatened.",8:"Eight. You are either brilliant or cheating."};
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+let bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily';
+
+function dayNum() {
+  const n = new Date();
+  const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  return Math.max(0, Math.round((t - LAUNCH) / 864e5));
+}
+// Append-only bank: day N always serves claims [10N .. 10N+9], so adding claims never reshuffles past days.
+function dailySet(d) {
+  const start = (d * 10) % bank.length;
+  return Array.from({length: Math.min(10, bank.length)}, (_, k) => bank[(start + k) % bank.length]);
+}
+function practiceSet() {
+  const today = new Set(dailySet(dayNum()).map(c => c.id));
+  const pool = bank.filter(c => !today.has(c.id));
+  const src = pool.length >= 10 ? pool : bank;
+  return [...src].sort(() => Math.random() - .5).slice(0, 10);
+}
+function titleFor(s) { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; }
+function seen() { try { return JSON.parse(localStorage.getItem('bp_seen') || '[]'); } catch { return []; } }
+function markSeen(id) { try { const s = new Set(seen()); s.add(id); localStorage.setItem('bp_seen', JSON.stringify([...s])); } catch {} }
+
+async function init() {
+  try { bank = await (await fetch('claims.json', {cache: 'no-cache'})).json(); }
+  catch (e) { app.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
+  home();
+}
+
+function home() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('bp_daily') || 'null'); } catch {}
+  if (saved && saved.day === dayNum()) return end(saved.score, saved.res, true);
+  app.innerHTML = `
+    <div class="center">
+      <div class="big">🧐</div>
+      <h1>Bluff Professor</h1>
+      <p class="sub">He states a fact. You decide whether it is real or nonsense. He will have opinions about your answer.</p>
+      <button id="go">Attend today's lecture #${dayNum() + 1}</button>
+      <button class="ghost" id="pr">Practice round</button>
+      <p class="note">Swipe right for Legit, left for Nonsense. 10 claims. One lecture a day.</p>
+    </div>`;
+  $('#go').onclick = () => start('daily');
+  $('#pr').onclick = () => start('practice');
+}
+
+function start(m) {
+  mode = m; set = m === 'daily' ? dailySet(dayNum()) : practiceSet();
+  i = 0; score = 0; streak = 0; res = []; play('Class is in session. Try not to embarrass yourself.');
+}
+
+function play(say) {
+  if (i >= set.length) return finish();
+  locked = false;
+  const c = set[i];
+  app.innerHTML = `
+    <div class="top"><span>Claim ${i + 1} of ${set.length}</span><span>🔥 ${streak}</span></div>
+    <div class="bar"><i style="width:${(i / set.length) * 100}%"></i></div>
+    <div class="prof"><div class="av">🧐</div><div class="bubble" id="bub"></div></div>
+    <div class="stage"><div class="card" id="card"><div class="stamp l">NONSENSE</div><div class="stamp r">LEGIT</div><p id="claim"></p></div></div>
+    <div id="fb" class="fb hidden"></div>
+    <div class="btns" id="btns"><button class="no" id="bn">✕ Nonsense</button><button class="yes" id="by">✓ Legit</button></div>`;
+  $('#bub').textContent = say;
+  $('#claim').textContent = c.t;
+  $('#bn').onclick = () => answer(false);
+  $('#by').onclick = () => answer(true);
+
+  const card = $('#card'), L = card.querySelector('.l'), R = card.querySelector('.r');
+  let sx = 0, dx = 0, drag = false;
+  const reset = () => { card.style.transform = ''; L.style.opacity = 0; R.style.opacity = 0; };
+  card.onpointerdown = e => { if (locked) return; drag = true; sx = e.clientX; card.setPointerCapture(e.pointerId); card.style.transition = 'none'; };
+  card.onpointermove = e => {
+    if (!drag) return;
+    dx = e.clientX - sx;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+    L.style.opacity = Math.min(1, Math.max(0, -dx / 100));
+    R.style.opacity = Math.min(1, Math.max(0, dx / 100));
+  };
+  card.onpointerup = card.onpointercancel = () => {
+    if (!drag) return; drag = false; card.style.transition = '';
+    if (Math.abs(dx) > 90) answer(dx > 0); else reset();
+    dx = 0;
+  };
+}
+
+function answer(guess) {
+  if (locked) return; locked = true;
+  const c = set[i], right = guess === c.a;
+  if (mode === 'daily') markSeen(c.id);
+  res.push(right);
+  if (right) { score++; streak++; } else streak = 0;
+  const card = $('#card');
+  card.style.transform = '';
+  card.querySelectorAll('.stamp').forEach(s => s.style.opacity = 0);
+  card.classList.add(right ? 'ok' : 'bad');
+  $('#btns').style.display = 'none';
+  $('#bub').textContent = STREAK[streak] && right ? STREAK[streak] : pick(right ? RIGHT : WRONG);
+  const fb = $('#fb'); fb.classList.remove('hidden');
+  fb.innerHTML = `<div class="v ${right ? 'ok' : 'bad'}"></div><p class="why"></p><button id="nx"></button>`;
+  fb.querySelector('.v').textContent = (right ? 'Correct' : 'Wrong') + ' — it is ' + (c.a ? 'LEGIT' : 'NONSENSE');
+  fb.querySelector('.why').textContent = c.why;
+  const last = i + 1 >= set.length;
+  $('#nx').textContent = last ? 'See my verdict →' : 'Next claim →';
+  $('#nx').onclick = () => { i++; play('Well? Legit or nonsense?'); };
+}
+
+function finish() {
+  if (mode === 'daily') {
+    try { localStorage.setItem('bp_daily', JSON.stringify({day: dayNum(), score, res})); } catch {}
+  }
+  end(score, res, mode === 'daily');
+}
+
+function end(s, r, daily) {
+  const grid = r.map(x => x ? '🟩' : '🟥').join('');
+  const t = titleFor(s);
+  const label = daily ? `Bluff Professor #${dayNum() + 1}` : 'Bluff Professor (practice)';
+  const text = `${label} 🎓\n${s}/${r.length} — ${t}\n${grid}\n${location.href.split('#')[0]}`;
+  app.innerHTML = `
+    <div class="center">
+      <div class="big">🎓</div>
+      <div class="title"></div>
+      <div style="font-size:1.3rem">${s} / ${r.length}</div>
+      <div class="grid">${grid}</div>
+      <button id="sh">Share my result</button>
+      <button class="ghost" id="pr">Practice round</button>
+      <p class="note">${daily ? 'The next lecture opens at midnight.' : 'Practice does not count toward your daily result.'}</p>
+    </div>`;
+  $('.title').textContent = t;
+  $('#sh').onclick = async () => {
+    try {
+      if (navigator.share) await navigator.share({text});
+      else { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Copied!'; }
+    } catch {}
+  };
+  $('#pr').onclick = () => start('practice');
+}
+
+init();
+</script>
+</body>
+</html>
