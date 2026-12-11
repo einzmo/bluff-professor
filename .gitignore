@@ -1,0 +1,5 @@
+.env
+node_modules/
+.voice-previews/
+*.log
+.DS_Store

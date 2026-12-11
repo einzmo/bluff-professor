@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#14110f">
+<meta name="description" content="A sharp-witted professor presents ten curious claims. You have sixty seconds to decide what is legitimate and what is nonsense.">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="apple-touch-icon" href="./favicon.svg">
 <title>Bluff Professor</title>
 <style>
 :root{--bg:#14110f;--card:#f4ead7;--ink:#2a2118;--gold:#d9a441;--ok:#5fb37a;--bad:#d9604c;--mut:#b9ab94;--sh:340px}
@@ -57,17 +61,65 @@ button.ghost:active{transform:scale(.98)}
 .fade{animation:fade .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fade{animation:none}}
+
+/* =========================================================
+   PREMIUM EDITORIAL PASS — warm dark-academia, mobile-first
+   ========================================================= */
+:root{--bg:#100f10;--card:#f5eddf;--ink:#211b18;--gold:#d8b36b;--mut:#c1b29b;--ok:#72bd8b;--bad:#d97769;--sh:340px}
+html,body{background:radial-gradient(ellipse at 50% 12%,#30221d 0%,#171312 44%,#0d0d0e 100%);min-height:100%;}
+body{font-family:Georgia,'Iowan Old Style','Palatino Linotype',serif;letter-spacing:.005em}
+#wrap{max-width:560px;background:linear-gradient(180deg,rgba(26,20,18,.1),rgba(8,8,9,.24));}
+#stage{filter:saturate(.88) contrast(1.04);-webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent);mask-image:linear-gradient(to bottom,#000 84%,transparent)}
+#hud{left:12px;right:12px;gap:7px;align-items:flex-start}
+.pill{background:rgba(13,12,12,.76);border:1px solid rgba(216,179,107,.32);box-shadow:0 6px 20px rgba(0,0,0,.18);color:#f0e5d2;font-variant-numeric:tabular-nums;backdrop-filter:blur(12px)}
+#mute,#voice,#music{width:38px;height:38px;border-radius:12px;background:rgba(13,12,12,.78);border:1px solid rgba(216,179,107,.35);color:#e7d4ad;font-size:1rem;transition:background .2s,border-color .2s,transform .15s}
+#mute:active,#voice:active,#music:active{transform:scale(.92)}
+.timer{font-weight:bold;letter-spacing:.08em;min-width:64px;text-align:center}.timerline{display:flex;justify-content:space-between;color:#bba47b;font-size:.68rem;letter-spacing:.18em;margin:0 3px 4px;font-weight:bold}.timerbar{height:3px;margin:0 2px 9px}.timerbar i{background:linear-gradient(90deg,#b77d52,#e6c987)}.edition-label{color:#b99a60;font-size:.72rem;letter-spacing:.22em;margin:.2rem 0 .4rem}.result-score{font-size:2.5rem;color:#f2e6d1;font-weight:bold;margin:.25rem 0}.result-score span{font-size:1.3rem;color:#b9a98e}.result-home .grid{margin:.45em 0 .8em}.timeout-note{color:#d9a090;font-size:.9rem}.source-link{display:inline-block;color:#d9b66f;font-size:.8rem;margin:0 0 10px;text-decoration:underline;text-underline-offset:3px}
+.timer.urgent{color:#ffb5a8;border-color:#d97769;animation:timerPulse .7s ease-in-out infinite alternate}
+@keyframes timerPulse{to{box-shadow:0 0 18px rgba(217,119,105,.38);transform:scale(1.04)}}
+h1{font-size:clamp(2.45rem,9vw,3.35rem);letter-spacing:-.045em;color:#e3c17d;text-shadow:0 3px 28px rgba(216,179,107,.22)}
+.sub{max-width:390px;margin:0 auto 1.35rem;color:#c9b99f;line-height:1.55;font-size:1rem}
+.home{padding:0 3px}
+button.main,button.ghost{border-radius:12px;letter-spacing:.015em}
+button.main{background:linear-gradient(180deg,#ead19a,#c69c58);box-shadow:0 3px 0 #876536,0 12px 26px rgba(0,0,0,.3);color:#251c13}
+button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,14,13,.4)}
+.bubble{background:linear-gradient(145deg,#f7efdf,#e9dbc1);border:1px solid rgba(130,94,46,.2);box-shadow:0 12px 30px rgba(0,0,0,.32);font-style:normal;font-size:.98rem;line-height:1.42}
+.bubble::before{border-bottom-color:#f7efdf}
+.bar{height:6px;background:#3a2c25;border:1px solid rgba(216,179,107,.12);margin:2px 2px 14px}
+.bar i{background:linear-gradient(90deg,#9c7541,#e5c27b)}
+.zone{min-height:160px}
+.card{border-radius:13px;border:1px solid rgba(113,81,43,.22);outline:1px solid rgba(255,255,255,.25);outline-offset:-7px;background:radial-gradient(circle at 50% 0%,#fff8e9,#efe2c9 72%);box-shadow:0 22px 48px rgba(0,0,0,.42),inset 0 0 0 1px rgba(120,90,40,.12);padding:33px 24px 29px}
+.card p{font-size:clamp(1.18rem,4.7vw,1.42rem);font-weight:600;line-height:1.38;letter-spacing:-.015em}
+.cat{letter-spacing:.25em;color:#9a8058;font-weight:bold}
+.btns{gap:10px;margin-top:14px}
+.btns button{border-radius:11px;padding:15px 9px;min-height:54px;letter-spacing:.01em}
+.btns .no{background:linear-gradient(180deg,#d87968,#ad493d);box-shadow:0 3px 0 #79332c}
+.btns .yes{background:linear-gradient(180deg,#83c694,#559c6a);box-shadow:0 3px 0 #316746}
+.fb{background:linear-gradient(145deg,#211a17,#181313);border-color:rgba(216,179,107,.28);box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.why{color:#e5d9c6;font-size:.96rem;line-height:1.5}
+.title{color:#e3c17d;letter-spacing:-.03em}
+.note{color:#b7a58b;line-height:1.5}
+.voiceLabLink{display:inline-block;margin-top:16px;color:#d9bd82;font-size:.86rem;text-decoration:underline;text-underline-offset:4px;opacity:.9}.voiceLabLink:hover{color:#f0d9a8}
+#screen{padding-bottom:10px}
+@media(max-height:700px){:root{--sh:270px}#spacer{height:calc(var(--sh) - 24px)}#stage{height:var(--sh)}.card{padding:25px 20px 23px}.zone{min-height:130px}.bubbleWrap{margin-bottom:7px}}
+@media(max-width:380px){#ui{padding-left:12px;padding-right:12px}#hud{left:9px;right:9px}.pill{font-size:.78rem;padding:6px 9px}#mute,#voice,#music{width:34px;height:34px}h1{font-size:2.35rem}.card p{font-size:1.12rem}.btns button{font-size:.96rem}}
+@media(prefers-reduced-motion:reduce){.timer.urgent{animation:none}*{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
 <div id="wrap">
   <div id="stage"><canvas id="c"></canvas></div>
   <div id="hud">
-    <div id="hudL" class="pill" style="visibility:hidden">Claim 1 of 10</div>
-    <div style="display:flex;gap:8px;align-items:center">
+    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+      <div id="hudL" class="pill" style="visibility:hidden" aria-label="Claim progress">1 / 10</div>
+      <div id="timer" class="pill timer" style="visibility:hidden" aria-live="off">01:00</div>
+    </div>
+    <div style="display:flex;gap:7px;align-items:center">
       <div id="streak" class="pill" style="visibility:hidden">🔥 0</div>
-      <button id="voice" aria-label="Toggle professor voice">🗣️</button>
-      <button id="mute" aria-label="Toggle sound">🔊</button>
+      <button id="voice" aria-label="Toggle professor voice" title="Professor voice">🗣️</button>
+      <button id="music" aria-label="Toggle background music" title="Background music">♫</button>
+      <button id="mute" aria-label="Toggle sound effects" title="Sound effects">✦</button>
     </div>
   </div>
   <div id="ui"><div id="spacer"></div><div id="screen"></div></div>
@@ -86,8 +138,8 @@ const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch {} 
    SOUND — everything is synthesised, no audio files
    ========================================================= */
 const Snd = (() => {
-  let ctx = null, master, sfx, mus, rev, muted = false, musicOn = false, timer = null, nextT = 0, step = 0, noiseBuf, prevVoice = null;
-  try { muted = localStorage.getItem('bp_mute') === '1'; } catch {}
+  let ctx = null, master, sfx, mus, vox, rev, muted = false, sfxMuted = false, musicMuted = false, musicOn = false, timer = null, nextT = 0, step = 0, noiseBuf, prevVoice = null;
+  try { sfxMuted = localStorage.getItem('bp_sfx') === '1' || localStorage.getItem('bp_mute') === '1'; musicMuted = localStorage.getItem('bp_music') === '1'; } catch {}
   let syl = [];
 
   function init() {
@@ -96,8 +148,9 @@ const Snd = (() => {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = muted ? 0 : 1;
     const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
-    sfx = ctx.createGain(); sfx.gain.value = .9; sfx.connect(master);
-    mus = ctx.createGain(); mus.gain.value = .55; mus.connect(master);
+    sfx = ctx.createGain(); sfx.gain.value = sfxMuted ? 0 : .9; sfx.connect(master);
+    mus = ctx.createGain(); mus.gain.value = musicMuted ? 0 : .42; mus.connect(master);
+    vox = ctx.createGain(); vox.gain.value = .9; vox.connect(master);
     // cheap reverb from decaying noise
     const len = ctx.sampleRate * 1.3, ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
@@ -174,7 +227,7 @@ const Snd = (() => {
     if (!ctx || muted) return fallback;
     if (prevVoice) prevVoice.gain.setTargetAtTime(0, ctx.currentTime, .02);
     const bus = ctx.createGain(); bus.gain.value = o.v ?? .5; prevVoice = bus;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; bus.connect(lp); lp.connect(sfx);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; bus.connect(lp); lp.connect(vox || master);
     const sd = ctx.createGain(); sd.gain.value = .25; lp.connect(sd); sd.connect(rev);
     const base = o.pitch || 118, rate = o.rate || 1;
     const words = text.replace(/[^\w\s?!.,']/g, '').split(/\s+/).filter(Boolean);
@@ -230,11 +283,10 @@ const Snd = (() => {
     if (!ctx || musicOn) return; musicOn = true; nextT = ctx.currentTime + .1; step = 0;
     timer = setInterval(() => { if (!ctx || ctx.state !== 'running') { nextT = Math.max(nextT, (ctx ? ctx.currentTime : 0) + .05); return; } while (nextT < ctx.currentTime + .25) { sched(step++, nextT); nextT += EIGHTH; } }, 70);
   }
-  function setMuted(m) {
-    muted = m; try { localStorage.setItem('bp_mute', m ? '1' : '0'); } catch {}
-    if (master) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05);
-  }
-  return { init, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, get muted() { return muted; }, get on() { return !!ctx; } };
+  function setMuted(m) { muted = m; try { localStorage.setItem('bp_mute', m ? '1' : '0'); } catch {} if (master && ctx) master.gain.setTargetAtTime(m ? 0 : 1, ctx.currentTime, .05); }
+  function setSfxMuted(m) { sfxMuted = m; try { localStorage.setItem('bp_sfx', m ? '1' : '0'); } catch {} if (sfx && ctx) sfx.gain.setTargetAtTime(m ? 0 : .9, ctx.currentTime, .05); }
+  function setMusicMuted(m) { musicMuted = m; try { localStorage.setItem('bp_music', m ? '1' : '0'); } catch {} if (mus && ctx) mus.gain.setTargetAtTime(m ? 0 : .42, ctx.currentTime, .08); }
+  return { init, tap, whoosh, page, correct, wrong, clap, streak, fanfare, evilChord, voice, mouth, setMuted, setSfxMuted, setMusicMuted, get muted() { return muted || sfxMuted; }, get sfxMuted() { return sfxMuted; }, get musicMuted() { return musicMuted; }, get on() { return !!ctx; } };
 })();
 
 /* =========================================================
@@ -247,16 +299,16 @@ const Speech = (() => {
   function pickVoice() {
     if (!ok) return;
     const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)); if (!vs.length) return;
-    const prefs = [/google uk english male/i, /daniel/i, /arthur/i, /oliver/i, /alex/i, /fred/i, /ryan/i, /guy/i, /george/i, /david/i, /mark/i, /james/i, /male/i, /^en-gb/i];
+    const prefs = [/daniel.*(uk|british)/i, /google uk english male/i, /arthur/i, /oliver/i, /george/i, /ryan/i, /guy/i, /male.*en-gb/i, /^en-gb/i, /english.*uk/i];
     for (const re of prefs) { const v = vs.find(v => re.test(v.name) || re.test(v.lang)); if (v) { voice = v; return; } }
     voice = vs[0];
   }
   if (ok) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-  const usable = () => ok && enabled && !Snd.muted;
+  const usable = () => ok && enabled;
   function cancel() { if (!ok) return; try { speechSynthesis.cancel(); } catch {} speaking = false; clearTimeout(safety); }
   function speak(text, o = {}) {
     cancel();
-    const rate = clamp(o.rate || .92, .6, 1.3), pitch = clamp(((o.pitch || 118) - 55) / 110, .25, 1);
+    const rate = clamp(o.rate || .92, .6, 1.3), pitch = clamp(.88 + ((o.pitch || 118) - 118) * .003, .78, 1.0);
     const est = .4 + text.length * .068 / rate;
     if (!voice) pickVoice();
     const u = new SpeechSynthesisUtterance(text);
@@ -279,6 +331,195 @@ const Speech = (() => {
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return { ok, usable, speak, cancel, mouth, set, get enabled() { return enabled; }, get active() { return speaking; } };
 })();
+
+/* =========================================================
+   VOICE PROVIDER ADAPTER — browser TTS now, swappable later
+   ========================================================= */
+const VoiceProviders = (() => {
+  const adapters = new Map(); let selected = 'browser';
+  adapters.set('browser', {
+    available: () => Speech.ok,
+    speak: (text, opts) => Speech.speak(text, opts),
+    cancel: () => Speech.cancel(),
+    mouth: () => Speech.mouth(),
+    get active() { return Speech.active; }
+  });
+  function register(name, adapter) {
+    if (!name || !adapter || typeof adapter.speak !== 'function' || typeof adapter.cancel !== 'function') throw new Error('Voice adapter requires speak() and cancel() methods.');
+    adapters.set(name, adapter); return true;
+  }
+  function select(name) {
+    const adapter = adapters.get(name); if (!adapter) return false;
+    try { if (adapter.available && !adapter.available()) return false; } catch { return false; }
+    cancel(); selected = name; return true;
+  }
+  const current = () => adapters.get(selected);
+  function available() {
+    const a = current(); try { if (a && (!a.available || !!a.available())) return true; } catch {}
+    const browser = adapters.get('browser');
+    try { if (selected !== 'browser' && browser && browser.available()) { cancel(); selected = 'browser'; return true; } } catch {}
+    return false;
+  }
+  function speak(text, opts) {
+    if (!available()) return -1; const a = current();
+    try {
+      const result = a.speak(text, opts);
+      if (result && typeof result.then === 'function') {
+        result.catch(() => { if (selected !== 'browser') { cancel(); selected = 'browser'; adapters.get('browser').speak(text, opts); } });
+        return .4 + text.length * .06;
+      }
+      return Number.isFinite(result) ? result : .4 + text.length * .06;
+    } catch (e) {
+      if (selected !== 'browser') { cancel(); selected = 'browser'; try { return adapters.get('browser').speak(text, opts); } catch {} }
+      return -1;
+    }
+  }
+  function cancel() { const a = current(); if (a) { try { a.cancel(); } catch {} } }
+  function mouth() { const a = current(); try { return a && a.mouth ? a.mouth() : 0; } catch { return 0; } }
+  function active() { const a = current(); try { return !!(a && (typeof a.active === 'function' ? a.active() : a.active)); } catch { return false; } }
+  // Optional adapter injection remains available for future providers. The active
+  // Kokoro provider below runs locally in the browser and requires no API secret.
+  if (window.BluffProfessorVoiceProvider) {
+    try { register('custom', window.BluffProfessorVoiceProvider); select('custom'); } catch (e) { console.warn('Custom voice adapter was not registered:', e); }
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
+  return { register, select, available, speak, cancel, mouth, active, get selected() { return selected; } };
+})();
+
+/* =========================================================
+   KOKORO NEURAL VOICE — browser-local, no API key or backend
+   ========================================================= */
+const KokoroVoice = (() => {
+  const MODEL = 'onnx-community/Kokoro-82M-ONNX';
+  const VOICES = ['bm_george', 'bm_fable', 'bm_daniel', 'bm_lewis'];
+  let engine = null, loading = null, ctx = null, source = null, analyser = null;
+  let active = false, generation = 0, envelope = 0, samples = null, voice = 'bm_george';
+  let gestureReady = false, releaseGesture;
+  const gestureGate = new Promise(resolve => { releaseGesture = resolve; });
+  try { const saved = localStorage.getItem('bp_kokoro_voice'); if (VOICES.includes(saved)) voice = saved; } catch {}
+
+  function unlock() {
+    gestureReady = true; if (releaseGesture) { releaseGesture(); releaseGesture = null; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) throw new Error('This browser does not support Web Audio.');
+    if (!ctx) ctx = new AC();
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  }
+  document.addEventListener('pointerdown', unlock, { passive: true });
+  document.addEventListener('keydown', unlock);
+  function cancel() {
+    generation++; active = false; envelope = 0;
+    if (source) { try { source.stop(); } catch {} try { source.disconnect(); } catch {} source = null; }
+  }
+  // Route model-file downloads through this site's Worker. This avoids
+  // browser CORS failures on Hugging Face's cross-origin/Xet redirects.
+  function installModelFetchProxy() {
+    if (globalThis.__bpHfProxyInstalled) return;
+    const nativeFetch = window.fetch.bind(window);
+    window.fetch = (input, init) => {
+      let raw = input instanceof Request ? input.url : input;
+      let url;
+      try { url = new URL(raw, location.href); } catch { return nativeFetch(input, init); }
+      const currentPrefix = '/onnx-community/Kokoro-82M-ONNX/';
+      const legacyPrefix = '/onnx-community/Kokoro-82M-v1.0-ONNX/';
+      if (url.hostname === 'huggingface.co' &&
+          (url.pathname.startsWith(currentPrefix) || url.pathname.startsWith(legacyPrefix))) {
+        // kokoro-js may retain a legacy default voicePath. Normalize it to the
+        // verified current repo, and route both model and voice assets via Worker.
+        const normalizedPath = url.pathname.startsWith(legacyPrefix)
+          ? currentPrefix + url.pathname.slice(legacyPrefix.length)
+          : url.pathname;
+        const proxyUrl = new URL('/hf' + normalizedPath + url.search, location.origin);
+        if (input instanceof Request) return nativeFetch(new Request(proxyUrl.href, input), init);
+        return nativeFetch(proxyUrl.href, init);
+      }
+      return nativeFetch(input, init);
+    };
+    globalThis.__bpHfProxyInstalled = true;
+  }
+  async function load() {
+    if (engine) return engine;
+    if (loading) return loading;
+    loading = (async () => {
+      installModelFetchProxy();
+      const { KokoroTTS } = await import('https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/+esm');
+      let gpuAvailable = false;
+      try {
+        gpuAvailable = !!(navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' && await navigator.gpu.requestAdapter());
+      } catch { gpuAvailable = false; }
+      if (gpuAvailable) {
+        try {
+          engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'webgpu' });
+          return engine;
+        } catch (gpuError) {
+          console.info('Kokoro: GPU initialisation failed; switching to WebAssembly.', gpuError);
+        }
+      } else {
+        console.info('Kokoro: no usable WebGPU adapter; selecting WebAssembly directly.');
+      }
+      engine = await KokoroTTS.from_pretrained(MODEL, { dtype: 'q8', device: 'wasm' });
+      return engine;
+    })().catch(error => { loading = null; throw error; });
+    return loading;
+  }
+  async function speak(text, opts = {}) {
+    cancel(); const ticket = generation;
+    if (!gestureReady) await gestureGate;
+    unlock();
+    const tts = await load();
+    if (ticket !== generation) return 0;
+    const audio = await tts.generate(String(text).slice(0, 480), {
+      voice,
+      speed: clamp(opts.rate || .92, .78, 1.12)
+    });
+    if (ticket !== generation) return 0;
+    if (!audio || !audio.audio || !audio.audio.length) throw new Error('Kokoro returned an empty audio clip.');
+    if (ctx.state === 'suspended') await ctx.resume();
+    const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
+    const rate = audio.sampling_rate || audio.sample_rate || 24000;
+    const buffer = ctx.createBuffer(1, pcm.length, rate);
+    buffer.copyToChannel(pcm, 0);
+    source = ctx.createBufferSource(); source.buffer = buffer;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
+    source.connect(analyser); analyser.connect(ctx.destination);
+    samples = new Float32Array(analyser.fftSize);
+    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; source = null; } };
+    active = true; source.start(0);
+    return buffer.duration;
+  }
+  function mouth() {
+    if (!active || !analyser || !samples) return 0;
+    analyser.getFloatTimeDomainData(samples);
+    let sum = 0;
+    for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+    const rms = Math.sqrt(sum / samples.length);
+    const target = clamp((rms - .008) * 8.5, 0, .92);
+    envelope += (target - envelope) * (target > envelope ? .62 : .28);
+    return envelope;
+  }
+  function setVoice(id) {
+    if (!VOICES.includes(id)) return false;
+    voice = id; try { localStorage.setItem('bp_kokoro_voice', id); } catch {}
+    return true;
+  }
+  return {
+    speak, cancel, mouth, load, setVoice, get voice() { return voice; },
+    get active() { return active; }, get ready() { return !!engine; },
+    get loading() { return !!loading; }
+  };
+})();
+
+// Register the local neural voice immediately. Model weights are downloaded only
+// when the professor first speaks, then cached by the browser for later visits.
+VoiceProviders.register('kokoro', {
+  available: () => true,
+  speak: (text, opts) => KokoroVoice.speak(text, opts),
+  cancel: () => KokoroVoice.cancel(),
+  mouth: () => KokoroVoice.mouth(),
+  get active() { return KokoroVoice.active; }
+});
+VoiceProviders.select('kokoro');
+console.info('Bluff Professor: Kokoro neural voice selected; model will load on first speech.');
 
 /* =========================================================
    THE PROFESSOR'S LINES — situational, never repeating back to back
@@ -306,7 +547,10 @@ const Lines = (() => {
     end7: ["Respectable. Your mother would be mildly proud.", "Seven or eight. Solid. Unremarkable. Solid."],
     end5: ["Adequate. The bar was low and you stepped over it.", "A pass. Barely. I will allow it."],
     end3: ["A bold performance. Wrong, but bold.", "You tried. Nobody can take that from you. I will try."],
-    end0: ["Class dismissed. Possibly permanently.", "I have seen better results from guessing. Actually, you were worse than guessing."]
+    end0: ["Class dismissed. Possibly permanently.", "I have seen better results from guessing. Actually, you were worse than guessing."],
+    timeout: ["Time. I would say you ran out of it, but I suspect you misplaced it.", "The bell has rung. Your answers remain under investigation.", "A minute has passed. Your academic prospects have not.", "Time is up. At least one of us has been productive."],
+    perfect: ["A perfect score. I shall deny this happened if asked.", "Ten out of ten. You may borrow my good pen. Supervised.", "Magnificent. I dislike how much I enjoyed that."],
+    duel: ["A challenger. Excellent. I do enjoy a public examination.", "Bring me your finest rival. I have sharpened my red pen."]
   };
   const used = {};
   function pickLine(k) {
@@ -467,18 +711,20 @@ const Scene3D = (() => {
   }
 
   function init(canvas) {
+    const mobileGPU = matchMedia('(max-width: 700px), (pointer: coarse)').matches;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobileGPU, alpha: true, powerPreference: 'high-performance' });
     } catch (e) { return false; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileGPU ? 1.25 : 1.5));
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     THREE.ColorManagement.enabled = true; renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
-    scene = new THREE.Scene(); scene.background = new THREE.Color(0x1a130e); scene.fog = new THREE.Fog(0x1a130e, 7, 14);
+    scene = new THREE.Scene(); scene.background = new THREE.Color(0x17100f); scene.fog = new THREE.Fog(0x17100f, 7, 14);
     camera = new THREE.PerspectiveCamera(fov, 1, .1, 40);
     scene.add(new THREE.HemisphereLight(0xffe6c0, 0x2a1a10, .5));
     const key = new THREE.DirectionalLight(0xfff0d8, 1.0); key.position.set(2.2, 4.2, 4); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3.2, bottom: -1, near: .5, far: 12 }); key.shadow.bias = -.0004; scene.add(key);
-    const rim = new THREE.DirectionalLight(0x7aa8ff, .8); rim.position.set(-3, 3, -2); scene.add(rim);
+    key.shadow.mapSize.set(mobileGPU ? 512 : 1024, mobileGPU ? 512 : 1024); Object.assign(key.shadow.camera, { left: -2.5, right: 2.5, top: 3.2, bottom: -1, near: .5, far: 12 }); key.shadow.bias = -.0004; scene.add(key);
+    const rim = new THREE.DirectionalLight(0xc69b61, .9); rim.position.set(-3, 3, -2); scene.add(rim);
+    const warmFill = new THREE.PointLight(0xb87545, .22, 7); warmFill.position.set(-2.2, 1.4, 2.8); scene.add(warmFill);
     buildRoom(); scene.add(buildLectern()); scene.add(buildProfessor()); buildFX();
     clock = new THREE.Clock(); ok = true;
     window.addEventListener('pointermove', e => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; });
@@ -512,7 +758,8 @@ const Scene3D = (() => {
       const d = camDist - zoom;
       camera.position.set(orbit + pointer.cx * .25 + rnd(-1, 1) * shake, 1.62 + Math.sin(t * .3) * .04 + rnd(-1, 1) * shake - pointer.cy * .05, d);
       camera.lookAt(0, 1.45 + .0, 0);
-      camera.fov = fov - fovPunch; camera.updateProjectionMatrix();
+      const nextFov = fov - fovPunch;
+      if (Math.abs(camera.fov - nextFov) > .001) { camera.fov = nextFov; camera.updateProjectionMatrix(); }
 
       // ---- apply professor pose ----
       const p = pose;
@@ -564,7 +811,7 @@ const Prof = (() => {
   function target(t, m, mt, env) {
     const T = blank(), s = Math.sin, bob = s(t * 1.3);
     T.breath = s(t * 1.6) * .012; T.hy = s(t * .5) * .08; T.hx = .03 + s(t * .7) * .02; T.hz = s(t * .4) * .03; T.by = s(t * 1.6) * .006;
-    T.px = s(t * .3) * .4; T.py = -.1;
+    T.px = s(t * .3) * .4 + Math.sin(t * .17) * .08; T.py = -.1 + Math.sin(t * .21) * .05; T.brow = Math.sin(t * .38) * .08; T.hz += Math.sin(t * .19) * .018;
     switch (m) {
       case 'greet': // wave
         T.R = { x: .15, z: 2.3 + s(mt * 11) * .22, e: .5 + s(mt * 11) * .25 }; T.smile = 1; T.brow = .8; T.hz = .08; T.hy = -.12; T.L = { x: .5, z: .1, e: 1.6 + s(t * 2) * .1 }; break;
@@ -583,6 +830,21 @@ const Prof = (() => {
       case 'celebrate':
         T.L = { x: .1, z: 2.55 + s(mt * 9) * .12, e: .35 }; T.R = { x: .1, z: 2.55 - s(mt * 9) * .12, e: .35 };
         T.by = Math.abs(s(mt * 8)) * .09; T.smile = 1; T.brow = 1.3; T.hx = -.12; T.hz = s(mt * 4) * .1; T.mouth = .4 + Math.abs(s(mt * 8)) * .4; break;
+      case 'wait': // impatient lecturer, one hand on hip
+        T.R = { x: .42, z: -.22 + s(mt * 2.2) * .035, e: 2.05 }; T.L = { x: .5, z: .18, e: 1.7 };
+        T.hx = .03; T.hy = -.16 + s(mt * 1.8) * .035; T.brow = .25; T.browR = -.2; T.smile = -.15; T.py = -.25; break;
+      case 'disappointed':
+        T.L = { x: .62, z: .28, e: 1.85 }; T.R = { x: .62, z: -.18, e: 1.9 };
+        T.hx = .32; T.hy = .1; T.brow = -.6; T.browR = -.28; T.smile = -.9; T.lean = .1; T.sh = -.035; T.py = .35; break;
+      case 'laugh':
+        T.L = { x: .45, z: .9 + s(mt * 8) * .08, e: 1.2 }; T.R = { x: .45, z: .9 - s(mt * 8) * .08, e: 1.2 };
+        T.hx = -.2 + s(mt * 10) * .06; T.hz = s(mt * 8) * .12; T.smile = 1; T.mouth = .75; T.eye = .72; T.by = Math.abs(s(mt * 9)) * .025; break;
+      case 'sarcastic':
+        T.R = { x: .8, z: -.5, e: 1.7 }; T.L = { x: .5, z: .28, e: 1.65 };
+        T.hy = .2; T.hz = -.13; T.brow = .6; T.browR = .45; T.smile = .8; T.py = -.4; break;
+      case 'final':
+        T.L = { x: .22, z: .9, e: .9 }; T.R = { x: .22, z: -.9, e: .9 };
+        T.hx = -.04; T.hy = 0; T.brow = .9; T.smile = .7; T.lean = -.035; T.py = -.2; break;
       case 'scheme': // steepled fingers, evil
         T.L = { x: .95, z: -.52, e: 1.95 }; T.R = { x: .95, z: -.52, e: 1.95 }; T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.eye = .8; T.px = s(t * .8) * .8; break;
       case 'think':
@@ -610,16 +872,66 @@ const Prof = (() => {
 /* =========================================================
    GAME
    ========================================================= */
-const LAUNCH = new Date(2026, 11, 12);
+const LAUNCH = new Date(Date.UTC(2026, 11, 12));
+const GAME_SECONDS = 60;
 const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
 
-const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#mute');
+const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#mute'), musicBtn = $('#music'), timerEl = $('#timer');
 let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
-
-const dayNum = () => { const n = new Date(); return Math.max(0, Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - LAUNCH) / 864e5)); };
-// Append-only bank: day N always serves claims [10N .. 10N+9]; adding claims never reshuffles past days.
-const dailySet = d => { const st = (d * 10) % bank.length; return Array.from({ length: Math.min(10, bank.length) }, (_, k) => bank[(st + k) % bank.length]); };
-function practiceSet() { const today = new Set(dailySet(dayNum()).map(c => c.id)); const pool = bank.filter(c => !today.has(c.id)); return [...(pool.length >= 10 ? pool : bank)].sort(() => Math.random() - .5).slice(0, 10); }
+let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
+const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
+function seededShuffle(items, seed) {
+  let state = seed >>> 0; const rand = () => { state = (state + 0x6D2B79F5) >>> 0; let t = state; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const a = [...items]; for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(rand() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a;
+}
+function balancedShuffle(items, seed) {
+  const groups = new Map(); for (const item of items) { const key = item.category || 'GENERAL'; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(item); }
+  const keys = seededShuffle([...groups.keys()], seed ^ 0x51A7E); const dayCount = Math.ceil(items.length / 10); const days = Array.from({ length: dayCount }, () => []);
+  keys.forEach((key, groupIndex) => {
+    const queue = seededShuffle(groups.get(key), seed ^ Math.imul(groupIndex + 1, 0x45D9F3B));
+    for (const item of queue) {
+      const candidates = seededShuffle(Array.from({ length: dayCount }, (_, i) => i), seed ^ Math.imul((item.id || 1) + groupIndex, 0x27D4EB2D));
+      let bestDay = candidates[0], bestScore = Infinity;
+      for (const dayIndex of candidates) {
+        const day = days[dayIndex];
+        const categoryCount = day.filter(x => (x.category || 'GENERAL') === (item.category || 'GENERAL')).length;
+        const difficultyCount = day.filter(x => x.difficulty === item.difficulty).length;
+        const score = day.length * 100 + categoryCount * 30 + difficultyCount * 10;
+        if (score < bestScore) { bestScore = score; bestDay = dayIndex; }
+      }
+      days[bestDay].push(item);
+    }
+  });
+  return days.map((day, i) => seededShuffle(day, seed ^ Math.imul(i + 1, 0x9E3779B1))).flat();
+}
+// Versioned daily pools keep old editions immutable. When a new verified batch is
+// appended, add a version at the next unused day: {startDay, poolSize, previousPoolSize, seed}.
+// The first day of a new version serves only the newly added claims; subsequent editions
+// reshuffle the full pool. This exhausts the existing pool before any claim repeats.
+const DAILY_POOL_VERSIONS = [{ startDay: 0, poolSize: 80, previousPoolSize: 0, seed: 0xB1AFF00D }];
+const dailySet = d => {
+  const v = [...DAILY_POOL_VERSIONS].reverse().find(x => d >= x.startDay) || DAILY_POOL_VERSIONS[0];
+  const pool = bank.slice(0, Math.min(v.poolSize, bank.length));
+  if (v.previousPoolSize > 0 && d === v.startDay) {
+    return balancedShuffle(bank.slice(v.previousPoolSize, v.poolSize), v.seed).slice(0, 10);
+  }
+  const blocks = Math.floor(pool.length / 10); if (!blocks) return pool.slice(0, 10);
+  const offset = d - v.startDay - (v.previousPoolSize > 0 ? 1 : 0);
+  const cycle = v.previousPoolSize > 0 ? Math.floor(offset / blocks) + 1 : Math.floor(offset / blocks);
+  const slot = ((offset % blocks) + blocks) % blocks;
+  const perm = balancedShuffle(pool, v.seed ^ Math.imul(cycle + 1, 0x9E3779B1));
+  return perm.slice(slot * 10, slot * 10 + 10);
+};
+function practiceSet() { const today = new Set(dailySet(Math.max(0, dayNum())).map(c => c.id)); const pool = bank.filter(c => !today.has(c.id)); return seededShuffle(pool.length >= 10 ? pool : bank, (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0).slice(0, 10); }
+function stopTimer() { if (timerLoop) clearInterval(timerLoop); timerLoop = null; }
+function paintTimer() {
+  const sec = Math.max(0, Math.ceil(remaining)), mins = Math.floor(sec / 60), secs = sec % 60; timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  timerEl.classList.toggle('urgent', sec <= 10); timerEl.setAttribute('aria-label', `${sec} seconds remaining`);
+}
+function startTimer() {
+  stopTimer(); finished = false; remaining = GAME_SECONDS; timerDeadline = performance.now() + GAME_SECONDS * 1000; paintTimer();
+  timerLoop = setInterval(() => { remaining = Math.max(0, (timerDeadline - performance.now()) / 1000); paintTimer(); const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%'; if (remaining <= 10 && remaining > 9.4) { Snd.tap(); buzz(18); } if (remaining <= 0) { stopTimer(); finish(true); } }, 100);
+}
 const titleFor = s => { let t = TITLES[0][1]; for (const [n, name] of TITLES) if (s >= n) t = name; return t; };
 
 function stageH() {
@@ -634,7 +946,8 @@ function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && s
 function say(text, o = {}) {
   const el = $('#bub'); if (!el) return;
   const spoken = o.voiceText || text; let dur;
-  if (Speech.usable()) { dur = Speech.speak(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(0.01); }
+  if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(.01); }
+  else if (VoiceProviders.available()) { dur = VoiceProviders.speak(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(0.01); }
   else { Speech.cancel(); dur = Snd.voice(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(dur); }
   clearInterval(typeTimer); el.textContent = ''; let n = 0;
   const typeDur = Math.min(dur, 2.6);
@@ -646,53 +959,63 @@ function say(text, o = {}) {
 /* ---------- home ---------- */
 function home() {
   hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden';
-  let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily') || 'null'); } catch {}
-  if (saved && saved.day === dayNum()) return end(saved.score, saved.res, true, true);
+  let saved = null; try { saved = JSON.parse(localStorage.getItem('bp_daily_v3') || 'null'); } catch {}
+  const hash = new URLSearchParams(location.hash.replace(/^#/, '') );
+  const challenge = hash.get('challenge'); challengeMode = challenge !== null && /^\d+$/.test(challenge); activeDay = challengeMode ? Math.max(0, Number(challenge)) : Math.max(0, dayNum());
+  if (!challengeMode && dayNum() >= 0 && saved && saved.day === dayNum()) return end(saved.score, saved.res, true, true, !!saved.timedOut, dayNum());
+  const prelaunch = !challengeMode && dayNum() < 0;
+  if (challengeMode) { mode = 'duel'; set = dailySet(activeDay); }
+
   goto('home'); Prof.setBase('idle'); Prof.setMood('greet', 2.6); Scene3D.zoomTo(0);
   swap(`<div class="home"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
     <h1>Bluff Professor</h1>
     <p class="sub">He states a fact. You decide if it is real or nonsense. He will have opinions about your answer.</p>
-    <button class="main" id="go">Attend today's lecture #${dayNum() + 1}</button>
+    <button class="main" id="go">${challengeMode ? `Accept lecture challenge #${activeDay + 1}` : prelaunch ? 'Preview the lecture (practice)' : `Attend today's lecture #${dayNum() + 1}`}</button>
     <button class="ghost" id="pr">Practice round</button>
-    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims. One lecture a day.</p></div>`);
-  const hr = new Date().getHours(); say(Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
-  $('#go').onclick = () => { Snd.init(); Snd.tap(); start('daily'); };
+    <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
+    <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One lecture a day.'}</p></div>`);
+  const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
+  $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : prelaunch ? 'practice' : 'daily'); };
   $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
 }
 
 /* ---------- play ---------- */
 function start(m) {
-  mode = m; set = m === 'daily' ? dailySet(dayNum()) : practiceSet(); i = 0; score = 0; streak = 0; res = []; wrongRun = 0;
+  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : practiceSet(); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
   goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
-  hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; updateHud();
+  hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; timerEl.style.visibility = 'visible'; updateHud();
   swap(`<div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
+    <div class="timerline"><span>LECTURE CLOCK</span><span id="timerMeta">60 SECONDS</span></div>
+    <div class="bar timerbar"><i id="timefill"></i></div>
     <div class="bar"><i id="barfill"></i></div>
     <div class="zone" id="zone"></div>
     <div class="hint" id="hint"><span>← Nonsense</span><span>Legit →</span></div>
     <div id="fb" class="fb hidden"></div>
     <div class="btns" id="btns"><button class="no" id="bn">✕ Nonsense</button><button class="yes" id="by">✓ Legit</button></div>`);
   $('#bn').onclick = () => answer(false); $('#by').onclick = () => answer(true);
-  showClaim();
+  startTimer(); showClaim();
 }
 function updateHud() {
-  hudL.textContent = `Claim ${Math.min(i + 1, set.length)} of ${set.length}`;
+  hudL.textContent = `${Math.min(i + 1, set.length)} / ${set.length}`; hudL.setAttribute('aria-label', `Claim ${Math.min(i + 1, set.length)} of ${set.length}`);
   streakEl.textContent = `🔥 ${streak}`; streakEl.classList.toggle('hot', streak >= 3);
   if (streak >= 3) streakEl.animate([{ transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.2,.9,.3,1.4)' });
+  const tf = $('#timefill'); if (tf) tf.style.width = (remaining / GAME_SECONDS * 100) + '%';
 }
 
-let card = null;
+let card = null, claimMoodTimer = null;
 function showClaim() {
-  locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
+  clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
   const intro = Lines.pick(i === 0 ? 'first' : i === set.length - 1 ? 'last' : i === 5 ? 'half' : 'ask');
   $('#barfill').style.width = (i / set.length * 100) + '%';
   $('#fb').classList.add('hidden'); $('#btns').style.display = 'flex'; $('#hint').style.display = 'flex';
   const zone = $('#zone'); zone.innerHTML = '';
   card = document.createElement('div'); card.className = 'card';
-  card.innerHTML = `<div class="stamp l">NONSENSE</div><div class="stamp r">LEGIT</div><div class="cat">CLAIM ${i + 1}</div><p></p>`;
+  card.innerHTML = `<div class="stamp l">NONSENSE</div><div class="stamp r">LEGIT</div><div class="cat">${c.category || 'GENERAL'} · CLAIM ${i + 1} · ${['','EASY','MEDIUM','HARD'][c.difficulty || 2]}</div><p></p>`;
   card.querySelector('p').textContent = c.t; zone.appendChild(card);
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
   Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro });
+  claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
 
 function wireDrag(el) {
@@ -703,16 +1026,18 @@ function wireDrag(el) {
     el.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg) rotateY(${dx / 14}deg)`;
     L.style.opacity = clamp(-dx / 90, 0, 1); R.style.opacity = clamp(dx / 90, 0, 1);
   };
-  el.onpointerup = el.onpointercancel = () => {
+  const settle = submit => {
     if (!drag) return; drag = false; el.style.cursor = '';
-    if (Math.abs(dx) > 90) answer(dx > 0, true);
+    if (submit && Math.abs(dx) > 90) answer(dx > 0, true);
     else { el.style.transition = 'transform .4s cubic-bezier(.2,.9,.3,1.35)'; el.style.transform = ''; L.style.opacity = 0; R.style.opacity = 0; }
     dx = 0;
   };
+  el.onpointerup = () => settle(true);
+  el.onpointercancel = () => settle(false);
 }
 
 function answer(guess, swiped) {
-  if (locked) return; locked = true;
+  if (locked || finished || remaining <= 0) return; clearTimeout(claimMoodTimer); locked = true;
   const c = set[i], right = guess === c.a;
   const rt = (performance.now() - shownAt) / 1000, prev = res[res.length - 1], prevStreak = streak;
   res.push(right); if (right) { score++; streak++; wrongRun = 0; } else { streak = 0; wrongRun++; }
@@ -731,81 +1056,132 @@ function answer(guess, swiped) {
   if (right) {
     if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
-  } else { Prof.setMood(Math.random() < .5 ? 'facepalm' : 'shrug', 2.6); Scene3D.shake(.07); Scene3D.punch(-2); }
+  } else { Prof.setMood(wrongRun >= 3 ? 'sarcastic' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug', 2.6); Scene3D.shake(.07); Scene3D.punch(-2); }
+  if (right && streak >= 5) line = line + ' ' + pick(['I shall have to revise my opinion of you.','Do not make a habit of being competent.','I am considering a standing ovation.']);
+  else if (!right && wrongRun >= 3) line = line + ' ' + pick(['I have marked your paper with a single, enormous question mark.','The textbook has asked not to be associated with you.','Even the chalk is disappointed.']);
   say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92 });
   const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
   const last = i + 1 >= set.length;
   fb.innerHTML = `<div class="v ${right ? 'ok' : 'bad'}"></div><p class="why"></p><button class="main" id="nx"></button>`;
   fb.querySelector('.v').textContent = (right ? 'Correct' : 'Wrong') + ' — it is ' + (c.a ? 'LEGIT' : 'NONSENSE');
   fb.querySelector('.why').textContent = c.why;
+  if (c.source && c.source.url) { const src = document.createElement('a'); src.className = 'source-link'; src.href = c.source.url; src.target = '_blank'; src.rel = 'noopener noreferrer'; src.textContent = `Source: ${c.source.label || 'Read the reference'} ↗`; fb.querySelector('.why').after(src); }
   $('#nx').textContent = last ? 'See my verdict →' : 'Next claim →';
   $('#nx').onclick = () => { Snd.tap(); advance(guess); };
 }
 function advance(dir) {
-  if (locked === 'busy') return; locked = 'busy';
+  if (finished || remaining <= 0 || locked === 'busy') return; locked = 'busy';
   const d = dir ? 1 : -1; Snd.whoosh(d);
   card.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${d * 130}%) rotate(${d * 24}deg)`, opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.5,0,.9,.5)', fill: 'forwards' });
-  setTimeout(() => { i++; if (i >= set.length) finish(); else showClaim(); }, 300);
+  setTimeout(() => { if (finished) return; i++; if (i >= set.length) finish(); else showClaim(); }, 300);
 }
-function finish() {
-  if (mode === 'daily') { try { localStorage.setItem('bp_daily', JSON.stringify({ day: dayNum(), score, res })); } catch {} }
-  end(score, res, mode === 'daily');
+function finish(timedOut = false) {
+  if (finished) return; timedOut = timedOut && res.length < set.length; finished = true; clearTimeout(claimMoodTimer); clearInterval(typeTimer); stopTimer(); remaining = Math.max(0, remaining); timerEl.style.visibility = 'hidden';
+  if (mode === 'daily') { try { localStorage.setItem('bp_daily_v3', JSON.stringify({ day: dayNum(), score, res, timedOut })); } catch {} }
+  end(score, res, mode === 'daily' || mode === 'duel', false, timedOut, mode === 'duel' ? activeDay : dayNum());
+}
+
+/* ---------- shareable result artwork ---------- */
+function makeResultCard(data) {
+  return new Promise(resolve => {
+    const c = document.createElement('canvas'); c.width = 1080; c.height = 1350; const g = c.getContext('2d');
+    const bg = g.createLinearGradient(0, 0, 1080, 1350); bg.addColorStop(0, '#241a17'); bg.addColorStop(1, '#0c0c0e'); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
+    g.strokeStyle = 'rgba(216,179,107,.7)'; g.lineWidth = 3; g.strokeRect(42, 42, 996, 1266); g.strokeStyle = 'rgba(216,179,107,.22)'; g.lineWidth = 1; g.strokeRect(58, 58, 964, 1234);
+    g.textAlign = 'center'; g.fillStyle = '#d8b36b'; g.font = '600 30px Georgia'; g.letterSpacing = '8px'; g.fillText('THE ACADEMIC SOCIETY OF', 540, 190);
+    g.font = 'bold 76px Georgia'; g.letterSpacing = '-2px'; g.fillStyle = '#f3e7d0'; g.fillText('BLUFF PROFESSOR', 540, 286);
+    g.font = '28px Georgia'; g.letterSpacing = '5px'; g.fillStyle = '#c9ad76'; g.fillText(data.label.toUpperCase(), 540, 360);
+    g.font = 'bold 190px Georgia'; g.letterSpacing = '-5px'; g.fillStyle = '#e6c987'; g.fillText(`${data.s}/${data.total}`, 540, 650);
+    g.font = 'italic 48px Georgia'; g.letterSpacing = '0px'; g.fillStyle = '#efe4d1'; g.fillText(data.title, 540, 750);
+    g.font = '74px Arial'; g.fillText(data.grid, 540, 900);
+    g.font = '30px Georgia'; g.fillStyle = '#b7a58b'; g.fillText(data.timedOut ? 'THE CLOCK CLAIMED THE FINAL WORD.' : 'TEN CLAIMS. ONE VERY OPINIONATED PROFESSOR.', 540, 1015);
+    g.font = 'bold 34px Georgia'; g.fillStyle = '#d8b36b'; g.fillText('CAN YOU OUTSMART THE PROFESSOR?', 540, 1165);
+    g.font = '24px Georgia'; g.fillStyle = '#93816a'; g.fillText('bluff professor · daily fact duel', 540, 1225);
+    c.toBlob(b => resolve(b), 'image/png');
+  });
 }
 
 /* ---------- end ---------- */
-function end(s, r, daily, quiet) {
-  goto('end'); Prof.setBase('idle'); Scene3D.zoomTo(.1);
-  hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden';
-  const grid = r.map(x => x ? '🟩' : '🟥').join(''), t = titleFor(s);
-  const label = daily ? `Bluff Professor #${dayNum() + 1}` : 'Bluff Professor (practice)';
-  const text = `${label} 🎓\n${s}/${r.length} — ${t}\n${grid}\n${location.href.split('#')[0]}`;
-  swap(`<div class="home" style="text-align:center"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
-    <div class="title"></div><div style="font-size:1.3rem">${s} / ${r.length}</div><div class="grid">${grid}</div>
+function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNum())) {
+  stopTimer(); goto('end'); Prof.setBase('idle'); Scene3D.zoomTo(.1);
+  hudL.style.visibility = 'hidden'; streakEl.style.visibility = 'hidden'; timerEl.style.visibility = 'hidden';
+  const total = 10; const grid = Array.from({ length: total }, (_, k) => k < r.length ? (r[k] ? '🟩' : '🟥') : '⬜').join(''); const t = titleFor(s);
+  const label = daily ? `Bluff Professor #${resultDay + 1}` : 'Bluff Professor (practice)';
+  const challengeUrl = `${location.href.split('#')[0].split('?')[0]}#challenge=${Math.max(0, resultDay)}`;
+  const text = `${label} 🎓\n${s}/${total} — ${t}${timedOut ? ' (time)' : ''}\n${grid}\nBeat my result: ${challengeUrl}`;
+  swap(`<div class="home result-home" style="text-align:center"><div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
+    <div class="edition-label">${daily ? `DAILY EDITION ${resultDay + 1}` : 'PRACTICE SESSION'}</div>
+    <div class="title"></div><div class="result-score">${s} <span>/ ${total}</span></div><div class="grid">${grid}</div>
+    ${timedOut ? '<p class="timeout-note">The lecture clock ran out. The professor is pretending not to be disappointed.</p>' : ''}
     <button class="main" id="sh">Share my result</button>
+    <button class="ghost" id="duel">Challenge a friend ↗</button>
     <button class="ghost" id="pr">Practice round</button>
-    <p class="note">${daily ? 'The next lecture opens at midnight.' : 'Practice does not count toward your daily result.'}</p></div>`);
+    <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
+    <p class="note">${daily ? 'A new lecture opens at midnight UTC.' : 'Practice does not count toward your daily result.'}</p></div>`);
   $('.title').textContent = t;
-  const line = Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
+  const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
-  Prof.setMood(s >= 9 ? 'celebrate' : s >= 7 ? 'impressed' : s >= 5 ? 'scheme' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
+  Prof.setMood(s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
   setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98 }); }, 250);
   if (!quiet) { Snd.fanfare(tier); if (s >= 8) { Scene3D.burst(170); setTimeout(() => Scene3D.burst(120), 600); } if (s === 10) Snd.evilChord(); buzz(s >= 7 ? [20, 40, 20, 40, 60] : 120); }
   $('#sh').onclick = async () => {
     Snd.tap();
-    try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Copied!'; } } catch {}
+    try {
+      const blob = await makeResultCard({ s, total, title: t, grid, label, timedOut });
+      const file = new File([blob], 'bluff-professor-result.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], text });
+      else {
+        const objectUrl = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = objectUrl; a.download = 'bluff-professor-result.png'; a.click();
+        setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+        if (navigator.share) await navigator.share({ text });
+        else if (navigator.clipboard) { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Image saved · result copied ✓'; }
+        else $('#sh').textContent = 'Result card saved ✓';
+      }
+    } catch (e) { try { await navigator.clipboard.writeText(text); $('#sh').textContent = 'Result copied ✓'; } catch {} }
   };
+  $('#duel').onclick = async () => { Snd.tap(); try { await navigator.clipboard.writeText(challengeUrl); $('#duel').textContent = 'Challenge link copied ✓'; } catch { location.hash = `challenge=${resultDay}`; $('#duel').textContent = 'Challenge link ready in address bar'; } };
   $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
 }
 
 /* ---------- boot ---------- */
-muteBtn.onclick = () => { Snd.init(); Snd.setMuted(!Snd.muted); if (Snd.muted) Speech.cancel(); muteBtn.textContent = Snd.muted ? '🔇' : '🔊'; if (!Snd.muted) Snd.tap(); };
-muteBtn.textContent = Snd.muted ? '🔇' : '🔊';
-const voiceBtn = $('#voice'); const paintVoice = () => { voiceBtn.textContent = Speech.enabled ? '🗣️' : '🤐'; voiceBtn.style.opacity = Speech.enabled ? 1 : .7; };
-paintVoice(); if (!Speech.ok) voiceBtn.style.display = 'none';
-voiceBtn.onclick = () => { Snd.init(); Speech.set(!Speech.enabled); paintVoice(); Snd.tap(); if (Speech.enabled) say('Voice restored. Try to listen this time.', { pitch: 118 }); };
+const paintAudio = () => { muteBtn.textContent = Snd.sfxMuted ? '✧' : '✦'; muteBtn.style.opacity = Snd.sfxMuted ? .62 : 1; musicBtn.textContent = Snd.musicMuted ? '♫̸' : '♫'; musicBtn.style.opacity = Snd.musicMuted ? .62 : 1; };
+muteBtn.onclick = () => { Snd.init(); Snd.setSfxMuted(!Snd.sfxMuted); paintAudio(); if (!Snd.sfxMuted) Snd.tap(); };
+musicBtn.onclick = () => { Snd.init(); Snd.setMusicMuted(!Snd.musicMuted); paintAudio(); if (!Snd.musicMuted) Snd.tap(); };
+paintAudio();
+const voiceBtn = $('#voice'); const paintVoice = () => { voiceBtn.textContent = Speech.enabled ? '🗣️' : '🤐'; voiceBtn.style.opacity = Speech.enabled ? 1 : .62; };
+voiceBtn.title = 'Toggle Professor Bluff’s neural British voice';
+voiceBtn.setAttribute('aria-label', 'Toggle neural British professor voice');
+paintVoice();
+voiceBtn.onclick = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say('Voice restored. Do try to keep up.', { pitch: 118 }); };
 document.addEventListener('pointerdown', () => Snd.init(), { passive: true });
 
-let last = performance.now(), T = 0;
+let last = performance.now(), T = 0, lastRender = 0, rafId = 0;
+const TARGET_FRAME_MS = matchMedia('(max-width: 700px), (pointer: coarse)').matches ? 1000 / 30 : 1000 / 45;
 function loop(now) {
+  if (document.hidden) { rafId = 0; return; }
+  rafId = requestAnimationFrame(loop);
+  if (now - lastRender < TARGET_FRAME_MS) return;
+  lastRender = now;
   const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-  let env = Speech.active ? Speech.mouth() : Snd.mouth();
+  let env = VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth();
   if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
   const pose = Prof.update(dt, T, env);
   Scene3D.frame(dt, T, pose);
-  requestAnimationFrame(loop);
 }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && Scene3D.ok && !rafId) { last = performance.now(); lastRender = 0; rafId = requestAnimationFrame(loop); }
+});
 
 async function init() {
   const ok = Scene3D.init($('#c'));
   if (!ok) $('#stage').innerHTML = '<div style="font-size:7rem;text-align:center;padding-top:2rem">🧐</div>';
   document.documentElement.style.setProperty('--sh', stageH() + 'px');
-  if (ok) { Scene3D.setHeight(stageH()); Scene3D.force(); requestAnimationFrame(loop); }
+  if (ok) { Scene3D.setHeight(stageH()); Scene3D.force(); rafId = requestAnimationFrame(loop); }
   addEventListener('resize', () => { Scene3D.setHeight(stageH()); });
   try { bank = await (await fetch('claims.json', { cache: 'no-cache' })).json(); }
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
 }
-window.__bp = { Lines, Speech, Prof, Scene3D, Snd, start, answer, home, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>

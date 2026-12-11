@@ -1,0 +1,18 @@
+# Public runtime files only. Keep the repo's developer material private to the repository.
+.git/
+.wrangler/
+node_modules/
+tests/
+scripts/
+*.md
+*.py
+*.mjs
+*.jsonc
+package.json
+package-lock.json
+.gitignore
+.assetsignore
+.env*
+*.log
+worker.js
+wrangler.jsonc

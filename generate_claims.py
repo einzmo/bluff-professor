@@ -9,13 +9,13 @@ daily lectures stable).
 Usage:
     pip install anthropic
     export ANTHROPIC_API_KEY=...
-    python generate_claims.py --per-category 25            # ~275 verified claims
+    python generate_claims.py --per-category 25            # ~325 candidates before verification
     python generate_claims.py --per-category 25 --category "Medicine and the human body"
 """
-import argparse, difflib, json, random, re
+import argparse, difflib, json, random, re, os
 import anthropic
 
-MODEL = "claude-sonnet-5-5"
+MODEL = os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5")
 FILE = "claims.json"
 CATEGORIES = [
     "Medicine and the human body", "Animals and nature", "History and ancient civilisations",
@@ -25,6 +25,15 @@ CATEGORIES = [
     "Famous people and their strange habits", "Money, economics and business oddities",
 ]
 client = anthropic.Anthropic()
+CATEGORY_LABELS = {
+    'Medicine and the human body': 'HUMAN BODY', 'Animals and nature': 'ANIMALS',
+    'History and ancient civilisations': 'HISTORY', 'Space and physics': 'SPACE',
+    'Language, words and etymology': 'LANGUAGE', 'Food and drink': 'FOOD',
+    'Geography and weird borders': 'GEOGRAPHY', 'Technology and computing history': 'TECHNOLOGY',
+    'Sport and games': 'SPORT', 'Philosophy, logic and famous thought experiments': 'PHILOSOPHY',
+    'Africa: history, science and culture': 'AFRICA', 'Famous people and their strange habits': 'PEOPLE',
+    'Money, economics and business oddities': 'MONEY',
+}
 
 
 def text_of(resp):
@@ -50,9 +59,11 @@ Return ONLY a JSON array of objects with keys t, a, why, d."""
 
 
 def verify(c):
-    prompt = f"""Fact-check this claim using web search. Be strict.
+    prompt = f"""Fact-check this claim AND its explanation using web search. Be strict.
 Claim: {c['t']}
 Proposed verdict: {'TRUE' if c['a'] else 'FALSE'}
+Explanation: {c['why']}
+Only return true/false if reliable evidence supports the verdict and the explanation is accurate.
 Reply ONLY with JSON: {{"verdict":"true"|"false"|"unclear","source_url":"...","note":"..."}}
 Use "unclear" if reliable sources disagree, the claim is ambiguous, or you cannot find a reliable source."""
     r = client.messages.create(
@@ -84,13 +95,29 @@ def main():
     for cat in ([args.category] if args.category else CATEGORIES):
         print(f"\n== {cat}")
         for c in generate(cat, args.per_category):
-            if not all(k in c for k in ("t", "a", "why")) or too_similar(c["t"], texts):
+            if not isinstance(c, dict) or not all(k in c for k in ("t", "a", "why")):
+                continue
+            if isinstance(c['a'], str):
+                verdict = c['a'].strip().lower()
+                if verdict not in ('true', 'false'):
+                    continue
+                c['a'] = verdict == 'true'
+            if not isinstance(c['a'], bool) or not isinstance(c['t'], str) or not isinstance(c['why'], str):
+                continue
+            if too_similar(c['t'], texts):
                 continue
             ok, src = verify(c)
             print(("  keep " if ok else "  drop ") + c["t"][:70])
-            if ok:
-                c["src"] = src
-                texts.append(c["t"])
+            if ok and isinstance(src, str) and src.startswith('https://'):
+                c['source'] = {'label': f'{cat} reference', 'url': src}
+                c['category'] = CATEGORY_LABELS.get(cat, cat.upper()[:18])
+                try:
+                    c['difficulty'] = int(c.pop('d', 2))
+                except (TypeError, ValueError):
+                    c.pop('d', None)
+                    c['difficulty'] = 2
+                c['difficulty'] = min(3, max(1, c['difficulty']))
+                texts.append(c['t'])
                 new.append(c)
 
     random.shuffle(new)  # shuffle the NEW batch only; never touch existing order
@@ -100,6 +127,7 @@ def main():
     bank.extend(new)
     json.dump(bank, open(FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"\nAdded {len(new)} verified claims. Bank size: {len(bank)}")
+    print('NOTE: Only publish new daily claims in batches of ten. Add a DAILY_POOL_VERSIONS entry in index.html for the next unused UTC edition; see README.md.')
 
 
 if __name__ == "__main__":

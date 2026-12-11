@@ -1,0 +1,71 @@
+# Change log
+
+## Premium transformation build
+
+- Preserved the original custom Three.js professor, lecture-hall scene, procedural animation, and audio engine.
+- Added distinct professor performances for waiting, disappointment, laughter, sarcasm, and the final verdict; added an impatient idle beat during unanswered claims.
+- Improved stage lighting, dark-academia palette, typography, claim-card treatment, dialogue bubble, buttons, result screen, and responsive mobile spacing.
+- Added an intelligible speech layer that prefers British English voices where available, with an independent professor-voice toggle and the original procedural voice fallback.
+- Added a voice-provider adapter seam so a server-backed neural TTS provider can be integrated without changing gameplay code. No neural provider or API key is configured.
+- Split professor voice, music, and sound effects into independent controls.
+- Added a real 60-second countdown, animated time bar, final-ten-second warning, and timeout result handling.
+- Added deterministic UTC daily editions, category- and difficulty-balanced claim selection, eight non-repeating editions in the initial 80-claim pool, versioned future pool expansion, and reproducible challenge links.
+- Added pre-launch preview handling so the official first edition does not get consumed before 12 December 2026 UTC.
+- Expanded the fact bank from 40 to 80 unique claims, with source references, category labels, and difficulty values on all 80.
+- Added claim source links to the answer explanation.
+- Added a branded PNG result card, native file sharing where supported, download fallback, and copyable challenge links.
+- Improved swipe cancellation handling so a cancelled pointer gesture cannot accidentally submit an answer.
+- Updated the optional fact-generation script to validate verdict types, keep HTTPS sources, write category/difficulty metadata, and use the current configurable model default.
+- Added README, voice-provider integration notes, claim-source audit, and automated daily-schedule test.
+
+
+## Neural voice integration
+
+- Added a secure Node.js same-origin backend for ElevenLabs text-to-speech.
+- Added a custom professor voice-design workflow that generates three candidate previews and can create the selected voice in the user's ElevenLabs account.
+- Added timestamped audio playback and character-alignment-driven professor mouth animation.
+- Kept browser speech and the original procedural voice as automatic fallbacks.
+- Added environment-based secret configuration, hidden-file protections, request-size validation and per-IP voice request throttling.
+- Added setup and deployment instructions. Live neural generation still requires the user's ElevenLabs API key and a selected voice ID.
+
+## 1.1.0 — Browser-local neural professor voice
+
+- Replaced the ElevenLabs API/backend integration with Kokoro-82M through `kokoro-js`.
+- Added British male preset selection, defaulting to `bm_george`.
+- Added WebGPU-first inference with WebAssembly fallback.
+- Added audio-envelope-driven mouth movement using the actual generated audio.
+- Kept browser speech as a graceful fallback if neural inference cannot initialise.
+- Removed the ElevenLabs server, API-key setup, and paid-plan voice-design script.
+- Kept the game deployable as static assets on the existing Cloudflare Worker.
+
+
+## Neural voice model-loading fix
+
+- Corrected the Hugging Face model ID to `onnx-community/Kokoro-82M-ONNX`, matching the upstream Kokoro.js usage example.
+- Applied consistently to the game and voice studio to prevent repeated missing-file requests for the previous model path.
+
+
+## Neural voice reliability and performance
+
+- Added a same-origin Cloudflare Worker model relay for the public Kokoro model, with restricted paths, range support, and explicit CORS response headers.
+- Added page descriptions and SVG/ICO favicons.
+- Reduced 3D rendering cost on mobile through lower pixel ratio, lower shadow resolution, and a 30 FPS render cap; desktop rendering is capped at 45 FPS.
+- Paused the animation loop while the page is hidden and avoided redundant camera projection updates.
+- Kept Kokoro and its ONNX dependencies lazy-loaded until the neural voice is first requested.
+
+
+## Proxy URL correction
+- Fixed the browser-side Kokoro asset rewrite to change the request origin to the deployed Cloudflare Worker as well as prefixing `/hf`.
+- Previously only the pathname changed, leaving the hostname as `huggingface.co`; the browser therefore requested `huggingface.co/hf/...` and bypassed the Worker.
+- Added a regression test covering both the game and voice studio fetch wrappers.
+
+### WebGPU adapter preflight
+- Check `navigator.gpu.requestAdapter()` before attempting WebGPU.
+- If Chrome exposes WebGPU but cannot provide a GPU adapter, select Kokoro's documented WebAssembly backend directly instead of starting a doomed GPU session.
+- Keep a WASM fallback if GPU model initialisation fails after a usable adapter is detected.
+- Apply the same backend selection in the voice studio and game.
+
+
+## Voice asset path compatibility
+- Fixed Kokoro's legacy `Kokoro-82M-v1.0-ONNX/voices/*.bin` requests: browser fetch interception now routes them through the same-origin Worker and maps them to the verified `Kokoro-82M-ONNX` repository.
+- Added matching normalization inside the Worker and a regression test for `bm_george.bin`.
