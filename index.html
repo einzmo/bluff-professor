@@ -24,6 +24,8 @@ body{color:#f4ead7;font-family:Georgia,'Times New Roman',serif;overflow-x:hidden
 #hud>*{pointer-events:auto}
 .pill{background:rgba(20,17,15,.62);border:1px solid #43372a;border-radius:999px;padding:6px 12px;font-size:.9rem;color:#e9dcc2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #mute,#voice{width:40px;height:40px;padding:0;border-radius:50%;font-size:1.1rem;display:grid;place-items:center;cursor:pointer;background:rgba(20,17,15,.62);color:#e9dcc2;border:1px solid #43372a;font-family:inherit}
+#voice.warming{animation:warm 1.2s ease-in-out infinite}
+@keyframes warm{50%{box-shadow:0 0 0 4px rgba(217,164,65,.35)}}
 #streak.hot{color:var(--gold);border-color:var(--gold)}
 h1{font-size:2.4rem;margin:.1em 0;line-height:1.05;color:var(--gold);text-shadow:0 2px 14px rgba(217,164,65,.35)}
 .sub{color:var(--mut);margin:0 0 1.1rem;font-style:italic}
@@ -254,7 +256,7 @@ const Snd = (() => {
           const ga = ctx.createGain(); ga.gain.value = a * 2.2; osc.connect(bp); bp.connect(ga); ga.connect(g);
         });
         g.connect(bus); osc.start(t); osc.stop(t + d + .02);
-        syl.push({ s: t, e: t + d, a: open }); count++;
+        syl.push({ s: t, e: t + d, a: open, w: ({ a: .1, e: .55, i: .9, o: -.6, u: -.9 })[vow] }); count++;
         t += (.095) / rate;
       }
       t += /[,.;!?]$/.test(w) ? .15 : .03;
@@ -264,7 +266,7 @@ const Snd = (() => {
   const mouth = () => {
     if (!ctx || muted) return -1;
     const now = ctx.currentTime;
-    for (let i = syl.length - 1; i >= 0; i--) { const s = syl[i]; if (now >= s.s && now <= s.e) return Math.sin(Math.PI * (now - s.s) / (s.e - s.s)) * s.a; if (s.e < now - .2) break; }
+    for (let i = syl.length - 1; i >= 0; i--) { const s = syl[i]; if (now >= s.s && now <= s.e) return { o: Math.sin(Math.PI * (now - s.s) / (s.e - s.s)) * s.a, w: s.w }; if (s.e < now - .2) break; }
     return 0;
   };
 
@@ -294,7 +296,7 @@ const Snd = (() => {
    ========================================================= */
 const Speech = (() => {
   const ok = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  let voice = null, enabled = true, speaking = false, lastB = 0, safety = null;
+  let voice = null, enabled = true, speaking = false, lastB = 0, safety = null, track = null, startAt = 0, estMs = 1000;
   try { enabled = localStorage.getItem('bp_voice') !== '0'; } catch {}
   function pickVoice() {
     if (!ok) return;
@@ -314,8 +316,9 @@ const Speech = (() => {
     const u = new SpeechSynthesisUtterance(text);
     if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-GB';
     u.rate = rate; u.pitch = pitch; u.volume = 1;
-    u.onstart = () => { speaking = true; };
-    u.onboundary = () => { lastB = performance.now(); };
+    track = Lip.textTrack(text); estMs = est * 1000; startAt = performance.now();
+    u.onstart = () => { speaking = true; startAt = performance.now(); };
+    u.onboundary = e => { lastB = performance.now(); if (track && typeof e.charIndex === 'number') startAt = lastB - Lip.fracAt(track, e.charIndex) * estMs; };
     u.onend = u.onerror = () => { speaking = false; clearTimeout(safety); };
     speaking = true; clearTimeout(safety); safety = setTimeout(() => { speaking = false; }, est * 1000 * 1.7 + 1500);
     try { speechSynthesis.speak(u); } catch { speaking = false; }
@@ -323,14 +326,107 @@ const Speech = (() => {
   }
   function mouth() {
     if (!speaking) return 0;
-    const t = performance.now() / 1000, since = (performance.now() - lastB) / 1000;
-    const v = Math.abs(Math.sin(t * 14)) * (.55 + .45 * Math.sin(t * 5.3));
-    return Math.min(1, v * .75 + Math.max(0, 1 - since * 5) * .5) * .9;
+    const now = performance.now(), f = (now - startAt) / estMs;
+    if (track && f >= 0 && f < 1) return Lip.evalText(track, f);
+    const t = now / 1000; return { o: Math.abs(Math.sin(t * 13)) * .6, w: Math.sin(t * 3.3) * .6 };
   }
   function set(on) { enabled = on; try { localStorage.setItem('bp_voice', on ? '1' : '0'); } catch {} if (!on) cancel(); }
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancel(); });
   return { ok, usable, speak, cancel, mouth, set, get enabled() { return enabled; }, get active() { return speaking; } };
 })();
+
+/* =========================================================
+   LIP SYNC — mouth shapes from real audio (and from text for fallbacks)
+   o = jaw opening 0..1, w = mouth width -1 (rounded "oo") .. +1 (wide "ee")
+   ========================================================= */
+/* LIPSYNC:BEGIN */
+const Lip = (() => {
+  const clampL = (x, a, b) => Math.min(b, Math.max(a, x));
+  const V = { a: [.95, .12], e: [.62, .6], i: [.34, .92], o: [.8, -.62], u: [.44, -.92], y: [.34, .85] };
+  const cons = ch => {
+    if ('mbp'.includes(ch)) return [0, -.1, .8];
+    if ('fv'.includes(ch)) return [.16, .5, .7];
+    if ('wq'.includes(ch)) return [.3, -.85, .8];
+    if ('rk'.includes(ch)) return [.3, -.25, .6];
+    if (ch === 'h') return [.35, 0, .5];
+    return [.2, .5, .6];
+  };
+  /* ----- text track: used for the browser voice and the procedural mumble ----- */
+  function textTrack(text) {
+    const str = String(text).toLowerCase().replace(/[^a-z .,;:!?'-]/g, ' ');
+    const seg = [], cum = []; let total = 0;
+    for (let k = 0; k < str.length; k++) {
+      const ch = str[k]; let g;
+      if (V[ch]) g = [V[ch][0], V[ch][1], str[k - 1] === ch ? .5 : 1.5];
+      else if (ch === ' ') g = [.05, 0, .45];
+      else if ('.,;:!?'.includes(ch)) g = [0, 0, 2.2];
+      else if (ch === '-' || ch === "'") g = [.1, 0, .1];
+      else g = cons(ch);
+      seg.push(g); total += g[2]; cum.push(total);
+    }
+    return { seg, cum, total: Math.max(total, .001), n: str.length };
+  }
+  const fracAt = (tr, ci) => (tr.cum[clampL(ci, 1, tr.n) - 1] || 0) / tr.total;
+  function evalText(tr, frac) {
+    const target = clampL(frac, 0, 1) * tr.total; let lo = 0, hi = tr.n - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (tr.cum[mid] >= target) hi = mid; else lo = mid + 1; }
+    const g = tr.seg[lo] || [0, 0]; return { o: g[0] * .92, w: g[1] };
+  }
+  /* ----- audio track: analyse the generated PCM once, then look it up while it plays ----- */
+  function fft(re, im) {
+    const n = re.length;
+    for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit; if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let len = 2; len <= n; len <<= 1) {
+      const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), half = len >> 1;
+      for (let i = 0; i < n; i += len) {
+        let cr = 1, ci = 0;
+        for (let j = 0; j < half; j++) {
+          const a = i + j, b = a + half, vr = re[b] * cr - im[b] * ci, vi = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - vr; im[b] = im[a] - vi; re[a] += vr; im[a] += vi;
+          const ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+        }
+      }
+    }
+  }
+  function analyse(pcm, sr) {
+    const N = 512, hop = Math.max(1, Math.round(sr * .02)), frames = Math.max(1, Math.floor((pcm.length - N) / hop) + 1);
+    const hann = new Float32Array(N); for (let i = 0; i < N; i++) hann[i] = .5 - .5 * Math.cos(2 * Math.PI * i / (N - 1));
+    const re = new Float32Array(N), im = new Float32Array(N), bh = sr / N, K = hz => clampL(Math.round(hz / bh), 1, N / 2 - 1);
+    const k200 = K(200), k700 = K(700), k900 = K(900), k1600 = K(1600), k3200 = K(3200), k4500 = K(4500);
+    const cen = new Float32Array(frames), rms = new Float32Array(frames), E1 = new Float32Array(frames), E2a = new Float32Array(frames), E2b = new Float32Array(frames), EH = new Float32Array(frames), ET = new Float32Array(frames);
+    for (let f = 0; f < frames; f++) {
+      const off = f * hop; let sum = 0;
+      for (let i = 0; i < N; i++) { const v = pcm[off + i] || 0; sum += v * v; re[i] = v * hann[i]; im[i] = 0; }
+      rms[f] = Math.sqrt(sum / N); fft(re, im);
+      let a = 0, b = 0, c = 0, h = 0, t = 0, cn = 0, cd = 0;
+      for (let k = 1; k < N / 2; k++) {
+        const pw = re[k] * re[k] + im[k] * im[k]; t += pw;
+        if (k >= k700 && k <= k3200) { cn += k * bh * pw; cd += pw; }
+        if (k >= k200 && k <= k900) a += pw; else if (k > k900 && k <= k1600) b += pw; else if (k > k1600 && k <= k3200) c += pw; else if (k >= k4500) h += pw;
+      }
+      cen[f] = cd > 0 ? cn / cd : 1300; E1[f] = a; E2a[f] = b; E2b[f] = c; EH[f] = h; ET[f] = t + 1e-12;
+    }
+    const sorted = Array.from(rms).sort((x, y) => x - y), ref = Math.max(.01, sorted[Math.floor(sorted.length * .95)] || .01);
+    let O = new Float32Array(frames), W = new Float32Array(frames);
+    for (let f = 0; f < frames; f++) {
+      const lvl = rms[f] / ref; if (lvl < .07) continue;
+      const fric = EH[f] / ET[f];
+      if (fric > .42 && lvl < .9) { O[f] = .18 + .16 * Math.min(1, lvl); W[f] = .55; continue; }       // s, sh, f: teeth showing
+      W[f] = clampL((cen[f] - 1300) / 700, -1, 1);                                                        // high F2 = wide, low F2 = rounded
+      const openF = E2a[f] / (E1[f] + E2a[f] + 1e-9);                                                     // high F1 = jaw open
+      O[f] = Math.pow(Math.min(1, lvl), .6) * (.38 + .62 * openF);
+    }
+    const sm = a => { const r = new Float32Array(frames); for (let i = 0; i < frames; i++) r[i] = .25 * (a[i - 1] ?? a[i]) + .5 * a[i] + .25 * (a[i + 1] ?? a[i]); return r; };
+    return { hop: hop / sr, frames, o: sm(O), w: sm(W) };
+  }
+  function evalAudio(tr, t) {
+    if (!tr || t < 0) return { o: 0, w: 0 };
+    const x = t / tr.hop, i = Math.floor(x); if (i >= tr.frames - 1) return { o: 0, w: 0 };
+    const f = x - i; return { o: tr.o[i] * (1 - f) + tr.o[i + 1] * f, w: tr.w[i] * (1 - f) + tr.w[i + 1] * f };
+  }
+  return { textTrack, evalText, fracAt, analyse, evalAudio };
+})();
+/* LIPSYNC:END */
 
 /* =========================================================
    VOICE PROVIDER ADAPTER — browser TTS now, swappable later
@@ -407,9 +503,27 @@ const KokoroVoice = (() => {
   }
   document.addEventListener('pointerdown', unlock, { passive: true });
   document.addEventListener('keydown', unlock);
+  let sources = [], segments = [], pending = 0, failed = false, chain = null;
   function cancel() {
-    generation++; active = false; envelope = 0;
-    if (source) { try { source.stop(); } catch {} try { source.disconnect(); } catch {} source = null; }
+    generation++; active = false; envelope = 0; pending = 0; segments = [];
+    for (const src of sources) { try { src.stop(); } catch {} try { src.disconnect(); } catch {} }
+    sources = []; source = null;
+  }
+  // Warm studio-ish chain: gentle low shelf, presence, tamed highs, compressor, a hint of room.
+  function ensureChain() {
+    if (chain && chain.ctx === ctx) return chain.input;
+    const input = ctx.createGain(); input.gain.value = 1.15;
+    const low = ctx.createBiquadFilter(); low.type = 'lowshelf'; low.frequency.value = 220; low.gain.value = 3.2;
+    const pres = ctx.createBiquadFilter(); pres.type = 'peaking'; pres.frequency.value = 2800; pres.Q.value = .8; pres.gain.value = 1.6;
+    const high = ctx.createBiquadFilter(); high.type = 'highshelf'; high.frequency.value = 7000; high.gain.value = -3;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 3; comp.attack.value = .004; comp.release.value = .16;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35; samples = new Float32Array(analyser.fftSize);
+    input.connect(low); low.connect(pres); pres.connect(high); high.connect(comp); comp.connect(analyser); analyser.connect(ctx.destination);
+    const len = Math.floor(ctx.sampleRate * .7), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    const conv = ctx.createConvolver(); conv.buffer = ir; const wet = ctx.createGain(); wet.gain.value = .11;
+    comp.connect(wet); wet.connect(conv); conv.connect(ctx.destination);
+    chain = { ctx, input }; return input;
   }
   // Route model-file downloads through this site's Worker. This avoids
   // browser CORS failures on Hugging Face's cross-origin/Xet redirects.
@@ -462,40 +576,64 @@ const KokoroVoice = (() => {
     })().catch(error => { loading = null; throw error; });
     return loading;
   }
+  // Make written text read naturally, and split into sentences so the first one starts sooner.
+  function speakable(t) {
+    t = String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu, '')
+      .replace(/\bkm\b/gi, 'kilometres').replace(/\bkg\b/gi, 'kilograms').replace(/\bvs\.?\b/gi, 'versus').replace(/\be\.g\./gi, 'for example')
+      .replace(/\bi\.e\./gi, 'that is').replace(/°C/g, ' degrees Celsius').replace(/%/g, ' percent').replace(/&/g, ' and ').replace(/\s+/g, ' ').trim();
+    return /[.!?…]$/.test(t) ? t : t + '.';
+  }
+  function chunk(t) {
+    const parts = t.match(/[^.!?…]+[.!?…]*\s*/g) || [t], out = [];
+    for (const p of parts) { if (out.length && out[out.length - 1].length < 18) out[out.length - 1] += p; else out.push(p); }
+    return out.map(x => x.trim()).filter(Boolean);
+  }
   async function speak(text, opts = {}) {
     cancel(); const ticket = generation;
     if (!gestureReady) await gestureGate;
     unlock();
     const tts = await load();
     if (ticket !== generation) return 0;
-    const audio = await tts.generate(String(text).slice(0, 480), {
-      voice,
-      speed: clamp(opts.rate || .92, .78, 1.12)
-    });
-    if (ticket !== generation) return 0;
-    if (!audio || !audio.audio || !audio.audio.length) throw new Error('Kokoro returned an empty audio clip.');
+    const input = ensureChain();
+    const chunks = chunk(speakable(String(text).slice(0, 480))), speed = clamp((opts.rate || .94) * .97, .8, 1.1);
     if (ctx.state === 'suspended') await ctx.resume();
-    const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
-    const rate = audio.sampling_rate || audio.sample_rate || 24000;
-    const buffer = ctx.createBuffer(1, pcm.length, rate);
-    buffer.copyToChannel(pcm, 0);
-    source = ctx.createBufferSource(); source.buffer = buffer;
-    analyser = ctx.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = .35;
-    source.connect(analyser); analyser.connect(ctx.destination);
-    samples = new Float32Array(analyser.fftSize);
-    source.onended = () => { if (ticket === generation) { active = false; envelope = 0; source = null; } };
-    active = true; source.start(0);
-    return buffer.duration;
+    active = true; pending = chunks.length; segments = []; let cursor = 0, total = 0;
+    for (const ch of chunks) {
+      let audio;
+      try { audio = await tts.generate(ch, { voice, speed }); }
+      catch (e) { if (ticket !== generation) return total; if (!segments.length) { active = false; throw e; } pending = 0; break; }
+      if (ticket !== generation) return total;
+      if (!audio || !audio.audio || !audio.audio.length) { if (!segments.length) { active = false; throw new Error('Kokoro returned an empty audio clip.'); } pending--; continue; }
+      const pcm = audio.audio instanceof Float32Array ? audio.audio : Float32Array.from(audio.audio);
+      const rate = audio.sampling_rate || audio.sample_rate || 24000;
+      const buffer = ctx.createBuffer(1, pcm.length, rate); buffer.copyToChannel(pcm, 0);
+      const src = ctx.createBufferSource(); src.buffer = buffer;
+      const g = ctx.createGain(), at = Math.max(ctx.currentTime + .05, cursor);
+      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .012);
+      g.gain.setValueAtTime(1, at + buffer.duration - .03); g.gain.linearRampToValueAtTime(0, at + buffer.duration);
+      src.connect(g); g.connect(input); source = src; sources.push(src);
+      src.onended = () => { sources = sources.filter(x => x !== src); if (ticket === generation && pending === 0 && !sources.length) { active = false; envelope = 0; } };
+      segments.push({ start: at, dur: buffer.duration, tr: Lip.analyse(pcm, rate) });
+      src.start(at); cursor = at + buffer.duration + .14; total += buffer.duration; pending--;
+    }
+    return total;
   }
   function mouth() {
-    if (!active || !analyser || !samples) return 0;
-    analyser.getFloatTimeDomainData(samples);
-    let sum = 0;
-    for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
-    const rms = Math.sqrt(sum / samples.length);
-    const target = clamp((rms - .008) * 8.5, 0, .92);
-    envelope += (target - envelope) * (target > envelope ? .62 : .28);
-    return envelope;
+    if (!active || !ctx) return 0;
+    const t = ctx.currentTime + .035;   // lips lead the sound by a hair, like real speech
+    for (const sg of segments) if (t >= sg.start && t <= sg.start + sg.dur) return Lip.evalAudio(sg.tr, t - sg.start);
+    if (analyser && samples && !segments.length) {
+      analyser.getFloatTimeDomainData(samples);
+      let sum = 0; for (let i = 0; i < samples.length; i++) sum += samples[i] * samples[i];
+      const target = clamp((Math.sqrt(sum / samples.length) - .008) * 8.5, 0, .92);
+      envelope += (target - envelope) * (target > envelope ? .62 : .28); return { o: envelope, w: 0 };
+    }
+    return { o: 0, w: 0 };   // gap between sentences: lips closed
+  }
+  function warm() {
+    if (engine || loading || failed) return;
+    try { if (navigator.connection && navigator.connection.saveData) { failed = true; return; } } catch {}
+    gestureGate.then(() => load()).catch(e => { failed = true; console.info('Kokoro unavailable, staying on browser voice.', e); });
   }
   function setVoice(id) {
     if (!VOICES.includes(id)) return false;
@@ -503,20 +641,27 @@ const KokoroVoice = (() => {
     return true;
   }
   return {
-    speak, cancel, mouth, load, setVoice, get voice() { return voice; },
+    speak, cancel, mouth, load, warm, setVoice, get voice() { return voice; },
     get active() { return active; }, get ready() { return !!engine; },
-    get loading() { return !!loading; }
+    get loading() { return !!loading && !engine; }, get failed() { return failed; }
   };
 })();
 
 // Register the local neural voice immediately. Model weights are downloaded only
 // when the professor first speaks, then cached by the browser for later visits.
+let kokoroVia = 'kokoro';
 VoiceProviders.register('kokoro', {
   available: () => true,
-  speak: (text, opts) => KokoroVoice.speak(text, opts),
-  cancel: () => KokoroVoice.cancel(),
-  mouth: () => KokoroVoice.mouth(),
-  get active() { return KokoroVoice.active; }
+  speak: (text, opts) => {
+    if (KokoroVoice.ready && !KokoroVoice.failed) { kokoroVia = 'kokoro'; Speech.cancel(); return KokoroVoice.speak(text, opts); }
+    KokoroVoice.warm();                      // start fetching the model in the background...
+    kokoroVia = 'browser'; KokoroVoice.cancel();
+    if (Speech.ok) return Speech.speak(text, opts);   // ...and speak this line with the browser voice meanwhile
+    throw new Error('No voice available yet.');
+  },
+  cancel: () => { KokoroVoice.cancel(); Speech.cancel(); },
+  mouth: () => kokoroVia === 'kokoro' ? KokoroVoice.mouth() : Speech.mouth(),
+  get active() { return kokoroVia === 'kokoro' ? KokoroVoice.active : Speech.active; }
 });
 VoiceProviders.select('kokoro');
 console.info('Bluff Professor: Kokoro neural voice selected; model will load on first speech.');
@@ -772,10 +917,10 @@ const Scene3D = (() => {
       P.brows.forEach((b, i) => { const s = i === 0 ? -1 : 1; b.position.y = .405 + p.brow * .035; b.rotation.z = s * p.browR; });
       P.eyes.forEach(e => e.scale.y = Math.max(.08, p.eye));
       P.pupils.forEach(pu => pu.position.set(p.px * .02, p.py * .02, .037));
-      P.mouthOpen.scale.set(1.2 - p.mouth * .15, .1 + p.mouth * 1.0, .5);
+      P.mouthOpen.scale.set(Math.max(.55, 1.12 + p.mw * .4 - p.mouth * .1), .1 + p.mouth * 1.0, .5);
       P.mouthOpen.position.y = .14 - p.mouth * .02;
       const sm = p.smile; P.smileArc.rotation.z = sm >= 0 ? Math.PI : 0; P.smileArc.scale.set(1, .12 + Math.abs(sm) * .9, 1);
-      P.smileArc.position.y = sm >= 0 ? .165 - sm * .01 : .115 + Math.abs(sm) * .01; P.smileArc.visible = p.mouth < .35;
+      P.smileArc.position.y = sm >= 0 ? .165 - sm * .01 : .115 + Math.abs(sm) * .01; P.smileArc.visible = p.mouth < .12;
 
       // confetti
       const C = confetti; let any = false;
@@ -800,7 +945,7 @@ const Scene3D = (() => {
    PROFESSOR BRAIN — moods blend smoothly into poses
    ========================================================= */
 const Prof = (() => {
-  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, mouth: 0, smile: .25, eye: 1, lean: 0, tilt: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0,
+  const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, mouth: 0, mw: 0, smile: .25, eye: 1, lean: 0, tilt: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0,
     L: { x: .5, z: .1, e: 1.55 }, R: { x: .5, z: .1, e: 1.55 } });
   let cur = blank(), mood = 'idle', base = 'idle', mt = 0, md = 0, blinkT = rnd(2, 4), blink = 0, talkUntil = 0, speaking = false;
   function setMood(m, dur = 0) { mood = m; mt = 0; md = dur; }
@@ -852,18 +997,21 @@ const Prof = (() => {
     }
     // talking overlay
     if (env > 0.01) {
-      T.mouth = Math.max(T.mouth, env * .9); T.hx += env * .05; T.hy += s(t * 3.1) * .05 * Math.min(1, env * 2);
+      T.hx += env * .05; T.hy += s(t * 3.1) * .05 * Math.min(1, env * 2);
       if (m === 'idle' || m === 'present' || m === 'greet') { T.L.x += env * .12 * s(t * 5); T.L.z += env * .05; if (m !== 'greet') T.R.x += env * .12 * s(t * 4.4 + 1); }
     }
     return T;
   }
 
-  function update(dt, t, env) {
-    mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
+  function update(dt, t, lip) {
+    const env = lip.o; mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
     blinkT -= dt; if (blinkT <= 0) { blink = .16; blinkT = rnd(2, 5); }
     const T = target(t, mood, mt, env);
     if (blink > 0) { blink -= dt; T.eye = Math.max(.05, Math.abs(blink - .08) / .08 * (1 - .05)); }
+    const mTarget = Math.max(T.mouth, lip.o * .98), wTarget = lip.o > .04 ? lip.w : 0; delete T.mouth; delete T.mw;
     damp(cur, T, mood === 'impressed' || mood === 'celebrate' || mood === 'shock' || mood === 'greet' ? 14 : 7, dt);
+    cur.mouth += (mTarget - cur.mouth) * (1 - Math.exp(-(mTarget > cur.mouth ? 75 : 45) * dt));
+    cur.mw += (wTarget - cur.mw) * (1 - Math.exp(-28 * dt));
     return cur;
   }
   return { update, setMood, setBase, talkFor, get mood() { return mood; }, get talking() { return performance.now() < talkUntil; }, get speaking() { return speaking; } };
@@ -1151,6 +1299,7 @@ const voiceBtn = $('#voice'); const paintVoice = () => { voiceBtn.textContent = 
 voiceBtn.title = 'Toggle Professor Bluff’s neural British voice';
 voiceBtn.setAttribute('aria-label', 'Toggle neural British professor voice');
 paintVoice();
+setInterval(() => voiceBtn.classList.toggle('warming', Speech.enabled && KokoroVoice.loading), 500);
 voiceBtn.onclick = () => { Snd.init(); Speech.set(!Speech.enabled); if (!Speech.enabled) VoiceProviders.cancel(); paintVoice(); if (Speech.enabled) say('Voice restored. Do try to keep up.', { pitch: 118 }); };
 document.addEventListener('pointerdown', () => Snd.init(), { passive: true });
 
@@ -1162,9 +1311,11 @@ function loop(now) {
   if (now - lastRender < TARGET_FRAME_MS) return;
   lastRender = now;
   const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-  let env = VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth();
-  if (env < 0) env = Prof.talking ? Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)) : 0;
-  const pose = Prof.update(dt, T, env);
+  const m = window.__bpLip || (VoiceProviders.active() ? VoiceProviders.mouth() : Snd.mouth());   // __bpLip: debug override
+  const lip = (m && typeof m === 'object') ? m
+    : m < 0 ? (Prof.talking ? { o: Math.abs(Math.sin(T * 17)) * .7 * (.6 + .4 * Math.sin(T * 5)), w: Math.sin(T * 3) * .5 } : { o: 0, w: 0 })
+    : { o: m, w: Math.sin(T * 3.1) * .35 };
+  const pose = Prof.update(dt, T, lip);
   Scene3D.frame(dt, T, pose);
 }
 document.addEventListener('visibilitychange', () => {
@@ -1181,7 +1332,7 @@ async function init() {
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
 }
-window.__bp = { Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { Lip, Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 </script>
 </body>

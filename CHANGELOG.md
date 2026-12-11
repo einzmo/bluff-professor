@@ -69,3 +69,15 @@
 ## Voice asset path compatibility
 - Fixed Kokoro's legacy `Kokoro-82M-v1.0-ONNX/voices/*.bin` requests: browser fetch interception now routes them through the same-origin Worker and maps them to the verified `Kokoro-82M-ONNX` repository.
 - Added matching normalization inside the Worker and a regression test for `bm_george.bin`.
+
+
+## Natural neural voice and real lip sync
+
+- Neural speech is now generated sentence by sentence, so the first sentence plays while the next is still being synthesised.
+- Text is made speakable before synthesis (km, %, e.g., emoji and similar), and every sentence is faded in and out to avoid clicks.
+- Added a warm voice chain: low shelf, presence lift, softened highs, compressor and a hint of room reverb.
+- The browser voice speaks while the model downloads in the background, then the professor switches to the neural voice. Data-saver mode keeps the browser voice and skips the download. The 🗣️ button pulses while the model is warming up.
+- Lip sync is now driven by the generated audio. Each sentence is analysed once into a mouth-shape track (jaw opening and rounded/wide width from the vowel formants, teeth for s/sh/f, closed lips for silence), and the mouth reads that track in time with playback, leading the sound by 35 ms.
+- The browser voice and the procedural mumble also drive vowel-aware shapes (ah, ee, oo, closed lips for m/b/p), resynchronised on word-boundary events where the browser provides them.
+- Mouth movement uses its own fast smoothing, separate from body animation, and the mouth width changes the 3D mouth shape.
+- Added automated lip-sync tests (vowel ordering, jaw opening, silence, text tracks).
