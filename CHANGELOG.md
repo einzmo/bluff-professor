@@ -96,3 +96,12 @@
 - Lip sync reads the clip audio (jaw opening and rounded/wide vowel shapes), with pauses between sentences closing the lips.
 - The live in-browser Kokoro engine is still in the code but is no longer the default.
 - To add or change claims or lines, run `python tools/generate_voice.py --model-dir <kokoro-en-v0_19 folder>` (see the header of that file) and commit `voice/`. A test fails if a claim or line has no clip.
+
+
+## Voice, bubble and reaction sync
+
+- Text and reactions now begin exactly when the voice becomes audible, so sound, mouth, bubble and pose stay together.
+- While the professor reads the claim aloud, the bubble shows "…" and the prompt appears only after the claim has been read.
+- Browsers lock audio until the first tap, so the title screen asks you to tap anywhere to wake the professor and then plays the real greeting. Tapping a button first skips the greeting.
+- After the first tap, all clip files are quietly fetched in the background so lines start instantly (skipped in data-saver mode).
+- The extra streak and losing-run remarks are now part of the recorded lines, so they use the neural voice too (179 clips).

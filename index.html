@@ -662,7 +662,7 @@ const KokoroVoice = (() => {
    falls back to the browser voice. Regenerate with tools/generate_voice.py.
    ========================================================= */
 const Recorded = (() => {
-  let manifest = null, ctx = null, active = false, generation = 0, segments = [], sources = [], remaining = 0;
+  let manifest = null, ctx = null, active = false, generation = 0, segments = [], sources = [], remaining = 0, unlocked = false, warmed = false;
   const bytes = new Map(), decoded = new Map();
   /* RECORDED:ID:BEGIN */
   const clipId = text => {
@@ -675,11 +675,21 @@ const Recorded = (() => {
   function unlock() {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     if (!ctx) ctx = new AC();
+    unlocked = true;
     if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    warm();
+  }
+  // After the first tap, quietly fetch every clip's bytes so a line starts the instant it is chosen.
+  function warm() {
+    if (warmed || !manifest) return; warmed = true;
+    try { if (navigator.connection && navigator.connection.saveData) return; } catch {}
+    const ids = Object.keys(manifest.clips); let k = 0;
+    const next = () => { if (k >= ids.length) return; fetchBytes(ids[k++]).catch(() => {}).finally(() => setTimeout(next, 25)); };
+    setTimeout(() => { next(); next(); next(); }, 1200);
   }
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
   const has = parts => !!manifest && parts.length > 0 && parts.every(p => manifest.clips[clipId(p)]);
-  const canPlay = () => !!ctx && ctx.state === 'running';
+  const canPlay = () => unlocked && !!ctx;
   const estimate = parts => parts.reduce((n, p) => n + (manifest.clips[clipId(p)].d || 2) + .14, 0);
   function fetchBytes(id) {
     if (!bytes.has(id)) bytes.set(id, fetch(`voice/${id}.mp3`).then(r => { if (!r.ok) throw new Error('missing clip ' + id); return r.arrayBuffer(); }));
@@ -695,23 +705,25 @@ const Recorded = (() => {
     for (const src of sources) { try { src.stop(); } catch {} try { src.disconnect(); } catch {} }
     sources = [];
   }
-  async function run(parts, ticket) {
+  async function run(parts, ticket, onPart) {
     const clips = parts.map(p => getClip(clipId(p)));       // fetch and decode all parts at once
-    let cursor = 0;
+    let cursor = 0, k = 0;
+    if (ctx.state !== 'running') await ctx.resume();
     for (const cp of clips) {
       const c = await cp; if (ticket !== generation) return;
-      const at = Math.max(ctx.currentTime + .04, cursor), src = ctx.createBufferSource(); src.buffer = c.buffer;
+      const idx = k++, at = Math.max(ctx.currentTime + .02, cursor), src = ctx.createBufferSource(); src.buffer = c.buffer;
       const g = ctx.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(1, at + .01);
       g.gain.setValueAtTime(1, at + c.buffer.duration - .03); g.gain.linearRampToValueAtTime(0, at + c.buffer.duration);
       src.connect(g); g.connect(ctx.destination); sources.push(src);
       src.onended = () => { sources = sources.filter(x => x !== src); if (ticket === generation && remaining === 0 && !sources.length) active = false; };
       segments.push({ start: at, dur: c.buffer.duration, tr: c.tr }); remaining--;
       src.start(at); cursor = at + c.buffer.duration + .14;
+      if (onPart) setTimeout(() => { if (ticket === generation) onPart(idx); }, Math.max(0, (at - ctx.currentTime) * 1000));   // text and reactions begin exactly when this part becomes audible
     }
   }
-  function speak(parts) {
+  function speak(parts, onPart) {
     cancel(); const ticket = generation; active = true; remaining = parts.length;
-    run(parts, ticket).catch(e => { if (ticket === generation) { cancel(); console.info('Recorded voice failed; using browser voice.', e); window.dispatchEvent(new CustomEvent('bp-voice-fallback', { detail: parts.join(' ') })); } });
+    run(parts, ticket, onPart).catch(e => { if (ticket === generation) { cancel(); console.info('Recorded voice failed; using browser voice.', e); window.dispatchEvent(new CustomEvent('bp-voice-fallback', { detail: parts.join(' ') })); } });
     return estimate(parts);
   }
   function mouth() {
@@ -720,7 +732,7 @@ const Recorded = (() => {
     for (const sg of segments) if (t >= sg.start && t <= sg.start + sg.dur) return Lip.evalAudio(sg.tr, t - sg.start);
     return { o: 0, w: 0 };                // decoding, or the pause between parts: lips closed
   }
-  return { has, canPlay, speak, cancel, mouth, prefetch, clipId, get active() { return active; }, get ready() { return !!manifest; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; } };
+  return { has, canPlay, speak, cancel, mouth, prefetch, clipId, get active() { return active; }, get ready() { return !!manifest; }, get unlocked() { return unlocked; }, get count() { return manifest ? Object.keys(manifest.clips).length : 0; } };
 })();
 window.addEventListener('bp-voice-fallback', e => { try { if (Speech.ok && Speech.enabled) Speech.speak(e.detail, {}); } catch {} });
 
@@ -738,13 +750,16 @@ VoiceProviders.register('kokoro', {
   mouth: () => kokoroVia === 'kokoro' ? KokoroVoice.mouth() : Speech.mouth(),
   get active() { return kokoroVia === 'kokoro' ? KokoroVoice.active : Speech.active; }
 });
+// For voices that cannot report when each part starts, estimate it from the text length.
+const partDelay = (parts, k, rate = 1) => parts.slice(0, k).reduce((n, t) => n + (.35 + t.length * .062 / rate), 0);
+function partsByTime(parts, onPart, rate) { if (onPart) parts.forEach((_, k) => setTimeout(() => onPart(k), k ? partDelay(parts, k, rate) * 1000 : 0)); }
 let recVia = 'recorded';
 VoiceProviders.register('recorded', {
   available: () => true,
   speak: (text, opts) => {
     const parts = (opts && opts.parts) || [text];
-    if (Recorded.has(parts) && Recorded.canPlay()) { recVia = 'recorded'; Speech.cancel(); return Recorded.speak(parts); }
-    recVia = 'browser'; Recorded.cancel();
+    if (Recorded.has(parts) && Recorded.canPlay()) { recVia = 'recorded'; Speech.cancel(); return Recorded.speak(parts, opts && opts.onPart); }
+    recVia = 'browser'; Recorded.cancel(); partsByTime(parts, opts && opts.onPart, (opts && opts.rate) || 1);
     if (Speech.ok) return Speech.speak(text, opts);
     throw new Error('No voice available.');
   },
@@ -776,6 +791,8 @@ const Lines = (() => {
     wrongRun: ["Three wrong in a row. A pattern is emerging.", "Is this a protest? Because it is working.", "Wrong again. Consistency is a virtue, I suppose."],
     wrongBreak: ["And there goes the streak. Sad.", "Wrong. All that momentum, gone.", "The streak is dead. A moment of silence."],
     streak3: ["Three in a row? Who taught you?"], streak5: ["Five. I am beginning to feel threatened."], streak8: ["Eight. You are either brilliant or cheating."],
+    streakPlus: ["I shall have to revise my opinion of you.", "Do not make a habit of being competent.", "I am considering a standing ovation."],
+    wrongRunPlus: ["I have marked your paper with a single, enormous question mark.", "The textbook has asked not to be associated with you.", "Even the chalk is disappointed."],
     end10: ["Perfect score. I demand to see your notes.", "Flawless. I will be filing a complaint against your brain."],
     end9: ["Remarkable. You may sit near the front.", "Nine. I would say ten but I have my pride."],
     end7: ["Respectable. Your mother would be mildly proud.", "Seven or eight. Solid. Unremarkable. Solid."],
@@ -1180,17 +1197,30 @@ function stageH() {
 function goto(name) { screenName = name; Scene3D.setHeight(stageH()); }
 function swap(html) { screenEl.innerHTML = html; screenEl.firstElementChild && screenEl.firstElementChild.classList.add('fade'); }
 
+let sayToken = 0;
 function say(text, o = {}) {
   const el = $('#bub'); if (!el) return;
-  const spoken = o.voiceText || text; let dur;
-  if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(.01); }
-  else if (VoiceProviders.available()) { dur = VoiceProviders.speak(spoken, { pitch: o.pitch, rate: o.rate, parts: o.voiceParts }); Prof.talkFor(0.01); }
-  else { Speech.cancel(); dur = Snd.voice(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(dur); }
-  clearInterval(typeTimer); el.textContent = ''; let n = 0;
-  const typeDur = Math.min(dur, 2.6);
-  const stepMs = clamp(typeDur * 1000 / Math.max(1, text.length), 16, 55);
-  typeTimer = setInterval(() => { n++; el.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typeTimer); }, stepMs);
-  el.animate([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  const spoken = o.voiceText || text, parts = o.voiceParts || [spoken], textPart = o.textPart || 0, token = ++sayToken;
+  let dur = 2, typed = false; const fired = new Set();
+  const typeNow = () => {
+    if (typed) return; typed = true; clearInterval(typeTimer); el.textContent = ''; let n = 0;
+    const stepMs = clamp(Math.min(dur, 2.6) * 1000 / Math.max(1, text.length), 16, 55);
+    typeTimer = setInterval(() => { n++; el.textContent = text.slice(0, n); if (n >= text.length) clearInterval(typeTimer); }, stepMs);
+    el.animate([{ transform: 'scale(.94)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.3)' });
+  };
+  // Reactions and the bubble text start when the voice actually becomes audible, so sound, mouth and text stay together.
+  const onPart = k => {
+    if (token !== sayToken || fired.has(k)) return; fired.add(k);
+    if (k === 0 && o.onStart) o.onStart();
+    if (k === textPart) typeNow();
+  };
+  clearInterval(typeTimer); el.textContent = textPart > 0 ? '…' : '';
+  const opts = { pitch: o.pitch, rate: o.rate, parts: o.voiceParts, onPart };
+  if (!Speech.enabled) { VoiceProviders.cancel(); dur = .45 + text.length * .025; Prof.talkFor(.01); partsByTime(parts, onPart, 1); }
+  else if (VoiceProviders.available()) { dur = VoiceProviders.speak(spoken, opts); Prof.talkFor(0.01); }
+  else { Speech.cancel(); dur = Snd.voice(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(dur); partsByTime(parts, onPart, 1); }
+  // Safety net: if the audio never reports in (decode problem, blocked audio), carry on anyway.
+  parts.forEach((_, k) => setTimeout(() => onPart(k), (k ? partDelay(parts, k, o.rate || 1) : 0) * 1000 + 1800));
 }
 
 /* ---------- home ---------- */
@@ -1211,7 +1241,13 @@ function home() {
     <button class="ghost" id="pr">Practice round</button>
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">Swipe right for Legit, left for Nonsense.<br>10 claims · 60 seconds · ${prelaunch ? 'Daily editions open 12 December 2026 UTC.' : 'One lecture a day.'}</p></div>`);
-  const hr = new Date().getHours(); say(challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello'), { pitch: 112 });
+  const hr = new Date().getHours(), greeting = challengeMode ? Lines.pick('duel') : Lines.pick(hr < 5 ? 'helloNight' : hr < 11 ? 'helloMorning' : 'hello');
+  if (Speech.enabled && !Recorded.unlocked) {
+    // Browsers keep audio locked until the first tap, so ask for one and greet properly right after it.
+    $('#bub').textContent = '🔊 Tap anywhere to wake the professor.';
+    const wake = e => { document.removeEventListener('pointerdown', wake); if (screenName !== 'home' || (e.target.closest && e.target.closest('button, a'))) return; say(greeting, { pitch: 112, onStart: () => Prof.setMood('greet', 2.6) }); };
+    document.addEventListener('pointerdown', wake);
+  } else say(greeting, { pitch: 112 });
   $('#go').onclick = () => { Snd.init(); Snd.tap(); start(challengeMode ? 'duel' : prelaunch ? 'practice' : 'daily'); };
   $('#pr').onclick = () => { Snd.init(); Snd.tap(); start('practice'); };
 }
@@ -1251,7 +1287,7 @@ function showClaim() {
   card.querySelector('p').textContent = c.t; zone.appendChild(card);
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
-  Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro, voiceParts: [c.t, intro] });
+  Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro, voiceParts: [c.t, intro], textPart: 1 });
   Recorded.prefetch([set[i + 1] && set[i + 1].t].filter(Boolean));
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
@@ -1291,13 +1327,18 @@ function answer(guess, swiped) {
   let line;
   if (right) line = (streak === 3 || streak === 5 || streak === 8) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : Lines.pick('right');
   else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : rt < 2 ? Lines.pick('wrongFast') : Lines.pick('wrong');
+  let react;
   if (right) {
-    if (streak >= 5) { Prof.setMood('shock', 1.6); Snd.streak(streak); Scene3D.burst(70); } else { Prof.setMood('impressed', 2.2); if (streak >= 3) Snd.streak(streak); }
+    const big = streak >= 5; if (big) { Snd.streak(streak); Scene3D.burst(70); } else if (streak >= 3) Snd.streak(streak);
+    react = () => Prof.setMood(big ? 'shock' : 'impressed', big ? 1.6 : 2.2);
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
-  } else { Prof.setMood(wrongRun >= 3 ? 'sarcastic' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug', 2.6); Scene3D.shake(.07); Scene3D.punch(-2); }
-  if (right && streak >= 5) line = line + ' ' + pick(['I shall have to revise my opinion of you.','Do not make a habit of being competent.','I am considering a standing ovation.']);
-  else if (!right && wrongRun >= 3) line = line + ' ' + pick(['I have marked your paper with a single, enormous question mark.','The textbook has asked not to be associated with you.','Even the chalk is disappointed.']);
-  say(line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92 });
+  } else {
+    const wm = wrongRun >= 3 ? 'sarcastic' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug';
+    react = () => Prof.setMood(wm, 2.6); Scene3D.shake(.07); Scene3D.punch(-2);
+  }
+  let extra = '';
+  if (right && streak >= 5) extra = Lines.pick('streakPlus'); else if (!right && wrongRun >= 3) extra = Lines.pick('wrongRunPlus');
+  say(extra ? line + ' ' + extra : line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92, voiceParts: extra ? [line, extra] : undefined, onStart: react });
   const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
   const last = i + 1 >= set.length;
   fb.innerHTML = `<div class="v ${right ? 'ok' : 'bad'}"></div><p class="why"></p><button class="main" id="nx"></button>`;
@@ -1358,8 +1399,8 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
   $('.title').textContent = t;
   const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
-  Prof.setMood(s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm', s >= 9 ? 4 : 3.2);
-  setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98 }); }, 250);
+  const endMood = s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm';
+  setTimeout(() => { say(line, { pitch: s >= 7 ? 130 : 98, onStart: () => Prof.setMood(endMood, s >= 9 ? 4 : 3.2) }); }, 250);
   if (!quiet) { Snd.fanfare(tier); if (s >= 8) { Scene3D.burst(170); setTimeout(() => Scene3D.burst(120), 600); } if (s === 10) Snd.evilChord(); buzz(s >= 7 ? [20, 40, 20, 40, 60] : 120); }
   $('#sh').onclick = async () => {
     Snd.tap();
