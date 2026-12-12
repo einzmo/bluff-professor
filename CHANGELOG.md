@@ -115,3 +115,10 @@
 - Background clip download is now one clip at a time, starts later and pauses while a line loads or plays, so it no longer slows the current line.
 - Reaction lines and the topic quip for each claim are chosen when the claim appears and prefetched, so they start instantly after a swipe.
 - The bubble and reaction no longer start from a 1.8 second timer while the professor is still reading the claim; the timer is now a 7 second last resort, and a failed voice triggers them directly.
+
+## One-tap entry, head-to-head challenges, streaks, link previews
+- No more "tap to wake": the enter button is the tap that unlocks sound, and the professor speaks from the first claim.
+- Challenge links carry your score and answers (`#challenge=N&s=7&g=...`). Your friend sees your score on the title screen and a head-to-head result at the end.
+- Daily streak counter (consecutive days played) on the title and result screens.
+- Practice rounds now avoid claims you have already seen.
+- Open Graph and Twitter tags plus a 1200x630 `og.png` preview for WhatsApp, Facebook and X.
