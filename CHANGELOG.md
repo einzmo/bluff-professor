@@ -122,3 +122,7 @@
 - Daily streak counter (consecutive days played) on the title and result screens.
 - Practice rounds now avoid claims you have already seen.
 - Open Graph and Twitter tags plus a 1200x630 `og.png` preview for WhatsApp, Facebook and X.
+
+## Malawi campus humour
+- 61 new professor lines: campus life (group assignments, class reps, exam timetables, rumours, results portal), premed and medical-school jokes, and light Chichewa phrases (Zikomo, Chabwino, Muli bwanji, Mwachita bwino and more).
+- They appear as short extra remarks after his reaction to an answer, about one time in five.
