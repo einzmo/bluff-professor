@@ -143,3 +143,8 @@
 - Warm flickering glow halos around the desk lamp and the hall lights, plus a gentle screen vignette.
 - Sparks on every streak of 3 or more.
 - Scores of 1 or 2 now get their own professor lines instead of the zero line.
+
+## Daily outfits and installable app
+- The professor changes his bow tie and jacket every day, with a party hat, top hat or lapel flower on some days, so each daily lecture looks a little different.
+- Chalk scratch sound whenever an answer is chalked on the board.
+- Installable and offline: web app manifest, icons and a service worker. After the first visit the game and voice clips are cached on the phone, saving mobile data and working without a connection.
