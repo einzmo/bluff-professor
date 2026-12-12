@@ -148,3 +148,9 @@
 - The professor changes his bow tie and jacket every day, with a party hat, top hat or lapel flower on some days, so each daily lecture looks a little different.
 - Chalk scratch sound whenever an answer is chalked on the board.
 - Installable and offline: web app manifest, icons and a service worker. After the first visit the game and voice clips are cached on the phone, saving mobile data and working without a connection.
+
+## Unlimited lectures and a quieter title screen
+- Attend as many lectures as you like. After today's daily the title screen offers "Attend another lecture" and a separate "Today's lecture result" button, instead of locking you onto the result screen.
+- Extra lectures are drawn at random from claims you have not seen yet. The daily lecture stays the same for everyone so scores and challenge links can be compared.
+- The professor's greeting is no longer shown on the title screen. His first words appear when you enter.
+- "Hall" is now "theater" everywhere: the button reads "Enter the lecture theater".
