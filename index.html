@@ -682,10 +682,11 @@ const Recorded = (() => {
   // After the first tap, quietly fetch every clip's bytes so a line starts the instant it is chosen.
   function warm() {
     if (warmed || !manifest) return; warmed = true;
-    try { if (navigator.connection && navigator.connection.saveData) return; } catch {}
+    try { const c = navigator.connection; if (c && (c.saveData || /2g|3g/.test(c.effectiveType || ''))) return; } catch {}
     const ids = Object.keys(manifest.clips); let k = 0;
-    const next = () => { if (k >= ids.length) return; fetchBytes(ids[k++]).catch(() => {}).finally(() => setTimeout(next, 25)); };
-    setTimeout(() => { next(); next(); next(); }, 1200);
+    // one clip at a time, and only while no line is loading or playing, so nothing delays the current line
+    const next = () => { if (k >= ids.length) return; if (active) return setTimeout(next, 600); fetchBytes(ids[k++]).catch(() => {}).finally(() => setTimeout(next, 120)); };
+    setTimeout(next, 3000);
   }
   ['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, unlock, { passive: true }));
   const has = parts => !!manifest && parts.length > 0 && parts.every(p => manifest.clips[clipId(p)]);
@@ -1157,7 +1158,7 @@ const GAME_SECONDS = 60;
 const TITLES = [[0, 'Confused Undergraduate'], [3, 'Library Loiterer'], [5, 'Adequate Adjunct'], [7, 'Suspiciously Confident Lecturer'], [9, 'Distinguished Professor'], [10, 'Tenured Menace']];
 
 const screenEl = $('#screen'), hudL = $('#hudL'), streakEl = $('#streak'), muteBtn = $('#mute'), musicBtn = $('#music'), timerEl = $('#timer');
-let shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
+let pre = { right: '', wrong: '', quip: '' }, shownAt = 0, wrongRun = 0, bank = [], set = [], i = 0, score = 0, streak = 0, res = [], locked = false, mode = 'daily', screenName = 'home', typeTimer = null, talkEnv = 0;
 let timerDeadline = 0, timerLoop = null, remaining = GAME_SECONDS, finished = false, activeDay = 0, challengeMode = false;
 const dayNum = () => Math.floor((Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()) - LAUNCH.getTime()) / 864e5);
 function seededShuffle(items, seed) {
@@ -1246,7 +1247,9 @@ function say(text, o = {}) {
   else if (VoiceProviders.available()) { dur = VoiceProviders.speak(spoken, opts); Prof.talkFor(0.01); }
   else { Speech.cancel(); dur = Snd.voice(spoken, { pitch: o.pitch, rate: o.rate }); Prof.talkFor(dur); partsByTime(parts, onPart, 1); }
   // Safety net: if the audio never reports in (decode problem, blocked audio), carry on anyway.
-  parts.forEach((_, k) => setTimeout(() => onPart(k), (k ? partDelay(parts, k, o.rate || 1) : 0) * 1000 + 1800));
+  const failHandler = () => { window.removeEventListener('bp-voice-fallback', failHandler); if (token === sayToken) partsByTime(parts, onPart, o.rate || 1); };
+  window.addEventListener('bp-voice-fallback', failHandler, { once: true });
+  parts.forEach((_, k) => setTimeout(() => onPart(k), (k ? partDelay(parts, k, o.rate || 1) : 0) * 1000 + 7000));
 }
 
 /* ---------- home ---------- */
@@ -1314,7 +1317,9 @@ function showClaim() {
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
   Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro, voiceParts: [c.t, intro], textPart: 1 });
-  Recorded.prefetch([set[i + 1] && set[i + 1].t].filter(Boolean));
+  const catKey = 'cat_' + String(c.category || '').toLowerCase().replace(/[^a-z]/g, '');
+  pre = { right: Lines.pick('right'), wrong: Lines.pick('wrong'), quip: Lines.has(catKey) && Math.random() < .4 ? Lines.pick(catKey) : '' };
+  Recorded.prefetch([pre.right, pre.wrong, pre.quip, set[i + 1] && set[i + 1].t].filter(Boolean));
   claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
 }
 
@@ -1352,8 +1357,8 @@ function answer(guess, swiped) {
   // professor reacts
   let line;
   if (res.length === 1) line = Lines.pick(right ? 'firstRight' : 'firstWrong');
-  else if (right) line = (streak >= 2 && streak <= 9 && Lines.has('streak' + streak)) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : Lines.pick('right');
-  else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : rt < 2 ? Lines.pick('wrongFast') : Lines.pick('wrong');
+  else if (right) line = (streak >= 2 && streak <= 9 && Lines.has('streak' + streak)) ? Lines.pick('streak' + streak) : prev === false ? Lines.pick('rightComeback') : rt < 2.5 ? Lines.pick('rightFast') : rt > 14 ? Lines.pick('rightSlow') : (pre.right || Lines.pick('right'));
+  else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : rt < 2 ? Lines.pick('wrongFast') : (pre.wrong || Lines.pick('wrong'));
   let react;
   if (right) {
     const big = streak >= 5; if (big) { Snd.streak(streak); Scene3D.burst(70); } else if (streak >= 3) Snd.streak(streak);
@@ -1365,7 +1370,7 @@ function answer(guess, swiped) {
   }
   let extra = '';
   if (right && streak >= 5) extra = Lines.pick('streakPlus'); else if (!right && wrongRun >= 3) extra = Lines.pick('wrongRunPlus');
-  else { const catKey = 'cat_' + String(c.category || '').toLowerCase().replace(/[^a-z]/g, ''); if (Lines.has(catKey) && Math.random() < .4) extra = Lines.pick(catKey); }
+  else extra = pre.quip;
   say(extra ? line + ' ' + extra : line, { pitch: right ? 128 : 100, rate: right ? 1.05 : .92, voiceParts: extra ? [line, extra] : undefined, onStart: react });
   const fb = $('#fb'); fb.classList.remove('hidden'); fb.classList.add('fade');
   const last = i + 1 >= set.length;

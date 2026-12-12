@@ -110,3 +110,8 @@
 - Professor line bank grew from 98 to about 357 lines, all recorded in the neural voice (438 clips).
 - New situations: first right or wrong, streaks of 2 to 9, half-time banter (winning vs losing), last-claim banter, and category quips (technology, birds, space, body and more) that tag onto answer reactions.
 - Running gags: Gerald the tortoise, the faculty WiFi, chalk, the incident of 1998, and student-life jokes.
+
+## Voice timing fix
+- Background clip download is now one clip at a time, starts later and pauses while a line loads or plays, so it no longer slows the current line.
+- Reaction lines and the topic quip for each claim are chosen when the claim appears and prefetched, so they start instantly after a swipe.
+- The bubble and reaction no longer start from a 1.8 second timer while the professor is still reading the claim; the timer is now a 7 second last resort, and a failed voice triggers them directly.
