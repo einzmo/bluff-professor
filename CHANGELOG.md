@@ -154,3 +154,7 @@
 - Extra lectures are drawn at random from claims you have not seen yet. The daily lecture stays the same for everyone so scores and challenge links can be compared.
 - The professor's greeting is no longer shown on the title screen. His first words appear when you enter.
 - "Hall" is now "theater" everywhere: the button reads "Enter the lecture theater".
+
+## Clock pause and tidy-up
+- The lecture clock now holds still while the professor reads a claim or comments on an answer, and shows "PAUSED · HE IS TALKING". It only runs while it is your turn.
+- Removed the "Audition the professor's voice" link from the title and result screens (the voice lab page is still in the repo).
