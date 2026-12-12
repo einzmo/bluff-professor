@@ -24,6 +24,7 @@
 <title>Bluff Professor</title>
 <style>
   body.urgent::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:29;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(220,60,50,.4));animation:urg 1s ease-in-out infinite}@keyframes urg{50%{opacity:.35}}
+  #grain{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 35%,transparent 55%,rgba(0,0,0,.35));mix-blend-mode:multiply}
   #flash{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:0}
   #flash.ok{background:radial-gradient(ellipse at 50% 40%,transparent 45%,rgba(90,220,130,.28))}
   #flash.bad{background:radial-gradient(ellipse at 50% 40%,transparent 40%,rgba(235,80,70,.34))}
@@ -145,7 +146,7 @@ button.ghost{border-color:rgba(216,179,107,.7);color:#e2c17e;background:rgba(18,
       <button id="mute" aria-label="Toggle sound effects" title="Sound effects">✦</button>
     </div>
   </div>
-  <div id="flash"></div><div id="ui"><div id="spacer"></div><div id="screen"></div></div>
+  <div id="grain"></div><div id="flash"></div><div id="ui"><div id="spacer"></div><div id="screen"></div></div>
 </div>
 <script src="three.min.js"></script>
 <script>
@@ -842,6 +843,7 @@ const Lines = (() => {
     campus: ["I hear there is a social weekend. Dress as whatever you like. Some of you may finally dress according to your marks.", "A group assignment. One person works, and seven become authors. A famous Malawian miracle.", "The class representative has authority without a salary. Truly the purest form of leadership.", "Campus rumours travel faster than university email. I heard it from a pigeon, who heard it from a lecturer.", "The exam timetable has been released. Students are now negotiating with time itself.", "You are present physically, but absent intellectually. A very popular student arrangement.", "Student budgeting is an extreme sport. Month end is the final round.", "The timetable changes so often it is now a work of speculative fiction.", "The lecture is in English, naturally. The confusion, however, appears to be multilingual.", "We have reached the part of the lecture where English abandons us and Chichewa performs emergency services.", "Someone put their name on a group assignment after never opening the document. We see you. I see you. The document sees you.", "The library is silent. Not from studying. From sleeping with great discipline.", "Registration queues are character building. Your character is now extremely well built.", "Boasting about last minute revision is a student tradition. The grades are a separate tradition.", "Somebody always asks a question five minutes before the end of the lecture. Society has not forgiven them.", "The photocopied handout is a treasure. Eight generations have copied it, and each added mistakes.", "A lecturer arrives late and expects you on time. The universe is unfair, and I am the universe.", "Everyone is confident until the question paper is distributed. Then everyone is a philosopher.", "Waiting for results is a spiritual practice. Patience, prayer, and refreshing the portal every ninety seconds.", "They say university is the best time of your life. They say this to people who are not currently awake.", "Some of you have studied all night. Some of you have studied all night in your dreams. The marks reveal who.", "Campus food is a mystery. Delicious, affordable, and best enjoyed without asking questions.", "Lecture halls have excellent acoustics for sleeping. Please sleep quietly. I am the loud one.", "Your phone battery is at one percent, and so is your confidence. Both will last until this claim ends.", "A kind reminder that last minute is not a study method, but it is a very loyal friend."],
     premed: ["Ah, the premeds. Young, ambitious, and already convinced that the hospital is awaiting their arrival.", "You have memorised the entire anatomy textbook. Splendid. Now kindly identify the structure responsible for your inability to manage time.", "A future doctor, I see. Have you tried diagnosing your own procrastination first?", "The medical student who has watched one documentary now diagnoses everyone. Please keep your stethoscope away from me.", "Physiology students explain their own tiredness using cardiac output. The patient is fine. The patient needs sleep.", "Anatomy students can name every bone, and still cannot find their keys. That is not a disease. That is Tuesday.", "Pharmacology students know every drug, and forget their own lunch. Priorities.", "Practical sessions. The moment everyone becomes suddenly, extremely serious.", "Mnemonics are wonderful. Some of them are even printable.", "A medical student walks into the ward with confidence, and leaves with humility. Cheaper than tuition, yet equally effective.", "The cadaver has never complained about your handwriting. Be grateful.", "A doctor must be calm under pressure. You panic over a swipe. Let us begin your training.", "Every premed has a white coat in their imagination. Some wear it to the library. Brave.", "Medicine is simple. Memorise everything, understand everything, and sleep never.", "Your future patients are counting on you. Right now, so is your thumb.", "Learning the cranial nerves is easy. Remembering them is a hobby for the very brave.", "One in the audience wants to be a surgeon. The steady hands will be tested by this very swipe.", "The confidence of someone who has not yet met the examination paper is truly inspiring."],
     chichewa: ["Zikomo. That is thank you. You may thank me by passing this lecture.", "Tiyeni. Let us go. Quickly, before the lecture hall changes its mind.", "Chabwino. Good, or fine. Context decides, and my mood decides context.", "Zikomo kwambiri, students. Thank you very much. I have been told this sounds charming. I am charming.", "Pepani kwambiri, as they say. Very sorry. I am not, but the grammar is lovely.", "Muli bwanji, class? I hope you are well. Your marks suggest otherwise.", "Eya, eya. Yes, yes. That is how every student says it before the exam. Ayi, ayi, after.", "Bwanji? What is the news? The news is that you have ten claims to deal with.", "A lecture with a little Chichewa is like nsima with relish. Without it, we are merely chewing.", "Some jokes are best in English. Some are best in Chichewa. Mine are best when you are not looking at the clock."],
+    end1: ["One or two. A brave attempt at being wrong on purpose.", "One out of ten. Statistically, a coin would embarrass you less.", "A tiny score, but it is yours, and I respect ownership.", "Barely a score. Think of it as a very honest warm-up.", "One or two correct. The rest were bold creative writing."],
     streakPlus: ["I shall have to revise my opinion of you.", "Do not make a habit of being competent.", "I am considering a standing ovation.", "I would applaud, but my hands are on strike.", "This is the first time I have been impressed since nineteen ninety eight.", "Someone fetch the dean. I want a witness."],
     wrongRunPlus: ["I have marked your paper with a single, enormous question mark.", "The textbook has asked not to be associated with you.", "Even the chalk is disappointed.", "I am considering a career change. Gardening, perhaps. Plants do not guess.", "Please see me after class. And bring a tutor.", "The faculty WiFi is doing better than you, and it is dead."],
     end10: ["Perfect score. I demand to see your notes.", "Flawless. I will be filing a complaint against your brain.", "Ten out of ten. I demand a recount. Of my own sanity.", "Perfect. I would give you a standing ovation, but my knees would file a complaint.", "A flawless performance. Gerald is weeping. He does not weep.", "Ten. You are either a genius or a very good liar. I respect both.", "Perfect score. I am framing this. Then I am hiding it, so Pemberton cannot see."],
@@ -870,7 +872,7 @@ const Lines = (() => {
    3D SCENE — lecture hall + procedural professor
    ========================================================= */
 const Scene3D = (() => {
-  let renderer, scene, camera, P, confetti, dust, clock, shafts, chalk, spot, spotT = 0, spotCol = new THREE.Color(0xffd890), spotI = 0;
+  let renderer, scene, camera, P, confetti, dust, clock, shafts, polish, chalk, spot, spotT = 0, spotCol = new THREE.Color(0xffd890), spotI = 0;
   let W = 360, H = 340, targetH = 340, curH = 340, ok = false;
   const pointer = { x: 0, y: 0, cx: 0, cy: 0 };
   let fovPunch = 0, shake = 0, zoom = 0, zoomT = 0, camDist = 4.3, fov = 34;
@@ -948,6 +950,20 @@ const Scene3D = (() => {
     return g;
   }
 
+  function radialTex(inner, outer) {
+    const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    gr.addColorStop(0, inner); gr.addColorStop(1, outer); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
+  }
+  function buildPolish() {
+    const grp = new THREE.Group(), shadowTex = radialTex('rgba(0,0,0,.55)', 'rgba(0,0,0,0)');
+    const blob = (x, y, z, w, d, o = 1) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: o, depthWrite: false, fog: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 1; grp.add(m); };
+    blob(0, .012, .62, 2.1, 1.2, .9); blob(.12, 1.04, .86, .42, .5, .8); blob(0, .012, -.05, 1.1, .8, .7);   // contact shadows: lectern, Gerald, professor
+    const glowTex = radialTex('rgba(255,205,130,.55)', 'rgba(255,205,130,0)'); grp.userData.glows = [];
+    [[.9, 1.9, 1.2, 1.6, .9], [-2.6, 3.0, -2.9, 1.8, .5], [2.6, 3.0, -2.9, 1.8, .5]].forEach(([x, y, z, sz, o], k) => {
+      const m = new THREE.SpriteMaterial({ map: glowTex, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }); const sp = new THREE.Sprite(m); sp.scale.set(sz, sz, 1); sp.position.set(x, y, z); grp.add(sp); grp.userData.glows.push([m, o, k]);
+    });
+    return grp;
+  }
   let gerald = null;
   function shellTexture() {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -1083,7 +1099,7 @@ const Scene3D = (() => {
     { const N = 36, g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 3).fill(-50), 3));
       const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: .05, color: 0xf4f1e6, transparent: true, opacity: .75, depthWrite: false })); pts.frustumCulled = false; scene.add(pts);
       chalk = { pts, N, vel: new Float32Array(N * 3), life: new Float32Array(N) }; }
-    buildRoom(); scene.add(buildLectern()); scene.add(buildGerald()); shafts = buildShafts(); scene.add(shafts); scene.add(buildProfessor()); buildFX();
+    buildRoom(); polish = buildPolish(); scene.add(polish); scene.add(buildLectern()); scene.add(buildGerald()); shafts = buildShafts(); scene.add(shafts); scene.add(buildProfessor()); buildFX();
     clock = new THREE.Clock(); ok = true;
     window.addEventListener('pointermove', e => { pointer.x = (e.clientX / innerWidth) * 2 - 1; pointer.y = (e.clientY / innerHeight) * 2 - 1; });
     return true;
@@ -1157,6 +1173,7 @@ const Scene3D = (() => {
         G.legs.forEach((l, k) => { l.position.y = .02 - G.hide * .012; l.position.z = (k < 2 ? .11 : -.11) + Math.sin(t * 1.4 + k) * .004; });
       }
       if (shafts) shafts.userData.mats.forEach(([m, o], k) => { m.opacity = o * (.75 + .25 * Math.sin(t * .35 + k * 1.7)); });
+      if (polish) polish.userData.glows.forEach(([m, o, k]) => { m.opacity = o * (.88 + .12 * Math.sin(t * (1.3 + k * .4) + k) * (Math.sin(t * 7.3 + k * 2) > .96 ? .5 : 1)); });
       // chalk dust and result spotlight
       if (chalk) { const C = chalk, pa = C.pts.geometry.attributes.position.array; let live = false;
         for (let i = 0; i < C.N; i++) { if (C.life[i] <= 0) continue; live = true; C.life[i] -= dt; pa[i * 3] += C.vel[i * 3] * dt; pa[i * 3 + 1] += C.vel[i * 3 + 1] * dt; pa[i * 3 + 2] += C.vel[i * 3 + 2] * dt; if (C.life[i] <= 0) pa[i * 3 + 1] = -50; }
@@ -1490,7 +1507,7 @@ function answer(guess, swiped) {
   else line = prevStreak >= 3 ? Lines.pick('wrongBreak') : wrongRun >= 3 ? Lines.pick('wrongRun') : rt < 2 ? Lines.pick('wrongFast') : (pre.wrong || Lines.pick('wrong'));
   let react;
   if (right) {
-    const big = streak >= 5; if (big) { Snd.streak(streak); Scene3D.burst(70); } else if (streak >= 3) Snd.streak(streak);
+    const big = streak >= 5; if (big) { Snd.streak(streak); Scene3D.burst(70); } else if (streak >= 3) { Snd.streak(streak); Scene3D.burst(34); }
     react = () => { Prof.setMood(big ? 'shock' : 'impressed', big ? 1.6 : 2.2); Scene3D.gerald(big ? 'hop' : 'nod'); };
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
   } else {
@@ -1562,7 +1579,7 @@ function end(s, r, daily, quiet, timedOut = false, resultDay = Math.max(0, dayNu
     <a class="voiceLabLink" href="voice-lab.html">Audition the professor’s voice</a>
     <p class="note">${daily ? 'A new lecture opens at midnight UTC.' : 'Practice does not count toward your daily result.'}</p></div>`);
   $('.title').textContent = t;
-  const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 0].find(n => s >= n));
+  const line = timedOut ? Lines.pick('timeout') : s === 10 ? Lines.pick('perfect') : Lines.pick('end' + [10, 9, 7, 5, 3, 1, 0].find(n => s >= n));
   const tier = s >= 9 ? 3 : s >= 7 ? 2 : s >= 5 ? 1 : 0;
   const endMood = s >= 10 ? 'laugh' : s >= 8 ? 'final' : s >= 6 ? 'impressed' : timedOut ? 'disappointed' : s >= 3 ? 'shrug' : 'facepalm';
   Scene3D.spot(s >= 8 ? 'gold' : s <= 3 ? 'cold' : 'off'); if (s <= 3) Scene3D.gerald('hide');

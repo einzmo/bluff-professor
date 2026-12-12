@@ -137,3 +137,9 @@
 - Chalk dust puffs off the board each time an answer is chalked up.
 - Result screen lighting: a golden spotlight and a graduation cap on Gerald for 8 or more; a cold blue light and Gerald hiding for 3 or fewer.
 - Last 10 seconds: a pulsing red vignette around the screen.
+
+## Look and feel
+- Soft contact shadows under the lectern, Gerald and the professor, so everything sits in the room instead of floating.
+- Warm flickering glow halos around the desk lamp and the hall lights, plus a gentle screen vignette.
+- Sparks on every streak of 3 or more.
+- Scores of 1 or 2 now get their own professor lines instead of the zero line.
