@@ -126,3 +126,9 @@
 ## Malawi campus humour
 - 61 new professor lines: campus life (group assignments, class reps, exam timetables, rumours, results portal), premed and medical-school jokes, and light Chichewa phrases (Zikomo, Chabwino, Muli bwanji, Mwachita bwino and more).
 - They appear as short extra remarks after his reaction to an answer, about one time in five.
+
+## Graphics and animation pass
+- Gerald the tortoise now lives on the lectern: textured shell, blinking, head bob. He nods on right answers, hops on big streaks, and hides in his shell on wrong answers.
+- Live chalkboard: ticks and crosses are chalked up for every answer, with empty circles for claims still to come.
+- Drifting light shafts across the lecture hall.
+- Green and red screen-edge flash and a floating +1 or cross on every answer.
