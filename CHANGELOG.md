@@ -132,3 +132,8 @@
 - Live chalkboard: ticks and crosses are chalked up for every answer, with empty circles for claims still to come.
 - Drifting light shafts across the lecture hall.
 - Green and red screen-edge flash and a floating +1 or cross on every answer.
+
+## More polish
+- Chalk dust puffs off the board each time an answer is chalked up.
+- Result screen lighting: a golden spotlight and a graduation cap on Gerald for 8 or more; a cold blue light and Gerald hiding for 3 or fewer.
+- Last 10 seconds: a pulsing red vignette around the screen.
