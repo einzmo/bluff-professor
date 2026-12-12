@@ -158,3 +158,8 @@
 ## Clock pause and tidy-up
 - The lecture clock now holds still while the professor reads a claim or comments on an answer, and shows "PAUSED · HE IS TALKING". It only runs while it is your turn.
 - Removed the "Audition the professor's voice" link from the title and result screens (the voice lab page is still in the repo).
+
+## Better shuffling
+- Extra lectures: claims you have never met come first, then the ones you met longest ago, with no hard reset. Each lecture is drawn with a secure random number generator and spread across categories (at most 2 per category) with 4 to 6 legit and the rest nonsense. The daily claims you play count as seen too.
+- Simulation: 200 players with 7 lectures each had no repeated claim, two different players' first lectures shared about 1.5 of 10 claims (what pure chance gives from 70), and no two players opened with the same three claims.
+- The daily lecture is still shared (needed for challenges and scores) but is a shuffled, balanced cut of the whole bank: all 80 claims appear once before any repeats, and each new cycle is re-cut so the daily sets are different.

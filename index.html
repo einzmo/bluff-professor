@@ -1346,14 +1346,29 @@ const dailySet = d => {
 };
 function getDayStreak() { try { const o = JSON.parse(localStorage.getItem('bp_dstreak') || 'null'); if (o && Number.isFinite(o.n)) return { n: o.n, last: o.last, best: o.best || o.n }; } catch {} return { n: 0, last: -99, best: 0 }; }
 function bumpDayStreak(day) { const o = getDayStreak(); if (o.last === day) return o; const n = o.last === day - 1 ? o.n + 1 : 1, nx = { n, last: day, best: Math.max(o.best, n) }; try { localStorage.setItem('bp_dstreak', JSON.stringify(nx)); } catch {} return nx; }
+function randUnit() { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch { return Math.random(); } }
+function shuffled(arr) { const a = [...arr]; for (let k = a.length - 1; k > 0; k--) { const m = Math.floor(randUnit() * (k + 1)); [a[k], a[m]] = [a[m], a[k]]; } return a; }
+function readSeen() { try { const a = JSON.parse(localStorage.getItem('bp_seen') || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
+function markSeen(ids) { try { const seen = readSeen().filter(x => !ids.includes(x)).concat(ids); localStorage.setItem('bp_seen', JSON.stringify(seen.slice(-500))); } catch {} }
+// Extra lectures: claims you have never met come first, then the ones you met longest ago (never a hard reset),
+// spread across categories and balanced between legit and nonsense, with a fresh secure random draw every time.
 function practiceSet() {
-  let seen = []; try { seen = JSON.parse(localStorage.getItem('bp_seen') || '[]'); } catch {}
+  const seen = readSeen(), last = new Map(seen.map((id, idx) => [id, idx]));
   const today = new Set(dailySet(Math.max(0, dayNum())).map(c => c.id));
-  let pool = bank.filter(c => !today.has(c.id) && !seen.includes(c.id));
-  if (pool.length < 10) { seen = []; pool = bank.filter(c => !today.has(c.id)); }
-  if (pool.length < 10) pool = bank;
-  const pick = seededShuffle(pool, (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0).slice(0, 10);
-  try { localStorage.setItem('bp_seen', JSON.stringify(seen.concat(pick.map(c => c.id)).slice(-400))); } catch {}
+  const all = bank.filter(c => !today.has(c.id));
+  const unseen = shuffled(all.filter(c => !last.has(c.id)));
+  const older = all.filter(c => last.has(c.id)).sort((a, b) => last.get(a.id) - last.get(b.id)).slice(0, 30);
+  const order = unseen.concat(unseen.length >= 10 ? [] : shuffled(older));
+  const chosen = [];
+  for (const [catCap, truthCap] of [[2, 6], [3, 6], [3, 7], [99, 99]]) {
+    for (const c of order) {
+      if (chosen.length >= 10) break; if (chosen.includes(c)) continue;
+      const cat = chosen.filter(x => x.category === c.category).length, tr = chosen.filter(x => x.a === c.a).length;
+      if (cat < catCap && tr < truthCap) chosen.push(c);
+    }
+  }
+  const pick = shuffled(chosen.slice(0, 10));
+  markSeen(pick.map(c => c.id));
   return pick;
 }
 function stopTimer() { if (timerLoop) clearInterval(timerLoop); timerLoop = null; }
@@ -1446,7 +1461,7 @@ function home() {
 
 /* ---------- play ---------- */
 function start(m) {
-  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : practiceSet(); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
+  mode = m; activeDay = m === 'duel' ? activeDay : dayNum(); set = (m === 'daily' || m === 'duel') ? dailySet(activeDay) : practiceSet(); if (m === 'daily') markSeen(set.map(c => c.id)); i = 0; score = 0; streak = 0; res = []; wrongRun = 0; finished = false;
   Scene3D.spot('off'); goto('play'); Prof.setBase('present'); Scene3D.zoomTo(.25);
   hudL.style.visibility = 'visible'; streakEl.style.visibility = 'visible'; timerEl.style.visibility = 'visible'; updateHud();
   swap(`<div class="bubbleWrap"><div class="bubble" id="bub"></div></div>
@@ -1670,7 +1685,7 @@ async function init() {
   catch (e) { screenEl.innerHTML = '<p>Could not load claims.json. Serve this folder (for example with <code>npx serve</code>) rather than opening the file directly.</p>'; return; }
   home();
 }
-window.__bp = { Recorded, Lip, Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
+window.__bp = { practiceSet, Recorded, Lip, Lines, Speech, VoiceProviders, KokoroVoice, Prof, Scene3D, Snd, start, answer, home, dailySet, dayNum, get remaining(){return remaining;}, end: (s) => end(s, Array.from({ length: 10 }, (_, k) => k < s), false, true) };
 init();
 
 // Installable app + offline cache (only on https or localhost)
