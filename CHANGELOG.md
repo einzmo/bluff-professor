@@ -168,3 +168,8 @@
 - New look: a grey, side-parted swept hairstyle with a couple of rebellious locks, bushier arched eyebrows, bigger eyes, a proper shirt collar, lapels and a pocket square. The bow tie stays.
 - Signature gestures: he points at you and leans toward the screen when he challenges you, pushes his glasses up, checks his watch, drums his fingers on the lectern, folds his arms and judges you while the clock runs.
 - Dramatic reactions: on some wrong answers he stares flatly, shakes his head slowly, then laughs or sighs.
+
+## Bigger claim bank
+- Claims grew from 80 to 165 (85 new, across body, space, geography, history, science, food, language, technology, culture and animals, with Malawi and Africa facts). Each has a source link and a recorded professor line.
+- Daily lectures from day 3 (14 December) use a new pool version: the first new day serves only new claims, and earlier days are unchanged.
+- Extra lectures now run 15 full lectures before any claim repeats. The "claims already seen" memory is also backed up in a cookie, in case a browser clears local storage.

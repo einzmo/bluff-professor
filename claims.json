@@ -1,962 +1,1982 @@
 [
-  {
-    "id": 1,
-    "t": "Octopuses have three hearts.",
-    "a": true,
-    "why": "Two pump blood through the gills and one circulates it to the rest of the body.",
-    "source": {
-      "label": "NOAA Ocean Service — Heartless or hopelessly romantic?",
-      "url": "https://oceanservice.noaa.gov/news/feb26/undersea-creatures-valentines-day.html"
-    },
-    "category": "MARINE LIFE",
-    "difficulty": 2
-  },
-  {
-    "id": 2,
-    "t": "Humans only use 10% of their brains.",
-    "a": false,
-    "why": "Brain scans show activity across virtually the entire brain, even during sleep.",
-    "source": {
-      "label": "BMJ — Medical myths",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2151163/"
-    },
-    "category": "HUMAN BODY",
-    "difficulty": 1
-  },
-  {
-    "id": 3,
-    "t": "Oxford University is older than the Aztec Empire.",
-    "a": true,
-    "why": "Teaching at Oxford dates to about 1096. Tenochtitlan was founded in 1325.",
-    "source": {
-      "label": "Smithsonian Magazine — Oxford Is Older Than the Aztec Empire",
-      "url": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/"
-    },
-    "category": "HISTORY",
-    "difficulty": 2
-  },
-  {
-    "id": 4,
-    "t": "Vikings wore horned helmets into battle.",
-    "a": false,
-    "why": "No evidence supports it. The image comes from 19th-century costume design for Wagner operas.",
-    "source": {
-      "label": "National Geographic — Facts vs. fiction: Vikings",
-      "url": "https://www.nationalgeographic.com/history/article/facts-vs-fiction-how-the-real-vikings-compared-to-the-brutal-warriors-of-lore"
-    },
-    "category": "HISTORY",
-    "difficulty": 1
-  },
-  {
-    "id": 5,
-    "t": "A day on Venus is longer than its year.",
-    "a": true,
-    "why": "Venus rotates once every 243 Earth days but orbits the Sun in about 225.",
-    "source": {
-      "label": "NASA — Venus Facts",
-      "url": "https://science.nasa.gov/venus/venus-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 6,
-    "t": "Goldfish have a three-second memory.",
-    "a": false,
-    "why": "Goldfish can remember things for months and can be trained to respond to cues.",
-    "source": {
-      "label": "Guinness World Records — Goldfish memory",
-      "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
-    },
-    "category": "FISH",
-    "difficulty": 1
-  },
-  {
-    "id": 7,
-    "t": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
-    "a": true,
-    "why": "The Great Pyramid is about 2,560 BC. Cleopatra died in 30 BC. The Moon landing was 1969.",
-    "source": {
-      "label": "National Museums Scotland — Ancient Egyptian Chronology (PDF)",
-      "url": "https://files.nms.ac.uk/production/Documents/Our-Impact/Collections-reviews/Ancient-Egyptian-collections/ancient-egyptian-collections-in-scottish-museums.pdf?dm=1736845618#page=175"
-    },
-    "category": "HISTORY",
-    "difficulty": 3
-  },
-  {
-    "id": 8,
-    "t": "Lightning never strikes the same place twice.",
-    "a": false,
-    "why": "Lightning can strike the same place repeatedly. Tall structures are particularly exposed; a single strike does not make a location immune to the next one.",
-    "source": {
-      "label": "Guinness World Records — Lightning strikes",
-      "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
-    },
-    "category": "SCIENCE",
-    "difficulty": 1
-  },
-  {
-    "id": 9,
-    "t": "Wombats produce cube-shaped droppings.",
-    "a": true,
-    "why": "Variations in the elasticity of their intestines shape the droppings into cubes, which stop them rolling away.",
-    "source": {
-      "label": "PubMed — Intestines of non-uniform stiffness mold wombat feces",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/33289747/"
-    },
-    "category": "MAMMALS",
-    "difficulty": 3
-  },
-  {
-    "id": 10,
-    "t": "The Great Wall of China is visible from space with the naked eye.",
-    "a": false,
-    "why": "The Great Wall is difficult to pick out from low Earth orbit and is not uniquely visible; other large human-made features can also be seen under favorable conditions. It is not visible from the Moon to the naked eye.",
-    "category": "GEOGRAPHY",
-    "difficulty": 1,
-    "source": {
-      "label": "Guinness World Records — Five false facts: the Great Wall and visibility from space",
-      "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
-    }
-  },
-  {
-    "id": 11,
-    "t": "Bananas are berries, but strawberries are not.",
-    "a": true,
-    "why": "Botanically a berry develops from a single ovary. Bananas qualify, and strawberries do not.",
-    "source": {
-      "label": "Guinness World Records — Five false facts: bananas are berries",
-      "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
-    },
-    "category": "FOOD",
-    "difficulty": 2
-  },
-  {
-    "id": 12,
-    "t": "Napoleon was unusually short for a man of his time.",
-    "a": false,
-    "why": "He was around 5 ft 6 or 5 ft 7 in modern units, about average. The myth comes from unit confusion and British caricature.",
-    "source": {
-      "label": "HISTORY — Was Napoleon Short?",
-      "url": "https://www.history.com/articles/napoleon-complex-short"
-    },
-    "category": "HISTORY",
-    "difficulty": 2
-  },
-  {
-    "id": 13,
-    "t": "Sharks existed before trees did.",
-    "a": true,
-    "why": "Sharks appeared roughly 450 million years ago. The first true trees came around 385 million years ago.",
-    "category": "MARINE LIFE",
-    "difficulty": 3,
-    "source": {
-      "label": "American Museum of Natural History — All About Sharks",
-      "url": "https://www.amnh.org/explore/ology/marine-biology/all-about-sharks"
-    }
-  },
-  {
-    "id": 14,
-    "t": "Shaving makes hair grow back thicker and darker.",
-    "a": false,
-    "why": "Shaving leaves a blunt tip that can feel coarser, but it does not change the follicle.",
-    "source": {
-      "label": "BMJ — Medical myths",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2151163/"
-    },
-    "category": "HUMAN BODY",
-    "difficulty": 1
-  },
-  {
-    "id": 15,
-    "t": "Scotland's national animal is the unicorn.",
-    "a": true,
-    "why": "The unicorn is Scotland's official national animal and appears in the Scottish royal coat of arms. It is a heraldic symbol, not a zoological discovery.",
-    "source": {
-      "label": "Royal Collection Trust — Unicorns",
-      "url": "https://www.rct.uk/resources/unicorns"
-    },
-    "category": "CULTURE",
-    "difficulty": 2
-  },
-  {
-    "id": 16,
-    "t": "Different regions of the tongue taste only sweet, salty, sour or bitter.",
-    "a": false,
-    "why": "Taste receptors are distributed across much of the tongue; the old tongue map is an oversimplification, not a set of isolated taste zones.",
-    "source": {
-      "label": "BBC Science Focus — 28 myths of modern life exposed",
-      "url": "https://www.sciencefocus.com/science/28-myths-of-modern-life-exposed"
-    },
-    "category": "HUMAN BODY",
-    "difficulty": 1
-  },
-  {
-    "id": 17,
-    "t": "Nintendo was founded in 1889 as a playing card company.",
-    "a": true,
-    "why": "Fusajiro Yamauchi started making hanafuda cards in Kyoto.",
-    "category": "TECHNOLOGY",
-    "difficulty": 2,
-    "source": {
-      "label": "Nintendo — Company History",
-      "url": "https://www.nintendo.co.jp/corporate/en/history/index.html"
-    }
-  },
-  {
-    "id": 18,
-    "t": "Cracking your knuckles causes arthritis.",
-    "a": false,
-    "why": "Studies have found no link. The pop is gas bubbles in the joint fluid.",
-    "category": "HUMAN BODY",
-    "difficulty": 1,
-    "source": {
-      "label": "PubMed Central — The consequences of habitual knuckle cracking",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1129752/"
-    }
-  },
-  {
-    "id": 19,
-    "t": "There is a jellyfish that can revert to its juvenile form and potentially avoid dying of old age.",
-    "a": true,
-    "why": "Turritopsis dohrnii, the so-called immortal jellyfish, can do this when stressed.",
-    "category": "MARINE LIFE",
-    "difficulty": 3,
-    "source": {
-      "label": "PubMed — Reverse development in Turritopsis dohrnii",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/31619459/"
-    }
-  },
-  {
-    "id": 20,
-    "t": "Bulls charge at red because the colour enrages them.",
-    "a": false,
-    "why": "Cattle have dichromatic colour vision and can distinguish some colours, but red itself is not a magic trigger. In bullfighting, the moving cape is the important stimulus.",
-    "category": "MAMMALS",
-    "difficulty": 1,
-    "source": {
-      "label": "Live Science — Why Do Bulls Charge When They See Red?",
-      "url": "https://www.livescience.com/33700-bulls-charge-red.html"
-    }
-  },
-  {
-    "id": 21,
-    "t": "The shortest war in recorded history lasted under an hour.",
-    "a": true,
-    "why": "The Anglo-Zanzibar War of 1896 lasted roughly 38 to 45 minutes.",
-    "source": {
-      "label": "Guinness World Records — Shortest war",
-      "url": "https://www.guinnessworldrecords.com/world-records/65353-shortest-war"
-    },
-    "category": "HISTORY",
-    "difficulty": 3
-  },
-  {
-    "id": 22,
-    "t": "Old church windows are thicker at the bottom because glass slowly flows downward over centuries.",
-    "a": false,
-    "why": "Glass is an amorphous solid. Old panes were uneven from manufacture and were often installed thick-side down.",
-    "category": "SCIENCE",
-    "difficulty": 2,
-    "source": {
-      "label": "Corning Museum of Glass — Does glass flow at room temperature?",
-      "url": "https://info.cmog.org/node/631"
-    }
-  },
-  {
-    "id": 23,
-    "t": "Sea otters sometimes hold hands while sleeping so they do not drift apart.",
-    "a": true,
-    "why": "Otters in a group, called a raft, hold paws or wrap themselves in kelp to stay together.",
-    "category": "MAMMALS",
-    "difficulty": 2,
-    "source": {
-      "label": "Seattle Aquarium — Sea Otter",
-      "url": "https://www.seattleaquarium.org/animal/sea-otter/"
-    }
-  },
-  {
-    "id": 24,
-    "t": "The average person swallows eight spiders a year while asleep.",
-    "a": false,
-    "why": "This is a made-up statistic. Spiders avoid sleeping humans.",
-    "category": "INVERTEBRATES",
-    "difficulty": 1,
-    "source": {
-      "label": "Scientific American — Do People Really Swallow 8 Spiders a Year?",
-      "url": "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/"
-    }
-  },
-  {
-    "id": 25,
-    "t": "At their closest, Russia and the United States are less than 5 kilometres apart.",
-    "a": true,
-    "why": "The Diomede Islands in the Bering Strait are about 3.8 km apart.",
-    "category": "GEOGRAPHY",
-    "difficulty": 3,
-    "source": {
-      "label": "Diomede Islands — Distance between the islands",
-      "url": "https://www.diomedeislands.com/questions/"
-    }
-  },
-  {
-    "id": 26,
-    "t": "Ostriches bury their heads in the sand when frightened.",
-    "a": false,
-    "why": "They lie low with their necks flat against the ground, which can look like burying from a distance.",
-    "category": "BIRDS",
-    "difficulty": 1,
-    "source": {
-      "label": "National Geographic — Animal myths",
-      "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs"
-    }
-  },
-  {
-    "id": 27,
-    "t": "Crows can recognise individual human faces and remember who treated them badly.",
-    "a": true,
-    "why": "Research from the University of Washington showed crows scolding masked researchers who had previously trapped them, years later.",
-    "source": {
-      "label": "Royal Society — Social learning spreads knowledge about dangerous humans among American crows",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554/"
-    },
-    "category": "BIRDS",
-    "difficulty": 3
-  },
-  {
-    "id": 28,
-    "t": "Albert Einstein failed mathematics at school.",
-    "a": false,
-    "why": "He excelled at maths and had mastered calculus by his mid-teens.",
-    "source": {
-      "label": "Gale — Myths Debunked",
-      "url": "https://blog.gale.com/myths-debunked-5-widely-believed-tales-about-historical-figures/"
-    },
-    "category": "HISTORY",
-    "difficulty": 1
-  },
-  {
-    "id": 29,
-    "t": "The lining of your stomach and intestines is continually renewed, with turnover taking a week or less.",
-    "a": true,
-    "why": "The gut lining is continually replaced by newly generated cells. The turnover time is a week or less, helping maintain the protective surface.",
-    "category": "HUMAN BODY",
-    "difficulty": 3,
-    "source": {
-      "label": "NCBI Bookshelf — The Airways and the Gut",
-      "url": "https://www.ncbi.nlm.nih.gov/books/NBK26875/"
-    }
-  },
-  {
-    "id": 30,
-    "t": "Mount Everest is the tallest mountain on Earth when measured from base to peak.",
-    "a": false,
-    "why": "Mauna Kea in Hawaii is taller from its base on the seafloor. Everest has the highest summit above sea level.",
-    "category": "GEOGRAPHY",
-    "difficulty": 3,
-    "source": {
-      "label": "U.S. Geological Survey — How big are the Hawaiian volcanoes?",
-      "url": "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes?qt-news_science_products=0"
-    }
-  },
-  {
-    "id": 31,
-    "t": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
-    "a": true,
-    "why": "They have 12 to 16 types of photoreceptors. Humans have three.",
-    "source": {
-      "label": "PubMed — A different form of colour vision in mantis shrimp",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/24458639/"
-    },
-    "category": "MARINE LIFE",
-    "difficulty": 3
-  },
-  {
-    "id": 32,
-    "t": "Sugar makes children hyperactive.",
-    "a": false,
-    "why": "Controlled studies repeatedly find no effect. Parents who believed a child had sugar rated them more hyper regardless.",
-    "category": "HUMAN BODY",
-    "difficulty": 1,
-    "source": {
-      "label": "JAMA / PubMed — The effect of sugar on behavior or cognition in children: a meta-analysis",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/7474248/"
-    }
-  },
-  {
-    "id": 33,
-    "t": "Australia has more than 300,000 feral camels.",
-    "a": true,
-    "why": "Camels were imported from India in the nineteenth century for transport. When motor vehicles replaced them, many were released into the wild and their descendants now number in the hundreds of thousands.",
-    "category": "MAMMALS",
-    "difficulty": 3,
-    "source": {
-      "label": "Government of South Australia — Feral camels",
-      "url": "https://pir.sa.gov.au/animal-management/introduced-and-pest-animals/find-a-pest-animal/camels"
-    }
-  },
-  {
-    "id": 34,
-    "t": "Educated people in medieval Europe widely believed the Earth was flat.",
-    "a": false,
-    "why": "Scholars knew the Earth was a sphere. The flat Earth myth was popularised in the 19th century.",
-    "category": "HISTORY",
-    "difficulty": 1,
-    "source": {
-      "label": "University of Chicago Press — History of Cartography, Medieval Europe",
-      "url": "https://press.uchicago.edu/books/HOC/HOC_V1/HOC_VOLUME1_chapter18.pdf"
-    }
-  },
-  {
-    "id": 35,
-    "t": "Blood in your veins is blue until it touches oxygen.",
-    "a": false,
-    "why": "Blood is always red. Deoxygenated blood is darker, and veins look blue because of how skin scatters light.",
-    "category": "HUMAN BODY",
-    "difficulty": 1,
-    "source": {
-      "label": "Cleveland Clinic — Veins: Anatomy and Function",
-      "url": "https://my.clevelandclinic.org/health/body/23360-veins"
-    }
-  },
-  {
-    "id": 36,
-    "t": "Honey can last for thousands of years without spoiling.",
-    "a": true,
-    "why": "Its low moisture and acidity, plus natural enzymes, make it hostile to bacteria and mould.",
-    "category": "FOOD",
-    "difficulty": 2,
-    "source": {
-      "label": "Smithsonian Magazine — The Science Behind Honey's Eternal Shelf Life",
-      "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
-    }
-  },
-  {
-    "id": 37,
-    "t": "Chameleons change colour mainly to blend in with their surroundings.",
-    "a": false,
-    "why": "Colour change is mostly used for communication, mood and temperature regulation.",
-    "source": {
-      "label": "BASF — Scientific fallacies",
-      "url": "https://www.basf.com/dam/jcr:c2740a45-b018-36bb-b5f1-f048a65a2fa4/basf/www/global/documents/en/creating-chemistry-magazine/BASF_Creating-Chemistry_07.pdf"
-    },
-    "category": "REPTILES",
-    "difficulty": 2
-  },
-  {
-    "id": 38,
-    "t": "Bats are blind.",
-    "a": false,
-    "why": "All bat species can see, and many fruit bats have excellent vision. Many also use echolocation.",
-    "category": "MAMMALS",
-    "difficulty": 1,
-    "source": {
-      "label": "ScienceAlert — Animal myths debunked",
-      "url": "https://www.sciencealert.com/14-myths-about-animals-that-we-have-to-stop-believing-common-debunk"
-    }
-  },
-  {
-    "id": 39,
-    "t": "Lemmings throw themselves off cliffs in mass suicide.",
-    "a": false,
-    "why": "They do not. The myth was spread by the 1958 Disney film White Wilderness, which staged the scene.",
-    "source": {
-      "label": "National Geographic — Are Lemmings Really Suicidal?",
-      "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs/"
-    },
-    "category": "MAMMALS",
-    "difficulty": 1
-  },
-  {
-    "id": 40,
-    "t": "A group of crows is called a murder.",
-    "a": true,
-    "why": "It is an old collective noun, and 'a murder of crows' has been in use for centuries.",
-    "category": "LANGUAGE",
-    "difficulty": 3,
-    "source": {
-      "label": "Grammarphobia — A murderous mob of crows",
-      "url": "https://grammarphobia.com/blog/2006/12/a-murder-of-crows.html"
-    }
-  },
-  {
-    "id": 41,
-    "t": "The bee hummingbird weighs about 1.95 grams.",
-    "a": true,
-    "why": "The bee hummingbird is the smallest bird species described by the Smithsonian, weighing just 1.95 grams.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
-  },
-  {
-    "id": 42,
-    "t": "Hummingbirds are the only vertebrates capable of sustained hovering.",
-    "a": true,
-    "why": "Their wings generate lift on both the downstroke and the upstroke, allowing them to remain in one place in the air.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
-  },
-  {
-    "id": 43,
-    "t": "Hummingbirds can fly backwards and upside down.",
-    "a": true,
-    "why": "The Smithsonian describes hummingbirds as capable of backward and upside-down flight, as well as sustained hovering.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
-  },
-  {
-    "id": 44,
-    "t": "Ruby-throated hummingbirds can cross the Gulf of Mexico in a single flight lasting around 18 to 20 hours.",
-    "a": true,
-    "why": "They can make the long, non-stop crossing using stored fat as fuel, with wind sometimes helping them along.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
-  },
-  {
-    "id": 45,
-    "t": "A hummingbird's wings can beat more than 200 times per second during a courtship dive.",
-    "a": true,
-    "why": "The Smithsonian reports about 70 beats per second in direct flight and more than 200 during courtship dives.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 3
-  },
-  {
-    "id": 46,
-    "t": "A hummingbird's heart can beat more than 1,200 times per minute while it is flying.",
-    "a": true,
-    "why": "The Smithsonian reports a range from about 225 beats per minute at rest to more than 1,200 in flight.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 3
-  },
-  {
-    "id": 47,
-    "t": "Ruby-throated hummingbirds can walk normally across the ground like sparrows.",
-    "a": false,
-    "why": "Their feet are so small that they cannot walk; they mainly scoot sideways along perches.",
-    "source": {
-      "label": "Smithsonian National Zoo — Ruby-throated hummingbird",
-      "url": "https://www.nationalzoo.si.edu/animals/ruby-throated-hummingbird"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
-  },
-  {
-    "id": 48,
-    "t": "Hummingbirds can only fly forwards.",
-    "a": false,
-    "why": "They can fly backwards and upside down, and can hover in one place.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 1
-  },
-  {
-    "id": 49,
-    "t": "A hummingbird generates lift only on the downstroke; its upstroke contributes nothing to hovering.",
-    "a": false,
-    "why": "Hummingbirds generate lift on both the downstroke and the upstroke. That unusual wing action helps them hover and manoeuvre in every direction.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 1
-  },
-  {
-    "id": 50,
-    "t": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
-    "a": false,
-    "why": "Smithsonian describes ruby-throated hummingbirds flying 18 to 20 hours straight across the Gulf in a single flight.",
-    "source": {
-      "label": "Smithsonian National Zoo — Hummingbirds",
-      "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
-    },
-    "category": "BIRDS",
-    "difficulty": 1
-  },
-  {
-    "id": 51,
-    "t": "There are eight planets in our solar system.",
-    "a": true,
-    "why": "NASA lists eight planets. Pluto is classified as a dwarf planet.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 52,
-    "t": "The Sun contains more than 99 percent of the matter available in the solar system's original cloud.",
-    "a": true,
-    "why": "NASA explains that the Sun eventually amassed more than 99 percent of the available matter as the solar system formed.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 53,
-    "t": "Astronomers have directly photographed the Oort Cloud.",
-    "a": false,
-    "why": "NASA says the Oort Cloud has never been directly observed; its existence is inferred from models and comet observations.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 3
-  },
-  {
-    "id": 54,
-    "t": "Pluto has five known moons.",
-    "a": true,
-    "why": "NASA lists five moons orbiting Pluto, including Charon.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 55,
-    "t": "Mercury and Venus are the only two planets in our solar system without moons.",
-    "a": true,
-    "why": "NASA identifies Mercury and Venus as the only moonless planets in the solar system.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 56,
-    "t": "Our solar system takes about 230 million years to orbit the centre of the Milky Way.",
-    "a": true,
-    "why": "NASA gives the solar system's galactic orbit as approximately 230 million years.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 3
-  },
-  {
-    "id": 57,
-    "t": "Jupiter completes one rotation in about 9.9 hours.",
-    "a": true,
-    "why": "Jupiter has the shortest day of any planet in the solar system, taking about 9.9 hours to rotate once.",
-    "source": {
-      "label": "NASA — Jupiter Facts",
-      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 58,
-    "t": "Jupiter takes longer than 24 hours to rotate once on its axis.",
-    "a": false,
-    "why": "A day on Jupiter lasts about 9.9 hours, much shorter than an Earth day.",
-    "source": {
-      "label": "NASA — Jupiter Facts",
-      "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 1
-  },
-  {
-    "id": 59,
-    "t": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
-    "a": true,
-    "why": "NASA says the cloud has not been directly observed and is predicted from mathematical models and comet observations.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 3
-  },
-  {
-    "id": 60,
-    "t": "The solar system formed about 4.6 billion years ago.",
-    "a": true,
-    "why": "NASA dates the formation of the solar system to about 4.6 billion years ago, from a dense cloud of gas and dust.",
-    "source": {
-      "label": "NASA — Solar System Facts",
-      "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
-    },
-    "category": "SPACE",
-    "difficulty": 2
-  },
-  {
-    "id": 61,
-    "t": "Samuel Morse sent the famous first telegraph message on 24 May 1844.",
-    "a": true,
-    "why": "The message travelled by wire from Washington, D.C., to Baltimore and read 'What hath God wrought?'.",
-    "source": {
-      "label": "Library of Congress — Invention of the Telegraph",
-      "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 62,
-    "t": "Morse's first famous telegraph message travelled from Washington, D.C., to Baltimore.",
-    "a": true,
-    "why": "The Library of Congress records the first message as travelling from the Supreme Court room in Washington to Alfred Vail in Baltimore.",
-    "source": {
-      "label": "Library of Congress — Invention of the Telegraph",
-      "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 63,
-    "t": "Morse Code gives frequently used letters shorter codes than rare letters.",
-    "a": true,
-    "why": "The Library of Congress notes that Morse Code was designed for efficiency, giving the most frequent letters the shortest codes.",
-    "source": {
-      "label": "Library of Congress — Inventions and Innovations",
-      "url": "https://www.loc.gov/classroom-materials/inventions-and-innovations/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 2
-  },
-  {
-    "id": 64,
-    "t": "Morse Code was designed so the most common letters take the longest sequences of dots and dashes.",
-    "a": false,
-    "why": "The code does the opposite: frequent letters receive the shortest codes to make transmission more efficient.",
-    "source": {
-      "label": "Library of Congress — Inventions and Innovations",
-      "url": "https://www.loc.gov/classroom-materials/inventions-and-innovations/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 1
-  },
-  {
-    "id": 65,
-    "t": "Alexander Graham Bell's successful telephone experiment with intelligible speech took place on 10 March 1876.",
-    "a": true,
-    "why": "Bell's laboratory notebook records the successful experiment with his assistant Thomas Watson on that date.",
-    "source": {
-      "label": "Library of Congress — Bell Papers Timeline",
-      "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 66,
-    "t": "Alexander Graham Bell's first famous telephone words were 'Mr. Watson, come here, I want to see you.'",
-    "a": true,
-    "why": "The Library of Congress reproduces Bell's March 10, 1876 notebook entry recording the words spoken to his assistant.",
-    "source": {
-      "label": "Library of Congress — Who is credited with inventing the telephone?",
-      "url": "https://www.loc.gov/everyday-mysteries/categories/technology/item/who-is-credited-with-inventing-the-telephone"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 67,
-    "t": "Alexander Graham Bell received his telephone patent on 7 March 1876.",
-    "a": true,
-    "why": "The Library of Congress records the issue of U.S. Patent 174,465 on March 7, 1876.",
-    "source": {
-      "label": "Library of Congress — Bell Papers Timeline",
-      "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 2
-  },
-  {
-    "id": 68,
-    "t": "The first words Alexander Graham Bell spoke over his working telephone were 'Hello, world.'",
-    "a": false,
-    "why": "The famous words recorded in Bell's notebook were addressed to his assistant: 'Mr. Watson—come here—I want to see you.'",
-    "source": {
-      "label": "Library of Congress — Who is credited with inventing the telephone?",
-      "url": "https://www.loc.gov/everyday-mysteries/categories/technology/item/who-is-credited-with-inventing-the-telephone"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 1
-  },
-  {
-    "id": 69,
-    "t": "The Wright brothers' first successful powered flight took place on 17 December 1903.",
-    "a": true,
-    "why": "The Library of Congress dates the first powered flight at Kitty Hawk to December 17, 1903.",
-    "source": {
-      "label": "Library of Congress — First Flight",
-      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 70,
-    "t": "The Wright brothers' first flight lasted 12 seconds and travelled 120 feet.",
-    "a": true,
-    "why": "The Library of Congress records the first flight as lasting twelve seconds and covering 120 feet.",
-    "source": {
-      "label": "Library of Congress — First Flight",
-      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 71,
-    "t": "Before building their aircraft, the Wright brothers operated a bicycle shop and factory.",
-    "a": true,
-    "why": "The Library of Congress notes that the brothers were bicycle shop operators in Dayton, Ohio, before their aviation work.",
-    "source": {
-      "label": "Library of Congress — Wright Brothers Negatives",
-      "url": "https://www.loc.gov/collections/wright-brothers-negatives/about-this-collection/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 3
-  },
-  {
-    "id": 72,
-    "t": "The Wright brothers' first powered flight happened in 1908.",
-    "a": false,
-    "why": "Their first successful powered flight was at Kitty Hawk in December 1903. They continued demonstrations and development in later years.",
-    "source": {
-      "label": "Library of Congress — Wright Brothers Negatives",
-      "url": "https://www.loc.gov/collections/wright-brothers-negatives/about-this-collection/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 1
-  },
-  {
-    "id": 73,
-    "t": "The first successful telephone experiment with intelligible speech happened in 1876.",
-    "a": true,
-    "why": "The Library of Congress dates Bell's successful telephone experiment with Watson to March 10, 1876.",
-    "source": {
-      "label": "Library of Congress — Bell Papers Timeline",
-      "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 2
-  },
-  {
-    "id": 74,
-    "t": "Morse's famous first telegraph message was 'Hello, Baltimore.'",
-    "a": false,
-    "why": "The message was 'What hath God wrought?' and was sent from Washington to Baltimore on May 24, 1844.",
-    "source": {
-      "label": "Library of Congress — Invention of the Telegraph",
-      "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 1
-  },
-  {
-    "id": 75,
-    "t": "The first flight of the Wright brothers' aircraft travelled more than a mile.",
-    "a": false,
-    "why": "The first flight lasted twelve seconds and covered 120 feet, according to the Library of Congress.",
-    "source": {
-      "label": "Library of Congress — First Flight",
-      "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
-    },
-    "category": "TECHNOLOGY",
-    "difficulty": 1
-  },
-  {
-    "id": 76,
-    "t": "An ostrich can sprint at up to about 43 miles per hour.",
-    "a": true,
-    "why": "Smithsonian's National Zoo reports that ostriches can sprint up to 43 miles per hour and sustain a slower running pace over longer distances.",
-    "source": {
-      "label": "Smithsonian National Zoo — Ostrich",
-      "url": "https://nationalzoo.si.edu/animals/ostrich"
-    },
-    "category": "BIRDS",
-    "difficulty": 1
-  },
-  {
-    "id": 77,
-    "t": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
-    "a": false,
-    "why": "Lemmings do not intentionally commit mass suicide. Population movements and a staged 1958 Disney documentary helped spread the myth.",
-    "source": {
-      "label": "National Geographic — Are Lemmings Really Suicidal?",
-      "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs"
-    },
-    "category": "MAMMALS",
-    "difficulty": 3
-  },
-  {
-    "id": 78,
-    "t": "Chameleons change colour exclusively to camouflage themselves against their surroundings.",
-    "a": false,
-    "why": "Colour changes can also communicate mood and social signals and help regulate temperature; camouflage is not the whole story.",
-    "source": {
-      "label": "BASF — Scientific Fallacies",
-      "url": "https://www.basf.com/dam/jcr:c2740a45-b018-36bb-b5f1-f048a65a2fa4/basf/www/global/documents/en/creating-chemistry-magazine/BASF_Creating-Chemistry_07.pdf"
-    },
-    "category": "REPTILES",
-    "difficulty": 2
-  },
-  {
-    "id": 79,
-    "t": "Bats are completely blind.",
-    "a": false,
-    "why": "Bats have eyes and can see. Many species also use echolocation, but that does not make them blind.",
-    "source": {
-      "label": "ScienceAlert — Animal myths",
-      "url": "https://www.sciencealert.com/14-myths-about-animals-that-we-have-to-stop-believing-common-debunk"
-    },
-    "category": "MAMMALS",
-    "difficulty": 1
-  },
-  {
-    "id": 80,
-    "t": "Ostriches sometimes lower their heads close to the ground while tending their nests.",
-    "a": true,
-    "why": "When turning eggs, ostriches may hold their heads low to the ground. The posture may help explain how the old buried-head myth began.",
-    "source": {
-      "label": "Smithsonian National Zoo — Ostrich",
-      "url": "https://nationalzoo.si.edu/animals/ostrich"
-    },
-    "category": "BIRDS",
-    "difficulty": 2
+ {
+  "id": 1,
+  "t": "Octopuses have three hearts.",
+  "a": true,
+  "why": "Two pump blood through the gills and one circulates it to the rest of the body.",
+  "source": {
+   "label": "NOAA Ocean Service — Heartless or hopelessly romantic?",
+   "url": "https://oceanservice.noaa.gov/news/feb26/undersea-creatures-valentines-day.html"
+  },
+  "category": "MARINE LIFE",
+  "difficulty": 2
+ },
+ {
+  "id": 2,
+  "t": "Humans only use 10% of their brains.",
+  "a": false,
+  "why": "Brain scans show activity across virtually the entire brain, even during sleep.",
+  "source": {
+   "label": "BMJ — Medical myths",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2151163/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 3,
+  "t": "Oxford University is older than the Aztec Empire.",
+  "a": true,
+  "why": "Teaching at Oxford dates to about 1096. Tenochtitlan was founded in 1325.",
+  "source": {
+   "label": "Smithsonian Magazine — Oxford Is Older Than the Aztec Empire",
+   "url": "https://www.smithsonianmag.com/smart-news/university-oxford-older-than-aztec-empire-other-facts-will-change-your-perspective-history-1529607/"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 4,
+  "t": "Vikings wore horned helmets into battle.",
+  "a": false,
+  "why": "No evidence supports it. The image comes from 19th-century costume design for Wagner operas.",
+  "source": {
+   "label": "National Geographic — Facts vs. fiction: Vikings",
+   "url": "https://www.nationalgeographic.com/history/article/facts-vs-fiction-how-the-real-vikings-compared-to-the-brutal-warriors-of-lore"
+  },
+  "category": "HISTORY",
+  "difficulty": 1
+ },
+ {
+  "id": 5,
+  "t": "A day on Venus is longer than its year.",
+  "a": true,
+  "why": "Venus rotates once every 243 Earth days but orbits the Sun in about 225.",
+  "source": {
+   "label": "NASA — Venus Facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 6,
+  "t": "Goldfish have a three-second memory.",
+  "a": false,
+  "why": "Goldfish can remember things for months and can be trained to respond to cues.",
+  "source": {
+   "label": "Guinness World Records — Goldfish memory",
+   "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
+  },
+  "category": "FISH",
+  "difficulty": 1
+ },
+ {
+  "id": 7,
+  "t": "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+  "a": true,
+  "why": "The Great Pyramid is about 2,560 BC. Cleopatra died in 30 BC. The Moon landing was 1969.",
+  "source": {
+   "label": "National Museums Scotland — Ancient Egyptian Chronology (PDF)",
+   "url": "https://files.nms.ac.uk/production/Documents/Our-Impact/Collections-reviews/Ancient-Egyptian-collections/ancient-egyptian-collections-in-scottish-museums.pdf?dm=1736845618#page=175"
+  },
+  "category": "HISTORY",
+  "difficulty": 3
+ },
+ {
+  "id": 8,
+  "t": "Lightning never strikes the same place twice.",
+  "a": false,
+  "why": "Lightning can strike the same place repeatedly. Tall structures are particularly exposed; a single strike does not make a location immune to the next one.",
+  "source": {
+   "label": "Guinness World Records — Lightning strikes",
+   "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
+  },
+  "category": "SCIENCE",
+  "difficulty": 1
+ },
+ {
+  "id": 9,
+  "t": "Wombats produce cube-shaped droppings.",
+  "a": true,
+  "why": "Variations in the elasticity of their intestines shape the droppings into cubes, which stop them rolling away.",
+  "source": {
+   "label": "PubMed — Intestines of non-uniform stiffness mold wombat feces",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33289747/"
+  },
+  "category": "MAMMALS",
+  "difficulty": 3
+ },
+ {
+  "id": 10,
+  "t": "The Great Wall of China is visible from space with the naked eye.",
+  "a": false,
+  "why": "The Great Wall is difficult to pick out from low Earth orbit and is not uniquely visible; other large human-made features can also be seen under favorable conditions. It is not visible from the Moon to the naked eye.",
+  "category": "GEOGRAPHY",
+  "difficulty": 1,
+  "source": {
+   "label": "Guinness World Records — Five false facts: the Great Wall and visibility from space",
+   "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
   }
+ },
+ {
+  "id": 11,
+  "t": "Bananas are berries, but strawberries are not.",
+  "a": true,
+  "why": "Botanically a berry develops from a single ovary. Bananas qualify, and strawberries do not.",
+  "source": {
+   "label": "Guinness World Records — Five false facts: bananas are berries",
+   "url": "https://www.guinnessworldrecords.com/news/2022/7/five-more-completely-false-facts-you-still-believe-711346"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 12,
+  "t": "Napoleon was unusually short for a man of his time.",
+  "a": false,
+  "why": "He was around 5 ft 6 or 5 ft 7 in modern units, about average. The myth comes from unit confusion and British caricature.",
+  "source": {
+   "label": "HISTORY — Was Napoleon Short?",
+   "url": "https://www.history.com/articles/napoleon-complex-short"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 13,
+  "t": "Sharks existed before trees did.",
+  "a": true,
+  "why": "Sharks appeared roughly 450 million years ago. The first true trees came around 385 million years ago.",
+  "category": "MARINE LIFE",
+  "difficulty": 3,
+  "source": {
+   "label": "American Museum of Natural History — All About Sharks",
+   "url": "https://www.amnh.org/explore/ology/marine-biology/all-about-sharks"
+  }
+ },
+ {
+  "id": 14,
+  "t": "Shaving makes hair grow back thicker and darker.",
+  "a": false,
+  "why": "Shaving leaves a blunt tip that can feel coarser, but it does not change the follicle.",
+  "source": {
+   "label": "BMJ — Medical myths",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2151163/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 15,
+  "t": "Scotland's national animal is the unicorn.",
+  "a": true,
+  "why": "The unicorn is Scotland's official national animal and appears in the Scottish royal coat of arms. It is a heraldic symbol, not a zoological discovery.",
+  "source": {
+   "label": "Royal Collection Trust — Unicorns",
+   "url": "https://www.rct.uk/resources/unicorns"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 16,
+  "t": "Different regions of the tongue taste only sweet, salty, sour or bitter.",
+  "a": false,
+  "why": "Taste receptors are distributed across much of the tongue; the old tongue map is an oversimplification, not a set of isolated taste zones.",
+  "source": {
+   "label": "BBC Science Focus — 28 myths of modern life exposed",
+   "url": "https://www.sciencefocus.com/science/28-myths-of-modern-life-exposed"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 17,
+  "t": "Nintendo was founded in 1889 as a playing card company.",
+  "a": true,
+  "why": "Fusajiro Yamauchi started making hanafuda cards in Kyoto.",
+  "category": "TECHNOLOGY",
+  "difficulty": 2,
+  "source": {
+   "label": "Nintendo — Company History",
+   "url": "https://www.nintendo.co.jp/corporate/en/history/index.html"
+  }
+ },
+ {
+  "id": 18,
+  "t": "Cracking your knuckles causes arthritis.",
+  "a": false,
+  "why": "Studies have found no link. The pop is gas bubbles in the joint fluid.",
+  "category": "HUMAN BODY",
+  "difficulty": 1,
+  "source": {
+   "label": "PubMed Central — The consequences of habitual knuckle cracking",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1129752/"
+  }
+ },
+ {
+  "id": 19,
+  "t": "There is a jellyfish that can revert to its juvenile form and potentially avoid dying of old age.",
+  "a": true,
+  "why": "Turritopsis dohrnii, the so-called immortal jellyfish, can do this when stressed.",
+  "category": "MARINE LIFE",
+  "difficulty": 3,
+  "source": {
+   "label": "PubMed — Reverse development in Turritopsis dohrnii",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31619459/"
+  }
+ },
+ {
+  "id": 20,
+  "t": "Bulls charge at red because the colour enrages them.",
+  "a": false,
+  "why": "Cattle have dichromatic colour vision and can distinguish some colours, but red itself is not a magic trigger. In bullfighting, the moving cape is the important stimulus.",
+  "category": "MAMMALS",
+  "difficulty": 1,
+  "source": {
+   "label": "Live Science — Why Do Bulls Charge When They See Red?",
+   "url": "https://www.livescience.com/33700-bulls-charge-red.html"
+  }
+ },
+ {
+  "id": 21,
+  "t": "The shortest war in recorded history lasted under an hour.",
+  "a": true,
+  "why": "The Anglo-Zanzibar War of 1896 lasted roughly 38 to 45 minutes.",
+  "source": {
+   "label": "Guinness World Records — Shortest war",
+   "url": "https://www.guinnessworldrecords.com/world-records/65353-shortest-war"
+  },
+  "category": "HISTORY",
+  "difficulty": 3
+ },
+ {
+  "id": 22,
+  "t": "Old church windows are thicker at the bottom because glass slowly flows downward over centuries.",
+  "a": false,
+  "why": "Glass is an amorphous solid. Old panes were uneven from manufacture and were often installed thick-side down.",
+  "category": "SCIENCE",
+  "difficulty": 2,
+  "source": {
+   "label": "Corning Museum of Glass — Does glass flow at room temperature?",
+   "url": "https://info.cmog.org/node/631"
+  }
+ },
+ {
+  "id": 23,
+  "t": "Sea otters sometimes hold hands while sleeping so they do not drift apart.",
+  "a": true,
+  "why": "Otters in a group, called a raft, hold paws or wrap themselves in kelp to stay together.",
+  "category": "MAMMALS",
+  "difficulty": 2,
+  "source": {
+   "label": "Seattle Aquarium — Sea Otter",
+   "url": "https://www.seattleaquarium.org/animal/sea-otter/"
+  }
+ },
+ {
+  "id": 24,
+  "t": "The average person swallows eight spiders a year while asleep.",
+  "a": false,
+  "why": "This is a made-up statistic. Spiders avoid sleeping humans.",
+  "category": "INVERTEBRATES",
+  "difficulty": 1,
+  "source": {
+   "label": "Scientific American — Do People Really Swallow 8 Spiders a Year?",
+   "url": "https://www.scientificamerican.com/article/fact-or-fiction-people-swallow-8-spiders-a-year-while-they-sleep1/"
+  }
+ },
+ {
+  "id": 25,
+  "t": "At their closest, Russia and the United States are less than 5 kilometres apart.",
+  "a": true,
+  "why": "The Diomede Islands in the Bering Strait are about 3.8 km apart.",
+  "category": "GEOGRAPHY",
+  "difficulty": 3,
+  "source": {
+   "label": "Diomede Islands — Distance between the islands",
+   "url": "https://www.diomedeislands.com/questions/"
+  }
+ },
+ {
+  "id": 26,
+  "t": "Ostriches bury their heads in the sand when frightened.",
+  "a": false,
+  "why": "They lie low with their necks flat against the ground, which can look like burying from a distance.",
+  "category": "BIRDS",
+  "difficulty": 1,
+  "source": {
+   "label": "National Geographic — Animal myths",
+   "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs"
+  }
+ },
+ {
+  "id": 27,
+  "t": "Crows can recognise individual human faces and remember who treated them badly.",
+  "a": true,
+  "why": "Research from the University of Washington showed crows scolding masked researchers who had previously trapped them, years later.",
+  "source": {
+   "label": "Royal Society — Social learning spreads knowledge about dangerous humans among American crows",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3234554/"
+  },
+  "category": "BIRDS",
+  "difficulty": 3
+ },
+ {
+  "id": 28,
+  "t": "Albert Einstein failed mathematics at school.",
+  "a": false,
+  "why": "He excelled at maths and had mastered calculus by his mid-teens.",
+  "source": {
+   "label": "Gale — Myths Debunked",
+   "url": "https://blog.gale.com/myths-debunked-5-widely-believed-tales-about-historical-figures/"
+  },
+  "category": "HISTORY",
+  "difficulty": 1
+ },
+ {
+  "id": 29,
+  "t": "The lining of your stomach and intestines is continually renewed, with turnover taking a week or less.",
+  "a": true,
+  "why": "The gut lining is continually replaced by newly generated cells. The turnover time is a week or less, helping maintain the protective surface.",
+  "category": "HUMAN BODY",
+  "difficulty": 3,
+  "source": {
+   "label": "NCBI Bookshelf — The Airways and the Gut",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK26875/"
+  }
+ },
+ {
+  "id": 30,
+  "t": "Mount Everest is the tallest mountain on Earth when measured from base to peak.",
+  "a": false,
+  "why": "Mauna Kea in Hawaii is taller from its base on the seafloor. Everest has the highest summit above sea level.",
+  "category": "GEOGRAPHY",
+  "difficulty": 3,
+  "source": {
+   "label": "U.S. Geological Survey — How big are the Hawaiian volcanoes?",
+   "url": "https://www.usgs.gov/faqs/how-big-are-hawaiian-volcanoes?qt-news_science_products=0"
+  }
+ },
+ {
+  "id": 31,
+  "t": "Mantis shrimp have more types of colour-detecting cells in their eyes than humans do.",
+  "a": true,
+  "why": "They have 12 to 16 types of photoreceptors. Humans have three.",
+  "source": {
+   "label": "PubMed — A different form of colour vision in mantis shrimp",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24458639/"
+  },
+  "category": "MARINE LIFE",
+  "difficulty": 3
+ },
+ {
+  "id": 32,
+  "t": "Sugar makes children hyperactive.",
+  "a": false,
+  "why": "Controlled studies repeatedly find no effect. Parents who believed a child had sugar rated them more hyper regardless.",
+  "category": "HUMAN BODY",
+  "difficulty": 1,
+  "source": {
+   "label": "JAMA / PubMed — The effect of sugar on behavior or cognition in children: a meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/7474248/"
+  }
+ },
+ {
+  "id": 33,
+  "t": "Australia has more than 300,000 feral camels.",
+  "a": true,
+  "why": "Camels were imported from India in the nineteenth century for transport. When motor vehicles replaced them, many were released into the wild and their descendants now number in the hundreds of thousands.",
+  "category": "MAMMALS",
+  "difficulty": 3,
+  "source": {
+   "label": "Government of South Australia — Feral camels",
+   "url": "https://pir.sa.gov.au/animal-management/introduced-and-pest-animals/find-a-pest-animal/camels"
+  }
+ },
+ {
+  "id": 34,
+  "t": "Educated people in medieval Europe widely believed the Earth was flat.",
+  "a": false,
+  "why": "Scholars knew the Earth was a sphere. The flat Earth myth was popularised in the 19th century.",
+  "category": "HISTORY",
+  "difficulty": 1,
+  "source": {
+   "label": "University of Chicago Press — History of Cartography, Medieval Europe",
+   "url": "https://press.uchicago.edu/books/HOC/HOC_V1/HOC_VOLUME1_chapter18.pdf"
+  }
+ },
+ {
+  "id": 35,
+  "t": "Blood in your veins is blue until it touches oxygen.",
+  "a": false,
+  "why": "Blood is always red. Deoxygenated blood is darker, and veins look blue because of how skin scatters light.",
+  "category": "HUMAN BODY",
+  "difficulty": 1,
+  "source": {
+   "label": "Cleveland Clinic — Veins: Anatomy and Function",
+   "url": "https://my.clevelandclinic.org/health/body/23360-veins"
+  }
+ },
+ {
+  "id": 36,
+  "t": "Honey can last for thousands of years without spoiling.",
+  "a": true,
+  "why": "Its low moisture and acidity, plus natural enzymes, make it hostile to bacteria and mould.",
+  "category": "FOOD",
+  "difficulty": 2,
+  "source": {
+   "label": "Smithsonian Magazine — The Science Behind Honey's Eternal Shelf Life",
+   "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+  }
+ },
+ {
+  "id": 37,
+  "t": "Chameleons change colour mainly to blend in with their surroundings.",
+  "a": false,
+  "why": "Colour change is mostly used for communication, mood and temperature regulation.",
+  "source": {
+   "label": "BASF — Scientific fallacies",
+   "url": "https://www.basf.com/dam/jcr:c2740a45-b018-36bb-b5f1-f048a65a2fa4/basf/www/global/documents/en/creating-chemistry-magazine/BASF_Creating-Chemistry_07.pdf"
+  },
+  "category": "REPTILES",
+  "difficulty": 2
+ },
+ {
+  "id": 38,
+  "t": "Bats are blind.",
+  "a": false,
+  "why": "All bat species can see, and many fruit bats have excellent vision. Many also use echolocation.",
+  "category": "MAMMALS",
+  "difficulty": 1,
+  "source": {
+   "label": "ScienceAlert — Animal myths debunked",
+   "url": "https://www.sciencealert.com/14-myths-about-animals-that-we-have-to-stop-believing-common-debunk"
+  }
+ },
+ {
+  "id": 39,
+  "t": "Lemmings throw themselves off cliffs in mass suicide.",
+  "a": false,
+  "why": "They do not. The myth was spread by the 1958 Disney film White Wilderness, which staged the scene.",
+  "source": {
+   "label": "National Geographic — Are Lemmings Really Suicidal?",
+   "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs/"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 40,
+  "t": "A group of crows is called a murder.",
+  "a": true,
+  "why": "It is an old collective noun, and 'a murder of crows' has been in use for centuries.",
+  "category": "LANGUAGE",
+  "difficulty": 3,
+  "source": {
+   "label": "Grammarphobia — A murderous mob of crows",
+   "url": "https://grammarphobia.com/blog/2006/12/a-murder-of-crows.html"
+  }
+ },
+ {
+  "id": 41,
+  "t": "The bee hummingbird weighs about 1.95 grams.",
+  "a": true,
+  "why": "The bee hummingbird is the smallest bird species described by the Smithsonian, weighing just 1.95 grams.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 42,
+  "t": "Hummingbirds are the only vertebrates capable of sustained hovering.",
+  "a": true,
+  "why": "Their wings generate lift on both the downstroke and the upstroke, allowing them to remain in one place in the air.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 43,
+  "t": "Hummingbirds can fly backwards and upside down.",
+  "a": true,
+  "why": "The Smithsonian describes hummingbirds as capable of backward and upside-down flight, as well as sustained hovering.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 44,
+  "t": "Ruby-throated hummingbirds can cross the Gulf of Mexico in a single flight lasting around 18 to 20 hours.",
+  "a": true,
+  "why": "They can make the long, non-stop crossing using stored fat as fuel, with wind sometimes helping them along.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 45,
+  "t": "A hummingbird's wings can beat more than 200 times per second during a courtship dive.",
+  "a": true,
+  "why": "The Smithsonian reports about 70 beats per second in direct flight and more than 200 during courtship dives.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 3
+ },
+ {
+  "id": 46,
+  "t": "A hummingbird's heart can beat more than 1,200 times per minute while it is flying.",
+  "a": true,
+  "why": "The Smithsonian reports a range from about 225 beats per minute at rest to more than 1,200 in flight.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 3
+ },
+ {
+  "id": 47,
+  "t": "Ruby-throated hummingbirds can walk normally across the ground like sparrows.",
+  "a": false,
+  "why": "Their feet are so small that they cannot walk; they mainly scoot sideways along perches.",
+  "source": {
+   "label": "Smithsonian National Zoo — Ruby-throated hummingbird",
+   "url": "https://www.nationalzoo.si.edu/animals/ruby-throated-hummingbird"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 48,
+  "t": "Hummingbirds can only fly forwards.",
+  "a": false,
+  "why": "They can fly backwards and upside down, and can hover in one place.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 1
+ },
+ {
+  "id": 49,
+  "t": "A hummingbird generates lift only on the downstroke; its upstroke contributes nothing to hovering.",
+  "a": false,
+  "why": "Hummingbirds generate lift on both the downstroke and the upstroke. That unusual wing action helps them hover and manoeuvre in every direction.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 1
+ },
+ {
+  "id": 50,
+  "t": "A ruby-throated hummingbird's migration across the Gulf of Mexico is always broken into several short flights with landings on oil rigs.",
+  "a": false,
+  "why": "Smithsonian describes ruby-throated hummingbirds flying 18 to 20 hours straight across the Gulf in a single flight.",
+  "source": {
+   "label": "Smithsonian National Zoo — Hummingbirds",
+   "url": "https://nationalzoo.si.edu/migratory-birds/hummingbirds"
+  },
+  "category": "BIRDS",
+  "difficulty": 1
+ },
+ {
+  "id": 51,
+  "t": "There are eight planets in our solar system.",
+  "a": true,
+  "why": "NASA lists eight planets. Pluto is classified as a dwarf planet.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 52,
+  "t": "The Sun contains more than 99 percent of the matter available in the solar system's original cloud.",
+  "a": true,
+  "why": "NASA explains that the Sun eventually amassed more than 99 percent of the available matter as the solar system formed.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 53,
+  "t": "Astronomers have directly photographed the Oort Cloud.",
+  "a": false,
+  "why": "NASA says the Oort Cloud has never been directly observed; its existence is inferred from models and comet observations.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 3
+ },
+ {
+  "id": 54,
+  "t": "Pluto has five known moons.",
+  "a": true,
+  "why": "NASA lists five moons orbiting Pluto, including Charon.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 55,
+  "t": "Mercury and Venus are the only two planets in our solar system without moons.",
+  "a": true,
+  "why": "NASA identifies Mercury and Venus as the only moonless planets in the solar system.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 56,
+  "t": "Our solar system takes about 230 million years to orbit the centre of the Milky Way.",
+  "a": true,
+  "why": "NASA gives the solar system's galactic orbit as approximately 230 million years.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 3
+ },
+ {
+  "id": 57,
+  "t": "Jupiter completes one rotation in about 9.9 hours.",
+  "a": true,
+  "why": "Jupiter has the shortest day of any planet in the solar system, taking about 9.9 hours to rotate once.",
+  "source": {
+   "label": "NASA — Jupiter Facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 58,
+  "t": "Jupiter takes longer than 24 hours to rotate once on its axis.",
+  "a": false,
+  "why": "A day on Jupiter lasts about 9.9 hours, much shorter than an Earth day.",
+  "source": {
+   "label": "NASA — Jupiter Facts",
+   "url": "https://science.nasa.gov/jupiter/jupiter-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 1
+ },
+ {
+  "id": 59,
+  "t": "The Oort Cloud is a giant spherical shell surrounding the solar system, but its existence is inferred rather than directly observed.",
+  "a": true,
+  "why": "NASA says the cloud has not been directly observed and is predicted from mathematical models and comet observations.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 3
+ },
+ {
+  "id": 60,
+  "t": "The solar system formed about 4.6 billion years ago.",
+  "a": true,
+  "why": "NASA dates the formation of the solar system to about 4.6 billion years ago, from a dense cloud of gas and dust.",
+  "source": {
+   "label": "NASA — Solar System Facts",
+   "url": "https://science.nasa.gov/solar-system/solar-system-facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 61,
+  "t": "Samuel Morse sent the famous first telegraph message on 24 May 1844.",
+  "a": true,
+  "why": "The message travelled by wire from Washington, D.C., to Baltimore and read 'What hath God wrought?'.",
+  "source": {
+   "label": "Library of Congress — Invention of the Telegraph",
+   "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 62,
+  "t": "Morse's first famous telegraph message travelled from Washington, D.C., to Baltimore.",
+  "a": true,
+  "why": "The Library of Congress records the first message as travelling from the Supreme Court room in Washington to Alfred Vail in Baltimore.",
+  "source": {
+   "label": "Library of Congress — Invention of the Telegraph",
+   "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 63,
+  "t": "Morse Code gives frequently used letters shorter codes than rare letters.",
+  "a": true,
+  "why": "The Library of Congress notes that Morse Code was designed for efficiency, giving the most frequent letters the shortest codes.",
+  "source": {
+   "label": "Library of Congress — Inventions and Innovations",
+   "url": "https://www.loc.gov/classroom-materials/inventions-and-innovations/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 64,
+  "t": "Morse Code was designed so the most common letters take the longest sequences of dots and dashes.",
+  "a": false,
+  "why": "The code does the opposite: frequent letters receive the shortest codes to make transmission more efficient.",
+  "source": {
+   "label": "Library of Congress — Inventions and Innovations",
+   "url": "https://www.loc.gov/classroom-materials/inventions-and-innovations/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 1
+ },
+ {
+  "id": 65,
+  "t": "Alexander Graham Bell's successful telephone experiment with intelligible speech took place on 10 March 1876.",
+  "a": true,
+  "why": "Bell's laboratory notebook records the successful experiment with his assistant Thomas Watson on that date.",
+  "source": {
+   "label": "Library of Congress — Bell Papers Timeline",
+   "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 66,
+  "t": "Alexander Graham Bell's first famous telephone words were 'Mr. Watson, come here, I want to see you.'",
+  "a": true,
+  "why": "The Library of Congress reproduces Bell's March 10, 1876 notebook entry recording the words spoken to his assistant.",
+  "source": {
+   "label": "Library of Congress — Who is credited with inventing the telephone?",
+   "url": "https://www.loc.gov/everyday-mysteries/categories/technology/item/who-is-credited-with-inventing-the-telephone"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 67,
+  "t": "Alexander Graham Bell received his telephone patent on 7 March 1876.",
+  "a": true,
+  "why": "The Library of Congress records the issue of U.S. Patent 174,465 on March 7, 1876.",
+  "source": {
+   "label": "Library of Congress — Bell Papers Timeline",
+   "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 68,
+  "t": "The first words Alexander Graham Bell spoke over his working telephone were 'Hello, world.'",
+  "a": false,
+  "why": "The famous words recorded in Bell's notebook were addressed to his assistant: 'Mr. Watson—come here—I want to see you.'",
+  "source": {
+   "label": "Library of Congress — Who is credited with inventing the telephone?",
+   "url": "https://www.loc.gov/everyday-mysteries/categories/technology/item/who-is-credited-with-inventing-the-telephone"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 1
+ },
+ {
+  "id": 69,
+  "t": "The Wright brothers' first successful powered flight took place on 17 December 1903.",
+  "a": true,
+  "why": "The Library of Congress dates the first powered flight at Kitty Hawk to December 17, 1903.",
+  "source": {
+   "label": "Library of Congress — First Flight",
+   "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 70,
+  "t": "The Wright brothers' first flight lasted 12 seconds and travelled 120 feet.",
+  "a": true,
+  "why": "The Library of Congress records the first flight as lasting twelve seconds and covering 120 feet.",
+  "source": {
+   "label": "Library of Congress — First Flight",
+   "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 71,
+  "t": "Before building their aircraft, the Wright brothers operated a bicycle shop and factory.",
+  "a": true,
+  "why": "The Library of Congress notes that the brothers were bicycle shop operators in Dayton, Ohio, before their aviation work.",
+  "source": {
+   "label": "Library of Congress — Wright Brothers Negatives",
+   "url": "https://www.loc.gov/collections/wright-brothers-negatives/about-this-collection/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 3
+ },
+ {
+  "id": 72,
+  "t": "The Wright brothers' first powered flight happened in 1908.",
+  "a": false,
+  "why": "Their first successful powered flight was at Kitty Hawk in December 1903. They continued demonstrations and development in later years.",
+  "source": {
+   "label": "Library of Congress — Wright Brothers Negatives",
+   "url": "https://www.loc.gov/collections/wright-brothers-negatives/about-this-collection/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 1
+ },
+ {
+  "id": 73,
+  "t": "The first successful telephone experiment with intelligible speech happened in 1876.",
+  "a": true,
+  "why": "The Library of Congress dates Bell's successful telephone experiment with Watson to March 10, 1876.",
+  "source": {
+   "label": "Library of Congress — Bell Papers Timeline",
+   "url": "https://www.loc.gov/collections/alexander-graham-bell-papers/articles-and-essays/timeline/1870-to-1879/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 74,
+  "t": "Morse's famous first telegraph message was 'Hello, Baltimore.'",
+  "a": false,
+  "why": "The message was 'What hath God wrought?' and was sent from Washington to Baltimore on May 24, 1844.",
+  "source": {
+   "label": "Library of Congress — Invention of the Telegraph",
+   "url": "https://www.loc.gov/collections/samuel-morse-papers/articles-and-essays/collection-highlights/invention-of-the-telegraph/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 1
+ },
+ {
+  "id": 75,
+  "t": "The first flight of the Wright brothers' aircraft travelled more than a mile.",
+  "a": false,
+  "why": "The first flight lasted twelve seconds and covered 120 feet, according to the Library of Congress.",
+  "source": {
+   "label": "Library of Congress — First Flight",
+   "url": "https://www.loc.gov/collections/wilbur-and-orville-wright-papers/articles-and-essays/collection-highlights/first-flight/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 1
+ },
+ {
+  "id": 76,
+  "t": "An ostrich can sprint at up to about 43 miles per hour.",
+  "a": true,
+  "why": "Smithsonian's National Zoo reports that ostriches can sprint up to 43 miles per hour and sustain a slower running pace over longer distances.",
+  "source": {
+   "label": "Smithsonian National Zoo — Ostrich",
+   "url": "https://nationalzoo.si.edu/animals/ostrich"
+  },
+  "category": "BIRDS",
+  "difficulty": 1
+ },
+ {
+  "id": 77,
+  "t": "Lemmings deliberately throw themselves off cliffs as a form of mass suicide.",
+  "a": false,
+  "why": "Lemmings do not intentionally commit mass suicide. Population movements and a staged 1958 Disney documentary helped spread the myth.",
+  "source": {
+   "label": "National Geographic — Are Lemmings Really Suicidal?",
+   "url": "https://www.nationalgeographic.com/animals/article/150523-animals-myths-lemmings-science-cats-dogs"
+  },
+  "category": "MAMMALS",
+  "difficulty": 3
+ },
+ {
+  "id": 78,
+  "t": "Chameleons change colour exclusively to camouflage themselves against their surroundings.",
+  "a": false,
+  "why": "Colour changes can also communicate mood and social signals and help regulate temperature; camouflage is not the whole story.",
+  "source": {
+   "label": "BASF — Scientific Fallacies",
+   "url": "https://www.basf.com/dam/jcr:c2740a45-b018-36bb-b5f1-f048a65a2fa4/basf/www/global/documents/en/creating-chemistry-magazine/BASF_Creating-Chemistry_07.pdf"
+  },
+  "category": "REPTILES",
+  "difficulty": 2
+ },
+ {
+  "id": 79,
+  "t": "Bats are completely blind.",
+  "a": false,
+  "why": "Bats have eyes and can see. Many species also use echolocation, but that does not make them blind.",
+  "source": {
+   "label": "ScienceAlert — Animal myths",
+   "url": "https://www.sciencealert.com/14-myths-about-animals-that-we-have-to-stop-believing-common-debunk"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 80,
+  "t": "Ostriches sometimes lower their heads close to the ground while tending their nests.",
+  "a": true,
+  "why": "When turning eggs, ostriches may hold their heads low to the ground. The posture may help explain how the old buried-head myth began.",
+  "source": {
+   "label": "Smithsonian National Zoo — Ostrich",
+   "url": "https://nationalzoo.si.edu/animals/ostrich"
+  },
+  "category": "BIRDS",
+  "difficulty": 2
+ },
+ {
+  "id": 81,
+  "t": "People convicted at the Salem witch trials were burned at the stake.",
+  "a": false,
+  "why": "They were hanged; no one in Salem was burned.",
+  "source": {
+   "label": "Live Science, How Salem witches were executed",
+   "url": "https://www.livescience.com/how-salem-witches-were-executed"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 82,
+  "t": "Bananas are slightly radioactive.",
+  "a": true,
+  "why": "They contain potassium, a small fraction of which is radioactive.",
+  "source": {
+   "label": "U.S. EPA, Natural Radioactivity in Food",
+   "url": "https://epa.gov/radtown/natural-radioactivity-food"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 83,
+  "t": "The femur is the longest bone in the human body.",
+  "a": true,
+  "why": "The thigh bone, the femur, is the longest and strongest bone in the body.",
+  "source": {
+   "label": "Cleveland Clinic: Femur",
+   "url": "https://my.clevelandclinic.org/health/body/22503-femur"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 84,
+  "t": "The Moon has moonquakes.",
+  "a": true,
+  "why": "Seismometers left by Apollo astronauts recorded thousands of moonquakes.",
+  "source": {
+   "label": "National Geographic: Moon may be tectonically active, shaken by Apollo moonquakes",
+   "url": "https://www.nationalgeographic.com/science/article/moon-may-be-tectonically-active-geologists-shaken-apollo-moonquakes"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 85,
+  "t": "The internet and the World Wide Web are the same thing.",
+  "a": false,
+  "why": "The web is a service that runs on the internet, which is the underlying network.",
+  "source": {
+   "label": "HowStuffWorks: Internet vs. World Wide Web",
+   "url": "https://computer.howstuffworks.com/internet/basics/internet-versus-world-wide-web.htm"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 86,
+  "t": "Vatican City is the smallest country in the world.",
+  "a": true,
+  "why": "It covers less than half a square kilometre.",
+  "source": {
+   "label": "Guinness World Records, Smallest country",
+   "url": "https://www.guinnessworldrecords.com/world-records/smallest-country"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 87,
+  "t": "Apple made the first smartphone.",
+  "a": false,
+  "why": "IBM's Simon from nineteen ninety four is generally considered the first smartphone.",
+  "source": {
+   "label": "Computer History Museum: IBM/BellSouth Simon Personal Communicator",
+   "url": "https://www.computerhistory.org/revolution/artifact/1733"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 88,
+  "t": "Uranus spins tilted on its side.",
+  "a": true,
+  "why": "Uranus's axis is tilted about ninety eight degrees, so it rolls around the Sun.",
+  "source": {
+   "label": "NASA Science: Uranus facts",
+   "url": "https://science.nasa.gov/Uranus/facts"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 89,
+  "t": "The smallest bone in the human body is found in the toe.",
+  "a": false,
+  "why": "The smallest bone is the stapes, deep inside the middle ear.",
+  "source": {
+   "label": "Cleveland Clinic: Ossicles",
+   "url": "https://my.clevelandclinic.org/health/body/ossicles"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 90,
+  "t": "Zambia borders Malawi to the south.",
+  "a": false,
+  "why": "Malawi lies to the east of Zambia, not the south. Zambia's southern neighbours include Zimbabwe and Botswana.",
+  "source": {
+   "label": "WorldAtlas, Which Countries Border Malawi?",
+   "url": "https://www.worldatlas.com/articles/what-countries-border-malawi.html"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 91,
+  "t": "Chess was invented in Europe.",
+  "a": false,
+  "why": "Chess developed from a game in India around the sixth century.",
+  "source": {
+   "label": "World History Encyclopedia: The History of Chess",
+   "url": "https://www.worldhistory.org/article/2793/"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 92,
+  "t": "The Sahara is the largest desert on Earth.",
+  "a": false,
+  "why": "Antarctica is the largest desert; the Sahara is the largest hot desert.",
+  "source": {
+   "label": "National Geographic Education: Deserts",
+   "url": "https://education.nationalgeographic.org/resource/deserts/"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 93,
+  "t": "Starfish have no brain.",
+  "a": true,
+  "why": "Sea stars have a nervous system but no brain.",
+  "source": {
+   "label": "NOAA National Ocean Service: Is a starfish a fish?",
+   "url": "https://oceanservice.noaa.gov/facts/starfish.html"
+  },
+  "category": "MARINE LIFE",
+  "difficulty": 2
+ },
+ {
+  "id": 94,
+  "t": "The River Nile flows northwards.",
+  "a": true,
+  "why": "The Nile flows from East Africa north to the Mediterranean Sea.",
+  "source": {
+   "label": "National Geographic Education: Nile River",
+   "url": "https://education.nationalgeographic.org/resource/nile-river/"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 95,
+  "t": "The chemical symbol for gold is Au.",
+  "a": true,
+  "why": "Au comes from the Latin word aurum.",
+  "source": {
+   "label": "EBSCO Research Starters, Gold (Au)",
+   "url": "https://ebsco.com/research-starters/geology/gold-au"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 96,
+  "t": "Earth is closest to the Sun during the northern summer.",
+  "a": false,
+  "why": "Earth is actually farthest from the Sun in early July; seasons come from its tilt.",
+  "source": {
+   "label": "NASA Space Place: What causes the seasons?",
+   "url": "https://spaceplace.nasa.gov/seasons/en"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 97,
+  "t": "Cashew nuts grow on the outside of a fruit called the cashew apple.",
+  "a": true,
+  "why": "The nut hangs below the fleshy cashew apple.",
+  "source": {
+   "label": "University of Florida IFAS Extension, Cashew",
+   "url": "https://ask.ifas.ufl.edu/hs377"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 98,
+  "t": "Water expands when it freezes.",
+  "a": true,
+  "why": "Ice is less dense than liquid water, which is why it floats.",
+  "source": {
+   "label": "Penn State, Thermal Expansion and Density",
+   "url": "https://courses.ems.psu.edu/earth111/node/842"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 99,
+  "t": "Fingernails keep growing after a person dies.",
+  "a": false,
+  "why": "The skin dries and shrinks back, which only makes the nails look longer.",
+  "source": {
+   "label": "BBC Science Focus: Do fingernails and hair really keep growing after death?",
+   "url": "https://www.sciencefocus.com/the-human-body/do-fingernails-and-hair-really-keep-growing-after-death/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 100,
+  "t": "Old windows are thicker at the bottom because glass flows slowly.",
+  "a": false,
+  "why": "Glass is not a slow liquid; old window panes were simply made unevenly.",
+  "source": {
+   "label": "Scientific American, Fact or Fiction?: Glass Is a (Supercooled) Liquid",
+   "url": "https://www.scientificamerican.com/article/fact-fiction-glass-liquid/"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 101,
+  "t": "The Eiffel Tower was built for the nineteen hundred Olympic Games.",
+  "a": false,
+  "why": "It was built for the eighteen eighty nine World's Fair in Paris.",
+  "source": {
+   "label": "Eiffel Tower official site: The Eiffel Tower during the 1889 Exposition Universelle",
+   "url": "https://www.toureiffel.paris/en/the-monument/universal-exhibition"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 102,
+  "t": "The word quarantine comes from an Italian phrase meaning forty days.",
+  "a": true,
+  "why": "It comes from quaranta giorni, the forty days ships waited before landing.",
+  "source": {
+   "label": "Science Friday: The Origin Of The Word Quarantine",
+   "url": "https://www.sciencefriday.com/articles/the-origin-of-the-word-quarantine/"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 103,
+  "t": "Sound travels faster in air than in water.",
+  "a": false,
+  "why": "Sound moves about four times faster in water than in air.",
+  "source": {
+   "label": "NOAA Ocean Exploration, Physics of underwater sound",
+   "url": "https://www.oceanexplorer.noaa.gov:443/explorations/05deepcorals/background/acoustic_listening/media/sound_reflection.html"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 104,
+  "t": "Humans and chimpanzees share more than ninety eight percent of their DNA.",
+  "a": true,
+  "why": "Counting the DNA letters that line up, humans and chimpanzees are about ninety eight to ninety nine percent identical.",
+  "source": {
+   "label": "National Human Genome Research Institute, New Genome Comparison Finds Chimps, Humans Very Similar at DNA Level",
+   "url": "https://www.genome.gov/15515096/2005-release-new-genome-comparison-finds-chimps-humans-very-similar-at-dna-level"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 105,
+  "t": "Botanically, tomatoes are vegetables.",
+  "a": false,
+  "why": "Tomatoes are fruits because they develop from the flower's ovary and contain seeds.",
+  "source": {
+   "label": "Iowa State University Extension, Is a tomato a fruit or a vegetable?",
+   "url": "https://yardandgarden.extension.iastate.edu/faq/tomato-fruit-or-vegetable"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 106,
+  "t": "The liver can regrow after part of it is removed.",
+  "a": true,
+  "why": "The liver can regenerate lost tissue, which is why living liver donation is possible.",
+  "source": {
+   "label": "Mayo Clinic: Living-donor liver transplant",
+   "url": "https://www.mayoclinic.org/tests-procedures/living-donor-liver-transplant/pyc-20384846?p=1"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 107,
+  "t": "Lake Malawi holds more fish species than any other lake on Earth.",
+  "a": true,
+  "why": "Hundreds of cichlid species live there, more than in any other freshwater lake.",
+  "source": {
+   "label": "Guinness World Records: Lake with most fish species",
+   "url": "https://www.guinnessworldrecords.com/world-records/720749-lake-with-most-fish-species"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 108,
+  "t": "Mauna Kea is taller than Mount Everest when measured from base to peak.",
+  "a": true,
+  "why": "Most of Mauna Kea is under the Pacific; from its base it is taller than Everest.",
+  "source": {
+   "label": "Guinness World Records, Tallest mountain",
+   "url": "https://www.guinnessworldrecords.com/world-records/tallest-mountain.html"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 109,
+  "t": "Saturn is less dense than water.",
+  "a": true,
+  "why": "Saturn is mostly hydrogen and helium, so its average density is lower than water.",
+  "source": {
+   "label": "NASA Science: Saturn facts",
+   "url": "https://science.nasa.gov/saturn/facts"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 110,
+  "t": "A year on Mars is shorter than a year on Earth.",
+  "a": false,
+  "why": "Mars takes about six hundred and eighty seven Earth days to orbit the Sun.",
+  "source": {
+   "label": "NASA Science: Mars facts",
+   "url": "https://science.nasa.gov/mars/facts/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 111,
+  "t": "The sandwich is named after an English earl.",
+  "a": true,
+  "why": "It is named after the Earl of Sandwich in the eighteenth century.",
+  "source": {
+   "label": "History.com: Sandwich inventor John Montagu, Earl of Sandwich",
+   "url": "https://www.history.com/news/sandwich-inventor-john-montagu-earl-of-sandwich"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 112,
+  "t": "The tallest volcano in the solar system is on Mars.",
+  "a": true,
+  "why": "Olympus Mons on Mars is about two and a half times the height of Mount Everest.",
+  "source": {
+   "label": "Space.com: Olympus Mons, the largest volcano in the solar system",
+   "url": "https://space.com/20133-olympus-mons-giant-mountain-of-mars.html"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 113,
+  "t": "Tim Berners-Lee invented the World Wide Web while working at CERN.",
+  "a": true,
+  "why": "He proposed it at CERN in nineteen eighty nine.",
+  "source": {
+   "label": "CERN: A short history of the Web",
+   "url": "https://home.cern/science/computing/the-birth-of-the-web/short-history-web/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 114,
+  "t": "The marathon is forty two point one nine five kilometres long.",
+  "a": true,
+  "why": "That distance was first run at the nineteen oh eight London Olympics and made standard in nineteen twenty one.",
+  "source": {
+   "label": "The Olympic Museum: Exactly 42.195 kilometres",
+   "url": "https://artsandculture.google.com/story/exactly-42-195-kilometres-the-olympic-museum/UQUxmUDpLTLLUA"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 115,
+  "t": "The first modern Olympic Games were held in Athens.",
+  "a": true,
+  "why": "The first modern Olympics took place in Athens in eighteen ninety six.",
+  "source": {
+   "label": "International Olympic Committee, Athens 1896: the revival of the Olympic Games",
+   "url": "https://olympics.com/ioc/news/athens-1896-the-revival-of-the-olympic-games"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 116,
+  "t": "Lake Malawi is the second deepest lake in Africa.",
+  "a": true,
+  "why": "Only Lake Tanganyika is deeper than Lake Malawi.",
+  "source": {
+   "label": "Wikipedia: Lake Malawi",
+   "url": "https://en.wikipedia.org/wiki/Lake_Malawi"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 117,
+  "t": "Camels store water in their humps.",
+  "a": false,
+  "why": "Humps store fat, which camels can turn into energy.",
+  "source": {
+   "label": "Library of Congress: How much water does a camel's hump hold?",
+   "url": "https://www.loc.gov/everyday-mysteries/zoology/item/how-much-water-does-a-camels-hump-hold/"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 118,
+  "t": "Sound cannot travel through a vacuum.",
+  "a": true,
+  "why": "Sound needs a medium such as air or water to travel through.",
+  "source": {
+   "label": "Smithsonian National Air and Space Museum, How does sound travel through space?",
+   "url": "https://howthingsfly.si.edu/ask-an-explainer/how-does-sound-travel-through-space"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 119,
+  "t": "GPS satellites must correct their clocks for relativity.",
+  "a": true,
+  "why": "Without relativity corrections, GPS positions would drift by kilometres each day.",
+  "source": {
+   "label": "Penn State: The Satellite Clock",
+   "url": "https://courses.ems.psu.edu/geog862/node/1714"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 120,
+  "t": "Male lions do most of the hunting for the pride.",
+  "a": false,
+  "why": "Lionesses do most of the hunting.",
+  "source": {
+   "label": "National Geographic Kids: Lion",
+   "url": "https://kids.nationalgeographic.com/animals/mammals/lion/"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 121,
+  "t": "The first ever text message said Merry Christmas.",
+  "a": true,
+  "why": "It was sent in December nineteen ninety two.",
+  "source": {
+   "label": "NPR: The first text message celebrates 25 years",
+   "url": "https://www.npr.org/2017/12/04/568393428/the-first-text-messages-celebrates-25-years"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 122,
+  "t": "Dolphins sleep with half of their brain awake.",
+  "a": true,
+  "why": "They rest one half of the brain at a time so they can keep breathing.",
+  "source": {
+   "label": "Smithsonian Magazine: Dolphins Sleep With Only Half Their Brain at a Time",
+   "url": "https://www.smithsonianmag.com/smart-news/dolphins-sleep-with-only-half-their-brain-at-a-time-81426439/"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 123,
+  "t": "Penguins live at the North Pole.",
+  "a": false,
+  "why": "Penguins live almost entirely in the Southern Hemisphere; polar bears live in the Arctic.",
+  "source": {
+   "label": "PBS Nature: Penguin Fact Sheet",
+   "url": "https://pbs.org/wnet/nature/blog/penguin-fact-sheet"
+  },
+  "category": "BIRDS",
+  "difficulty": 1
+ },
+ {
+  "id": 124,
+  "t": "Chocolate is made from the seeds of the cacao tree.",
+  "a": true,
+  "why": "Cacao beans are the seeds inside the fruit pods of the cacao tree.",
+  "source": {
+   "label": "UC Berkeley Botanical Garden, Does Chocolate Grow On Trees?",
+   "url": "https://botanicalgarden.berkeley.edu/learn/garden-stories/does-chocolate-grow-on-trees/"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 125,
+  "t": "The Rubik's Cube was invented in Hungary.",
+  "a": true,
+  "why": "Ernő Rubik invented it in nineteen seventy four.",
+  "source": {
+   "label": "Smithsonian Magazine: A Brief History of the Rubik's Cube",
+   "url": "https://www.smithsonianmag.com/innovation/brief-history-rubiks-cube-180975911/"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 126,
+  "t": "Sapitwa Peak on Mulanje Mountain is the highest point in Malawi.",
+  "a": true,
+  "why": "Sapitwa rises above three thousand metres and is the highest peak in Malawi.",
+  "source": {
+   "label": "WorldAtlas, Tallest Mountains In Malawi",
+   "url": "https://www.worldatlas.com/articles/tallest-mountains-in-malawi.html"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 127,
+  "t": "Koalas have fingerprints similar to humans.",
+  "a": true,
+  "why": "Koala fingerprints are so similar to ours they could confuse investigators.",
+  "source": {
+   "label": "PBS NOVA: Koalas have fingerprints almost identical to ours",
+   "url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 128,
+  "t": "Lilongwe replaced Zomba as the capital of Malawi.",
+  "a": true,
+  "why": "The capital moved to Lilongwe in the nineteen seventies.",
+  "source": {
+   "label": "BlackPast: Lilongwe, Malawi",
+   "url": "https://new.blackpast.org/gah/lilongwe-malawi-1975"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 129,
+  "t": "Buzz Aldrin was the first person to walk on the Moon.",
+  "a": false,
+  "why": "Neil Armstrong stepped out first; Aldrin followed about nineteen minutes later.",
+  "source": {
+   "label": "Royal Museums Greenwich: Who was the first person on the Moon?",
+   "url": "https://www.rmg.co.uk/stories/space-astronomy/apollo-11-crew"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 130,
+  "t": "Hippos can't swim.",
+  "a": true,
+  "why": "Hippos cannot swim or float; they walk or bounce along the bottom.",
+  "source": {
+   "label": "National Geographic: Hippos and Pezosiren, Walking Under the Water",
+   "url": "https://www.nationalgeographic.com/science/article/hippos-and-pezosiren-walking-under-the-water"
+  },
+  "category": "MAMMALS",
+  "difficulty": 1
+ },
+ {
+  "id": 131,
+  "t": "Napoleon was much shorter than the average Frenchman of his time.",
+  "a": false,
+  "why": "He was about average height; the myth came from French and English units differing.",
+  "source": {
+   "label": "National Geographic, Was Napoleon even short?",
+   "url": "https://www.nationalgeographic.com/history/article/napoleon-complex-height-discrimination-men-history"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 132,
+  "t": "Adults have fewer bones than newborn babies.",
+  "a": true,
+  "why": "Babies have around three hundred soft bones and cartilage pieces; many fuse, leaving two hundred and six in adults.",
+  "source": {
+   "label": "Cleveland Clinic: How many bones does a baby have",
+   "url": "https://health.clevelandclinic.org/how-many-bones-does-a-baby-have"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 133,
+  "t": "The word salary is linked to salt.",
+  "a": true,
+  "why": "It comes from Latin salarium, probably linked to money for buying salt.",
+  "source": {
+   "label": "Merriam-Webster: salary",
+   "url": "https://merriam-webster.com/dictionary/salary"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 134,
+  "t": "Coffee beans are the seeds of a fruit.",
+  "a": true,
+  "why": "Coffee beans are the seeds found inside coffee cherries.",
+  "source": {
+   "label": "National Coffee Association: What is Coffee",
+   "url": "https://ncausa.org/About-Coffee/What-is-Coffee"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 135,
+  "t": "Blantyre is the capital city of Malawi.",
+  "a": false,
+  "why": "Lilongwe is the capital; Blantyre is the commercial centre.",
+  "source": {
+   "label": "Encyclopedia.com: Malawi",
+   "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/malawi-0"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 136,
+  "t": "Chichewa is the national language of Malawi.",
+  "a": true,
+  "why": "Chichewa is Malawi's national language and the most widely spoken.",
+  "source": {
+   "label": "University of Pennsylvania: Chichewa language profile",
+   "url": "https://plc.sas.upenn.edu/languages/chichewa"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 137,
+  "t": "Malawi became an independent country in nineteen sixty four.",
+  "a": true,
+  "why": "Malawi gained independence from Britain on the sixth of July, nineteen sixty four.",
+  "source": {
+   "label": "U.S. Department of State Office of the Historian, Malawi",
+   "url": "https://history.state.gov/countries/malawi"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 138,
+  "t": "Your left lung is bigger than your right lung.",
+  "a": false,
+  "why": "The right lung is larger; the left is smaller to make room for the heart.",
+  "source": {
+   "label": "Radiopaedia: Right lung",
+   "url": "https://radiopaedia.org/articles/right-lung?lang=us"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 139,
+  "t": "The Hundred Years' War lasted one hundred and sixteen years.",
+  "a": true,
+  "why": "It ran from thirteen thirty seven to fourteen fifty three.",
+  "source": {
+   "label": "HISTORY, How Long Was the Hundred Years' War?",
+   "url": "https://www.history.com/news/how-long-was-the-hundred-years-war"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 140,
+  "t": "English has more native speakers than any other language.",
+  "a": false,
+  "why": "Mandarin Chinese has the most native speakers.",
+  "source": {
+   "label": "Ethnologue: What is the most spoken language?",
+   "url": "https://Ethnologue.com/insights/most-spoken-language/"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 141,
+  "t": "The Titanic sank on its return voyage from New York.",
+  "a": false,
+  "why": "It sank on its maiden voyage, from Southampton towards New York.",
+  "source": {
+   "label": "Royal Museums Greenwich, RMS Titanic fact sheet",
+   "url": "https://www.rmg.co.uk/discover/explore/rms-titanic-fact-sheet"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ },
+ {
+  "id": 142,
+  "t": "Sunlight takes about eight minutes to reach Earth.",
+  "a": true,
+  "why": "Light travels around one hundred and fifty million kilometres in roughly eight minutes.",
+  "source": {
+   "label": "Smithsonian: How long does it take light from the Sun to get to Earth?",
+   "url": "https://howthingsfly.si.edu/ask-an-explainer/how-long-does-it-take-light-sun-get-earth"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 143,
+  "t": "The word robot comes from Japanese.",
+  "a": false,
+  "why": "Robot comes from the Czech word robota, meaning forced labour.",
+  "source": {
+   "label": "NPR: Where the word robot came from",
+   "url": "https://npr.org/2025/09/11/nx-s1-5532095/where-word-robot-came-from-rur"
+  },
+  "category": "LANGUAGE",
+  "difficulty": 2
+ },
+ {
+  "id": 144,
+  "t": "There is no gravity on the International Space Station.",
+  "a": false,
+  "why": "Gravity there is nearly as strong as on Earth; astronauts float because they are in constant free fall.",
+  "source": {
+   "label": "NASA: What is microgravity?",
+   "url": "https://www.nasa.gov/humans-in-space/what-is-microgravity/"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 145,
+  "t": "Beethoven was born deaf.",
+  "a": false,
+  "why": "He began losing his hearing in his late twenties.",
+  "source": {
+   "label": "Hearing Review: Beethoven's Hearing Loss",
+   "url": "https://hearingreview.com/hearing-loss/hearing-loss-prevention/music-entertainment/beethovens-hearing-loss"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 146,
+  "t": "Raw cassava contains compounds that can release cyanide, so it must be processed.",
+  "a": true,
+  "why": "Cassava needs soaking, drying or cooking to remove toxic cyanogenic compounds.",
+  "source": {
+   "label": "Food Standards Australia New Zealand, Cassava",
+   "url": "https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/cassava"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 147,
+  "t": "William Kamkwamba built a wind turbine from scrap in Malawi.",
+  "a": true,
+  "why": "As a teenager he built a windmill to power lights in his family's home.",
+  "source": {
+   "label": "Scientific American: Windmills Show the Power of Access to Knowledge",
+   "url": "https://www.scientificamerican.com/blog/plugged-in/a-windmill-shows-the-power-of-access-to-knowledge/"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 148,
+  "t": "Russia spans eleven time zones.",
+  "a": true,
+  "why": "Russia stretches across eleven time zones, from Kaliningrad in the west to Kamchatka in the far east.",
+  "source": {
+   "label": "WorldAtlas, How Many Time Zones Are in Russia?",
+   "url": "https://worldatlas.com/articles/how-many-time-zones-are-in-russia.html"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 149,
+  "t": "A giraffe has more neck bones than a human.",
+  "a": false,
+  "why": "Both have seven neck vertebrae; the giraffe's are simply enormous.",
+  "source": {
+   "label": "National Geographic: How giraffes became winners by a neck",
+   "url": "https://www.nationalgeographic.com/science/article/how-giraffes-became-winners-by-a-neck"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 150,
+  "t": "Peanuts are true nuts.",
+  "a": false,
+  "why": "Peanuts are legumes, related to beans and lentils.",
+  "source": {
+   "label": "University of Georgia CAES, Peanuts: the nuts that aren't really nuts",
+   "url": "https://site.caes.uga.edu/pins/2015/12/peanuts-the-nuts-that-arent-really-nuts"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 151,
+  "t": "Carrots were originally orange.",
+  "a": false,
+  "why": "The first cultivated carrots were purple and yellow; orange ones were bred later.",
+  "source": {
+   "label": "Washington State University, Ask Dr. Universe: Why are carrots orange?",
+   "url": "https://askdruniverse.wsu.edu/2020/04/17/why-are-carrots-orange/"
+  },
+  "category": "FOOD",
+  "difficulty": 2
+ },
+ {
+  "id": 152,
+  "t": "The cornea of the eye contains no blood vessels.",
+  "a": true,
+  "why": "The cornea takes oxygen straight from the air and the fluid around it, which keeps it clear.",
+  "source": {
+   "label": "NCBI StatPearls: Anatomy, Cornea",
+   "url": "https://ncbi.nlm.nih.gov/books/NBK470340/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 153,
+  "t": "Most of your body heat escapes through your head.",
+  "a": false,
+  "why": "The head loses heat in proportion to its surface area, about the same as any other uncovered part.",
+  "source": {
+   "label": "Cleveland Clinic: Body heat loss",
+   "url": "https://health.clevelandclinic.org/body-heat-loss/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 154,
+  "t": "Mount Kilimanjaro is in Kenya.",
+  "a": false,
+  "why": "Kilimanjaro is in Tanzania, though it can be seen from Kenya.",
+  "source": {
+   "label": "Live Science: Kilimanjaro, facts about Africa's highest peak",
+   "url": "https://www.livescience.com/23421-kilimanjaro.html"
+  },
+  "category": "GEOGRAPHY",
+  "difficulty": 2
+ },
+ {
+  "id": 155,
+  "t": "The first computer bug was a real moth found in a computer in nineteen forty seven.",
+  "a": true,
+  "why": "Operators of Harvard's Mark Two found a moth stuck in a relay and taped it into the log.",
+  "source": {
+   "label": "Smithsonian National Museum of American History: Log Book With Computer Bug",
+   "url": "https://www.si.edu/object/log-book-computer-bug:nmah_334663"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 156,
+  "t": "The skin is the largest organ of the human body.",
+  "a": true,
+  "why": "Skin is the body's largest organ by both weight and area.",
+  "source": {
+   "label": "National Geographic: Skin",
+   "url": "https://www.nationalgeographic.com/science/health-and-human-body/human-body/skin/"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 157,
+  "t": "Basketball was invented by James Naismith.",
+  "a": true,
+  "why": "Naismith invented basketball in Massachusetts in eighteen ninety one.",
+  "source": {
+   "label": "Smithsonian Magazine: How a college gym teacher in Massachusetts invented a new sport",
+   "url": "https://www.smithsonianmag.com/smart-news/how-a-college-gym-teacher-in-massachusetts-invented-a-new-sport-to-keep-his-students-entertained-and-fit-during-the-frigid-winter-180985651/"
+  },
+  "category": "CULTURE",
+  "difficulty": 2
+ },
+ {
+  "id": 158,
+  "t": "Most diamonds are made from compressed coal.",
+  "a": false,
+  "why": "Most diamonds formed deep in the mantle, long before land plants and coal existed.",
+  "source": {
+   "label": "Gemological Institute of America, How Do Diamonds Form in the Deep Earth?",
+   "url": "https://gia.edu/gems-gemology/winter-2018-how-do-diamonds-form-in-the-deep-earth"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 159,
+  "t": "Mercury is the hottest planet in the solar system.",
+  "a": false,
+  "why": "Venus is hotter because its thick atmosphere traps heat, even though Mercury is closer to the Sun.",
+  "source": {
+   "label": "NASA Science: Venus facts",
+   "url": "https://science.nasa.gov/venus/facts"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 160,
+  "t": "Bluetooth is named after a Swedish king.",
+  "a": false,
+  "why": "It is named after Harald Bluetooth, a Danish king.",
+  "source": {
+   "label": "Bluetooth SIG: The story behind how Bluetooth got its name",
+   "url": "https://bluetooth.com/about-us/bluetooth-origin/"
+  },
+  "category": "TECHNOLOGY",
+  "difficulty": 2
+ },
+ {
+  "id": 161,
+  "t": "The small intestine is longer than the large intestine.",
+  "a": true,
+  "why": "The small intestine is about six metres long, the large intestine about one and a half.",
+  "source": {
+   "label": "Children's Hospital of Pittsburgh: About the small and large intestines",
+   "url": "https://www.chp.edu/our-services/transplant/intestine/education/about-small-large-intestines"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 162,
+  "t": "Tooth enamel is the hardest substance in the human body.",
+  "a": true,
+  "why": "Enamel is the hardest tissue in the body, harder even than bone.",
+  "source": {
+   "label": "Cleveland Clinic: Tooth enamel",
+   "url": "https://my.clevelandclinic.org/health/body/24798-tooth-enamel"
+  },
+  "category": "HUMAN BODY",
+  "difficulty": 1
+ },
+ {
+  "id": 163,
+  "t": "Absolute zero is about minus two hundred and seventy three degrees Celsius.",
+  "a": true,
+  "why": "Absolute zero is minus two hundred and seventy three point one five degrees Celsius.",
+  "source": {
+   "label": "American Meteorological Society Glossary, Absolute zero",
+   "url": "https://glossary.ametsoc.org/wiki/Absolute_zero"
+  },
+  "category": "SCIENCE",
+  "difficulty": 2
+ },
+ {
+  "id": 164,
+  "t": "Neptune takes about one hundred and sixty five years to orbit the Sun.",
+  "a": true,
+  "why": "Neptune's year is roughly one hundred and sixty five Earth years.",
+  "source": {
+   "label": "NASA Science: Neptune facts",
+   "url": "https://science.nasa.gov/neptune/facts"
+  },
+  "category": "SPACE",
+  "difficulty": 2
+ },
+ {
+  "id": 165,
+  "t": "Hastings Kamuzu Banda was the first president of Malawi.",
+  "a": true,
+  "why": "Banda led Malawi to independence and became its first president in nineteen sixty six.",
+  "source": {
+   "label": "EBSCO Research Starters, Hastings Kamuzu Banda",
+   "url": "https://ebsco.com/research-starters/biography/hastings-kamuzu-banda"
+  },
+  "category": "HISTORY",
+  "difficulty": 2
+ }
 ]
