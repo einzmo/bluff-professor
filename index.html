@@ -882,8 +882,8 @@ const Scene3D = (() => {
 
   const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o));
   const mat = {
-    skin: M(0xf0bd98, { roughness: .7 }), skinD: M(0xd89c78, { roughness: .7 }), jacket: M(0x4a2c18, { roughness: .98 }),
-    patch: M(0x2a190c), shirt: M(0xf3ecdc), hair: M(0xf2f1ea, { roughness: 1 }), red: M(0xb3262f), dark: M(0x15100c, { roughness: .4 }),
+    skin: M(0xf0bd98, { roughness: .7 }), skinD: M(0xd89c78, { roughness: .7 }), jacket: M(0x4a2c18, { roughness: .98 }), jacketD: M(0x38200f, { roughness: .98 }),
+    patch: M(0x2a190c), shirt: M(0xf3ecdc), hair: M(0xe2e0da, { roughness: 1 }), red: M(0xb3262f), dark: M(0x15100c, { roughness: .4 }),
     white: M(0xffffff, { roughness: .35 }), mouth: M(0x4a1414), wood: M(0x3a2312, { roughness: .75 }), wood2: M(0x4e3119, { roughness: .6 }),
     glass: M(0x3a2a1c, { roughness: .3, metalness: .5 })
   };
@@ -973,6 +973,7 @@ const Scene3D = (() => {
     const ties = [0xb3262f, 0x1f7a7a, 0xc9962b, 0x6a3a8a, 0x24407a, 0x2f7a3f], jackets = [0x4a2c18, 0x3f4a2a, 0x33302e, 0x5a2230, 0x27344d, 0x4a3a1a];
     mat.red.color.setHex(ties[(d * 5 + 1) % ties.length]); mat.jacket.color.setHex(jackets[(d * 3 + 2) % jackets.length]);
     mat.patch.color.setHex(jackets[(d * 3 + 2) % jackets.length]).multiplyScalar(.55);
+    mat.jacketD.color.copy(mat.jacket.color).multiplyScalar(.86);
     const acc = d % 5; outfit.party.visible = acc === 1; outfit.top.visible = acc === 3; outfit.flower.visible = acc === 2 || acc === 4;
   }
   let gerald = null;
@@ -1019,6 +1020,14 @@ const Scene3D = (() => {
     body.add(mesh(new THREE.BoxGeometry(.2, .5, .04), mat.shirt, 0, 1.3, .285, false));
     body.add(mesh(new THREE.CylinderGeometry(.13, .15, .07, 18), mat.shirt, 0, 1.6, 0));
     body.add(mesh(new THREE.CylinderGeometry(.085, .09, .14, 14), mat.skin, 0, 1.63, 0));
+    // collar, lapels and a pocket square
+    [-1, 1].forEach(s => {
+      const col = mesh(new THREE.ConeGeometry(.05, .1, 4), mat.shirt, s * .075, 1.57, .22); col.rotation.set(.2, 0, s * 2.1); body.add(col);
+      const lap = mesh(new THREE.BoxGeometry(.06, .34, .025), mat.jacketD, s * .16, 1.33, .275, false); lap.rotation.z = -s * .22; lap.rotation.x = -.06; body.add(lap);
+    });
+    body.add(mesh(new THREE.BoxGeometry(.11, .026, .02), mat.jacketD, -.22, 1.2, .295, false));
+    const hk = mesh(new THREE.BoxGeometry(.085, .05, .02), mat.shirt, -.22, 1.225, .3, false); hk.rotation.z = .12; body.add(hk);
+    const hk2 = mesh(new THREE.ConeGeometry(.032, .045, 3), mat.shirt, -.205, 1.255, .3, false); hk2.rotation.z = .2; body.add(hk2);
     // bow tie
     const tie = new THREE.Group(); tie.position.set(0, 1.52, .3);
     [-1, 1].forEach(s => { const c = mesh(new THREE.ConeGeometry(.065, .11, 14), mat.red, s * .06, 0, 0); c.rotation.z = -s * Math.PI / 2; tie.add(c); });
@@ -1033,11 +1042,12 @@ const Scene3D = (() => {
     const eyes = [], pupils = [], brows = [];
     [-1, 1].forEach(s => {
       const eg = new THREE.Group(); eg.position.set(s * .105, .33, .245); head.add(eg);
-      eg.add(sph(.052, mat.white, 0, 0, 0)); const pu = sph(.027, mat.dark, 0, 0, .037); eg.add(pu); pu.add(sph(.008, mat.white, .008, .01, .02));
+      eg.add(sph(.058, mat.white, 0, 0, 0)); const pu = sph(.03, mat.dark, 0, 0, .042); eg.add(pu); pu.add(sph(.008, mat.white, .008, .01, .02));
       eyes.push(eg); pupils.push(pu);
-      const ring = new THREE.Mesh(new THREE.TorusGeometry(.078, .0085, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.086, .0095, 10, 32), mat.glass); ring.position.set(s * .105, .33, .29); head.add(ring);
       const bg = new THREE.Group(); bg.position.set(s * .105, .405, .278); head.add(bg);
-      const brow = mesh(new THREE.BoxGeometry(.14, .034, .034), mat.hair, 0, 0, 0); bg.add(brow); brows.push(bg);
+      const brow = mesh(new THREE.BoxGeometry(.1, .05, .05), mat.hair, -s * .02, 0, 0); brow.rotation.z = s * .1; bg.add(brow);
+      const browO = mesh(new THREE.BoxGeometry(.07, .042, .046), mat.hair, s * .06, -.012, 0); browO.rotation.z = -s * .35; bg.add(browO); brows.push(bg);
       const m = new THREE.Mesh(new THREE.CapsuleGeometry(.03, .1, 4, 10), mat.hair); m.position.set(s * .07, .192, .283); m.rotation.z = -s * 1.86; m.castShadow = true; head.add(m);
       const temple = mesh(new THREE.BoxGeometry(.01, .01, .24), mat.glass, s * .183, .33, .17, false); head.add(temple);
     });
@@ -1047,8 +1057,17 @@ const Scene3D = (() => {
     const mouthOpen = sph(.045, mat.mouth, 0, .14, .262, 1.2, .1, .5); head.add(mouthOpen);
     const smileArc = new THREE.Mesh(new THREE.TorusGeometry(.05, .008, 8, 20, Math.PI), mat.mouth); smileArc.position.set(0, .165, .278); smileArc.rotation.z = Math.PI; head.add(smileArc);
     // hair
-    [[-.27, .36, -.02, .105], [-.29, .25, -.05, .09], [-.25, .47, -.04, .09], [.27, .36, -.02, .105], [.29, .25, -.05, .09], [.25, .47, -.04, .09], [0, .4, -.24, .18], [-.12, .57, -.02, .09], [.1, .59, -.03, .09], [0, .6, -.1, .08], [-.2, .5, -.14, .1], [.2, .5, -.14, .1]]
+    [[-.27, .36, -.02, .105], [-.29, .25, -.05, .09], [-.25, .47, -.04, .09], [.27, .36, -.02, .105], [.29, .25, -.05, .09], [.25, .47, -.04, .09], [0, .4, -.24, .18], [0, .6, -.1, .08], [-.2, .5, -.14, .1], [.2, .5, -.14, .1]]
       .forEach(([x, y, z, r]) => head.add(sph(r, mat.hair, x, y, z)));
+    // side-parted swept top with a few rebellious locks
+    const hairG = new THREE.Group(); head.add(hairG);
+    const strand = (x, y, z, rx, ry, rz, len, r) => { const c = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 4, 10), mat.hair); c.position.set(x, y, z); c.rotation.set(rx, ry, rz); c.castShadow = true; hairG.add(c); return c; };
+    hairG.add(sph(.27, mat.hair, 0, .5, -.07, 1.0, .62, 1.0));
+    const swoop = (x, y, z, r, sx, sy, sz, rz, ry = 0) => { const m = sph(r, mat.hair, x, y, z, sx, sy, sz); m.rotation.set(0, ry, rz); hairG.add(m); };
+    swoop(.06, .6, .08, .13, 1.45, .5, 1.1, -.25); swoop(.17, .56, .1, .11, 1.3, .5, 1.0, -.55); swoop(-.04, .62, .0, .11, 1.3, .5, 1.1, -.15);   // the swept quiff
+    strand(-.2, .55, .08, .2, 0, .9, .08, .03);                                                                                      // short left side
+    const part = mesh(new THREE.BoxGeometry(.012, .01, .22), mat.skinD, -.1, .625, .03, false); part.rotation.x = .2; hairG.add(part);
+    strand(-.1, .66, -.03, 0, 0, .4, .07, .026); strand(.02, .68, -.06, 0, 0, -.3, .08, .024);   // two rebellious locks
 
     // ---- arms ----
     const arms = [-1, 1].map(s => {
@@ -1061,6 +1080,7 @@ const Scene3D = (() => {
       const patch = sph(.06, mat.patch, 0, -.01, -.06, 1, 1, .5); el.add(patch);
       el.add(mesh(new THREE.CylinderGeometry(.088, .088, .05, 14), mat.shirt, 0, -.4, 0));
       const hand = sph(.092, mat.skin, 0, -.5, 0, .9, 1.15, .7); el.add(hand);
+      if (s === 1) { const fing = new THREE.Mesh(new THREE.CapsuleGeometry(.024, .09, 4, 8), mat.skin); fing.position.set(0, -.6, .02); fing.castShadow = true; el.add(fing); }
       return { sh, el };
     });
     const hats = new THREE.Group(); hats.position.set(0, .54, 0); head.add(hats);
@@ -1221,8 +1241,8 @@ const Scene3D = (() => {
 const Prof = (() => {
   const blank = () => ({ hx: 0, hy: 0, hz: 0, brow: 0, browR: 0, mouth: 0, mw: 0, smile: .25, eye: 1, lean: 0, tilt: 0, by: 0, breath: 0, sh: 0, px: 0, py: 0,
     L: { x: .5, z: .1, e: 1.55 }, R: { x: .5, z: .1, e: 1.55 } });
-  let cur = blank(), mood = 'idle', base = 'idle', mt = 0, md = 0, blinkT = rnd(2, 4), blink = 0, talkUntil = 0, speaking = false;
-  function setMood(m, dur = 0) { mood = m; mt = 0; md = dur; }
+  let cur = blank(), mood = 'idle', next = '', base = 'idle', mt = 0, md = 0, blinkT = rnd(2, 4), blink = 0, talkUntil = 0, speaking = false;
+  function setMood(m, dur = 0, then = '') { mood = m; mt = 0; md = dur; next = then; }
   function setBase(m) { base = m; if (!md) mood = m; }
   function talkFor(sec) { talkUntil = performance.now() + sec * 1000; }
   const damp = (c, t, k, dt) => { for (const key in t) { if (typeof t[key] === 'object') damp(c[key], t[key], k, dt); else c[key] += (t[key] - c[key]) * (1 - Math.exp(-k * dt)); } };
@@ -1266,6 +1286,18 @@ const Prof = (() => {
         T.hx = -.04; T.hy = 0; T.brow = .9; T.smile = .7; T.lean = -.035; T.py = -.2; break;
       case 'scheme': // steepled fingers, evil
         T.L = { x: .95, z: -.52, e: 1.95 }; T.R = { x: .95, z: -.52, e: 1.95 }; T.browR = .55; T.brow = -.2; T.smile = .8; T.hz = .15; T.hx = .1; T.lean = .06; T.eye = .8; T.px = s(t * .8) * .8; break;
+      case 'point': // challenging the student: finger out, leaning at the screen
+        T.R = { x: 1.5 + s(mt * 7) * .04, z: -.1, e: .22 }; T.L = { x: .5, z: .15, e: 1.7 }; T.lean = .12; T.hx = .1; T.hz = -.07; T.brow = .9; T.browR = .18; T.smile = .15; T.py = -.35; T.eye = 1.05; break;
+      case 'watch': // checks his watch while you dither
+        T.L = { x: 1.05, z: -.3, e: 2.25 }; T.R = { x: .45, z: .12, e: 1.6 }; T.hx = .26; T.hy = -.05; T.brow = -.15; T.smile = -.15; T.py = .9; T.px = 0; T.eye = .85; break;
+      case 'tap': // drums his fingers on the lectern
+        T.R = { x: .8, z: .22, e: .55 + Math.abs(s(mt * 10)) * .12 }; T.L = { x: .5, z: .12, e: 1.65 }; T.hy = -.22; T.hx = .04; T.brow = -.1; T.browR = .2; T.smile = -.2; T.py = -.1; T.px = s(mt * 1.1) * .6; break;
+      case 'fold': // arms folded, judging
+        T.L = { x: .95, z: -.62, e: 2.35 }; T.R = { x: .95, z: -.62, e: 2.35 }; T.hz = .1; T.hx = .05; T.brow = .4; T.browR = -.1; T.smile = .1; T.eye = .85; T.py = -.2; break;
+      case 'glasses': // pushes his spectacles up his nose
+        T.R = { x: 1.98 + (mt < .9 ? s(mt * 12) * .05 : 0), z: -.02, e: 2.25 }; T.L = { x: .5, z: .12, e: 1.6 }; T.hx = .04; T.hz = .06; T.brow = .5; T.smile = .1; T.eye = .9; T.py = -.1; break;
+      case 'stare': // a long, flat stare and a slow shake of the head
+        T.L = { x: .5, z: .12, e: 1.6 }; T.R = { x: .5, z: .12, e: 1.6 }; T.hy = (mt > .5 ? s((mt - .5) * 4.5) * .2 : 0); T.hx = .02; T.brow = -.15; T.browR = .1; T.smile = -.05; T.eye = .82; T.py = 0; T.px = 0; break;
       case 'think':
         T.R = { x: 1.0, z: -.2, e: 2.15 }; T.hz = .12; T.hy = .15; T.brow = .6; T.browR = -.15; T.smile = 0; T.py = .6; T.px = .6; break;
     }
@@ -1278,7 +1310,7 @@ const Prof = (() => {
   }
 
   function update(dt, t, lip) {
-    const env = lip.o; mt += dt; if (md && mt > md) { md = 0; mood = base; mt = 0; }
+    const env = lip.o; mt += dt; if (md && mt > md) { md = 0; mt = 0; if (next) { mood = next; next = ''; md = 2.2; } else mood = base; }
     blinkT -= dt; if (blinkT <= 0) { blink = .16; blinkT = rnd(2, 5); }
     const T = target(t, mood, mt, env);
     if (blink > 0) { blink -= dt; T.eye = Math.max(.05, Math.abs(blink - .08) / .08 * (1 - .05)); }
@@ -1413,6 +1445,7 @@ function say(text, o = {}) {
   // Reactions and the bubble text start when the voice actually becomes audible, so sound, mouth and text stay together.
   const onPart = k => {
     if (token !== sayToken || fired.has(k)) return; fired.add(k);
+    if (o.onPartStart) o.onPartStart(k);
     if (k === 0 && o.onStart) o.onStart();
     if (k === textPart) typeNow();
   };
@@ -1484,6 +1517,19 @@ function updateHud() {
 }
 
 let card = null, claimMoodTimer = null;
+// While you think, he fills the silence: a glance at the watch, drumming fingers, folded arms, a push of the glasses.
+function scheduleFidget(ms) {
+  clearTimeout(claimMoodTimer);
+  claimMoodTimer = setTimeout(() => {
+    if (!locked && screenName === 'play' && !finished) {
+      if (!(Speech.enabled && VoiceProviders.active())) {
+        const opts = [['watch', 2.6], ['tap', 2.4], ['fold', 2.6], ['glasses', 1.8], ['wait', 1.9], ['point', 1.5]];
+        const [m, d] = opts[Math.floor(Math.random() * opts.length)]; Prof.setMood(m, d, 'present');
+      }
+      scheduleFidget(4500 + Math.random() * 3000);
+    }
+  }, ms);
+}
 function showClaim() {
   clearTimeout(claimMoodTimer); locked = false; const c = set[i]; updateHud(); shownAt = performance.now();
   const intro = Lines.pick(i === 0 ? 'first' : i === set.length - 1 ? (score >= 8 ? 'lastGood' : score <= 3 ? 'lastBad' : 'last') : i === 5 ? (score >= 4 ? 'halfGood' : score <= 1 ? 'halfBad' : 'half') : 'ask');
@@ -1495,11 +1541,11 @@ function showClaim() {
   card.querySelector('p').textContent = c.t; zone.appendChild(card);
   card.animate([{ transform: 'translateY(70px) rotateX(40deg) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, easing: 'cubic-bezier(.2,.9,.25,1.15)' });
   Snd.page(); wireDrag(card);
-  Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro, voiceParts: [c.t, intro], textPart: 1 });
+  Prof.setMood('present'); say(intro, { voiceText: c.t.replace(/[.!?]+$/, '') + '. ' + intro, voiceParts: [c.t, intro], textPart: 1, onPartStart: k => { if (k === 1 && Math.random() < .55) Prof.setMood('point', 1.7, 'present'); } });
   const catKey = 'cat_' + String(c.category || '').toLowerCase().replace(/[^a-z]/g, '');
   pre = { right: Lines.pick('right'), wrong: Lines.pick('wrong'), quip: (() => { const r = Math.random(); if (r < .26 && Lines.has(catKey)) return Lines.pick(catKey); if (r < .46) return Lines.pick(['campus', 'premed', 'campus', 'chichewa'][Math.floor(Math.random() * 4)]); return ''; })() };
   Recorded.prefetch([pre.right, pre.wrong, pre.quip, set[i + 1] && set[i + 1].t].filter(Boolean));
-  claimMoodTimer = setTimeout(() => { if (!locked && screenName === 'play') Prof.setMood('wait', 1.8); }, 4200);
+  scheduleFidget(4800);
 }
 
 function wireDrag(el) {
@@ -1550,8 +1596,8 @@ function answer(guess, swiped) {
     react = () => { Prof.setMood(big ? 'shock' : 'impressed', big ? 1.6 : 2.2); Scene3D.gerald(big ? 'hop' : 'nod'); };
     setTimeout(() => Snd.clap(3 + Math.min(streak, 4)), 350); Scene3D.punch(3);
   } else {
-    const wm = wrongRun >= 3 ? 'sarcastic' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug';
-    react = () => { Prof.setMood(wm, 2.6); Scene3D.gerald('hide'); }; Scene3D.shake(.07); Scene3D.punch(-2);
+    const wm = wrongRun >= 3 ? 'sarcastic' : Math.random() < .3 ? 'stare' : Math.random() < .42 ? 'facepalm' : Math.random() < .5 ? 'disappointed' : 'shrug';
+    react = () => { if (wm === 'stare') Prof.setMood('stare', 1.7, Math.random() < .5 ? 'laugh' : 'disappointed'); else Prof.setMood(wm, 2.6); Scene3D.gerald('hide'); }; Scene3D.shake(.07); Scene3D.punch(-2);
   }
   let extra = '';
   if (right && streak >= 5) extra = Lines.pick('streakPlus'); else if (!right && wrongRun >= 3) extra = Lines.pick('wrongRunPlus');

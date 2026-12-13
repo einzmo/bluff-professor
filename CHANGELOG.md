@@ -163,3 +163,8 @@
 - Extra lectures: claims you have never met come first, then the ones you met longest ago, with no hard reset. Each lecture is drawn with a secure random number generator and spread across categories (at most 2 per category) with 4 to 6 legit and the rest nonsense. The daily claims you play count as seen too.
 - Simulation: 200 players with 7 lectures each had no repeated claim, two different players' first lectures shared about 1.5 of 10 claims (what pure chance gives from 70), and no two players opened with the same three claims.
 - The daily lecture is still shared (needed for challenges and scores) but is a shuffled, balanced cut of the whole bank: all 80 claims appear once before any repeats, and each new cycle is re-cut so the daily sets are different.
+
+## A more characterful professor
+- New look: a grey, side-parted swept hairstyle with a couple of rebellious locks, bushier arched eyebrows, bigger eyes, a proper shirt collar, lapels and a pocket square. The bow tie stays.
+- Signature gestures: he points at you and leans toward the screen when he challenges you, pushes his glasses up, checks his watch, drums his fingers on the lectern, folds his arms and judges you while the clock runs.
+- Dramatic reactions: on some wrong answers he stares flatly, shakes his head slowly, then laughs or sighs.
